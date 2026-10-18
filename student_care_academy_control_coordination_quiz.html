@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | জীবজগতের নিয়ন্ত্রণ ও সমন্বয় Quiz</title>
+<style>
+  :root{--navy:#10234b;--blue:#1c4ed8;--gold:#f6c445;--green:#16834a;--red:#c62828;--paper:#f4f7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:linear-gradient(135deg,#eaf1ff,#fff8e7);color:#17233d;min-height:100vh;padding:16px}
+  .wrap{max-width:850px;margin:0 auto}
+  .brand{background:linear-gradient(120deg,#10234b,#1d4ed8,#10234b);color:#fff;text-align:center;padding:24px 16px;border-radius:20px;box-shadow:0 12px 30px #10234b30;overflow:hidden;position:relative}
+  .brand:after{content:"";position:absolute;top:-80%;left:-30%;width:30%;height:260%;background:#ffffff20;transform:rotate(25deg);animation:shine 4s linear infinite}
+  .academy{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:.3px;margin:0 0 8px;animation:pulse 2.5s ease-in-out infinite}
+  .teacher{font-size:clamp(16px,3vw,21px);font-weight:700;margin:0}
+  .chapter{font-size:clamp(18px,3.5vw,25px);font-weight:800;text-align:center;margin:22px 0 6px;color:#10234b}
+  .sub{text-align:center;color:#53627e;margin:0 0 18px}
+  .panel{background:#fff;border:1px solid #dce5fb;border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 24px #20345b12}
+  .stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .pill{background:#eef3ff;color:#17336b;padding:9px 13px;border-radius:999px;font-weight:800;font-size:14px}
+  .progress{height:9px;background:#e8edf7;border-radius:99px;overflow:hidden;margin-bottom:24px}
+  .progress span{height:100%;width:0;display:block;background:linear-gradient(90deg,#1c4ed8,#f6c445);transition:width .3s}
+  .qnum{color:#1c4ed8;font-weight:900;font-size:15px;margin-bottom:8px}
+  .question{font-size:clamp(19px,3.5vw,25px);line-height:1.65;font-weight:800;margin:0 0 20px}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .option{border:2px solid #dbe4f6;background:#fbfcff;border-radius:14px;padding:14px 15px;text-align:left;font:inherit;font-size:16px;line-height:1.5;cursor:pointer;transition:.2s;color:#17233d}
+  .option:hover:not(:disabled){border-color:#1c4ed8;background:#f0f5ff;transform:translateY(-1px)}
+  .option:disabled{cursor:default}
+  .option.correct{border-color:#16834a;background:#e8f8ee;color:#116638;font-weight:800}
+  .option.wrong{border-color:#c62828;background:#fff0f0;color:#a51f1f}
+  .feedback{min-height:30px;margin:18px 0 8px;font-weight:800;line-height:1.6}
+  .feedback.good{color:#16834a}.feedback.bad{color:#c62828}
+  .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+  .btn{border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:900;cursor:pointer}
+  .btn-primary{background:#1c4ed8;color:white;box-shadow:0 5px 12px #1c4ed830}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-secondary{background:#eef2fb;color:#17336b}
+  .result{text-align:center;padding:10px 0}
+  .result-icon{font-size:55px;margin-bottom:6px}
+  .result h2{font-size:30px;margin:8px 0;color:#10234b}
+  .score{font-size:clamp(26px,5vw,38px);font-weight:900;color:#1c4ed8;margin:14px 0}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+  .result-box{background:#f2f6ff;border-radius:14px;padding:15px 8px}
+  .result-box strong{display:block;font-size:25px;color:#10234b}
+  .result-box span{font-size:13px;color:#586782}
+  .note{font-size:13px;color:#66738c;text-align:center;margin:18px 0 4px}
+  @keyframes pulse{0%,100%{text-shadow:0 0 0 #ffffff00;transform:scale(1)}50%{text-shadow:0 0 18px #fff8;transform:scale(1.025)}}
+  @keyframes shine{0%{left:-35%}100%{left:130%}}
+  @media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.brand{border-radius:16px}.result-grid{grid-template-columns:1fr 1fr}.result-box:last-child{grid-column:1/-1}.option{padding:13px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1 class="academy">Student Care Academy</h1>
+    <p class="teacher">Teacher:-Tapan Mandal</p>
+  </header>
+  <h2 class="chapter">জীবজগতের নিয়ন্ত্রণ ও সমন্বয়</h2>
+  <p class="sub">গুরুত্বপূর্ণ 30টি MCQ • প্রতিটি প্রশ্নের মান 1</p>
+  <main class="panel" id="quizPanel">
+    <div class="stats">
+      <span class="pill" id="progressText">Question: 1/30</span>
+      <span class="pill" id="scoreText">Score: 0/30 | 1</span>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="quizContent">
+      <div class="qnum" id="qnum">QUESTION 1</div>
+      <h3 class="question" id="question"></h3>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="btn btn-primary" id="nextBtn" disabled>পরের প্রশ্ন →</button></div>
+    </div>
+  </main>
+  <p class="note">Student Care Academy • Practice Quiz</p>
+</div>
+<script>
+const questions = [
+ {q:"অক্সিন হরমোনের রাসায়নিক নাম কী?",o:["ইন্ডোল অ্যাসিটিক অ্যাসিড (IAA)","জিব্বেরেলিক অ্যাসিড (GA)","ন্যাপথালিন অ্যাসিটিক অ্যাসিড (NAA)","ইনডোল বিউটাইরিক অ্যাসিড (IBA)"],a:0},
+ {q:"বীজবিহীন ফল উৎপাদনে (পার্থেনোকার্পি) সাহায্য করে কোন হরমোন?",o:["কাইনিন","কৃত্রিম অক্সিন","জিব্বেরেলিন","ইথিলিন"],a:1},
+ {q:"উদ্ভিদের কোশ বিভাজন ত্বরান্বিত করে এবং বার্ধক্য বিলম্বিত করে কোন হরমোন?",o:["অক্সিন","জিব্বেরেলিন","সাইটোকাইনিন","ফ্লোরিজেন"],a:2},
+ {q:"ফার্নের শুক্রাণুর ম্যালিক অ্যাসিডের প্রভাবে ডিম্বাণুর দিকে চলনকে কী বলে?",o:["ফটোট্যাকটিক","কেমোট্যাকটিক","থার্মোন্যাস্টিক","হাইড্রোট্রপিক"],a:1},
+ {q:"গমনে সক্ষম একটি এককোষী উদ্ভিদ হলো—",o:["স্পাইরোগাইরা","ক্ল্যামাইডোমোনাস","মিউকর","অ্যাগারিকাস"],a:1},
+ {q:"উদ্ভিদের মূলের জলের উৎসের দিকে অগ্রসর হওয়া কী ধরনের চলন?",o:["অনুকূল জিওট্রপিক","প্রতিকূল ফটোট্রপিক","অনুকূল হাইড্রোট্রপিক","কেমোন্যাস্টিক"],a:2},
+ {q:"প্রভু গ্রন্থি বা Master Gland কাকে বলা হয়?",o:["থাইরয়েড গ্রন্থিকে","পিটুইটারি গ্রন্থিকে","অ্যাড্রেনাল গ্রন্থিকে","অগ্ন্যাশয়কে"],a:1},
+ {q:"ইনসুলিন হরমোন কোথা থেকে ক্ষরিত হয়?",o:["অগ্ন্যাশয়ের আলফা কোশ থেকে","অগ্ন্যাশয়ের বিটা কোশ থেকে","পিটুইটারি গ্রন্থি থেকে","থাইরয়েড গ্রন্থি থেকে"],a:1},
+ {q:"রক্তে শর্করার মাত্রা বৃদ্ধি করে কোন হরমোন?",o:["ইনসুলিন","গ্লুকাগন","থাইরক্সিন","ইস্ট্রোজেন"],a:1},
+ {q:"ডায়াবেটিস ইনসিপিডাস বা বহুমূত্র রোগ হয় কোন হরমোনের অভাবে?",o:["ADH বা ভেসোপ্রেসিন","ইনসুলিন","STH","থাইরক্সিন"],a:0},
+ {q:"ব্যাঙাচির রূপান্তরে সাহায্য করে কোন হরমোন?",o:["অ্যাড্রেনালিন","থাইরক্সিন","টেস্টোস্টেরন","ইনসুলিন"],a:1},
+ {q:"মানবদেহে 'জরুরিকালীন' বা 'আপৎকালীন' হরমোন কোনটি?",o:["থাইরক্সিন","অ্যাড্রেনালিন","ইনসুলিন","প্রোজেস্টেরন"],a:1},
+ {q:"একটি নিউরোট্রান্সমিটার (Neurotransmitter)-এর উদাহরণ হলো—",o:["ইনসুলিন","অ্যাসিটাইলকোলিন","সাইটোকাইনিন","গ্লুকাগন"],a:1},
+ {q:"দুটি নিউরনের সংযোগস্থলকে কী বলে?",o:["ডেনড্রন","অ্যাক্সন","সাইন্যাপস বা স্নায়ুসন্নিধি","স্নায়ুগ্রন্থি"],a:2},
+ {q:"মানবদেহে করোটিক স্নায়ুর (Cranial Nerves) সংখ্যা কত?",o:["10 জোড়া","12 জোড়া","31 জোড়া","33 জোড়া"],a:1},
+ {q:"মানবদেহে সুষুম্না স্নায়ুর (Spinal Nerves) সংখ্যা কত?",o:["12 জোড়া","23 জোড়া","31 জোড়া","33 জোড়া"],a:2},
+ {q:"মানুষের দেহের ভারসাম্য নিয়ন্ত্রণে সাহায্য করে মস্তিষ্কের কোন অংশ?",o:["গুরুমস্তিষ্ক","লঘুমস্তিষ্ক","হাইপোথ্যালামাস","থ্যালামাস"],a:1},
+ {q:"মানুষের শ্বাসকার্য ও হৃৎস্পন্দন নিয়ন্ত্রণকারী স্নায়ুকেন্দ্রটি মস্তিষ্কের কোথায় অবস্থিত?",o:["লঘুমস্তিষ্কে","সুষুম্নাশীর্ষকে (মেডালা অবলংগাটা)","পনস্-এ","গুরুমস্তিষ্কে"],a:1},
+ {q:"চোখের রেটিনা ও অপটিক স্নায়ুর মিলনস্থলকে কী বলে?",o:["পীতবিন্দু","অন্ধবিন্দু","কর্নিয়া","আইরিস"],a:1},
+ {q:"মৃদু আলোতে বা অন্ধকারে দেখতে সাহায্য করে চোখের কোন কোশ?",o:["রড কোশ","কোন কোশ","গ্যাংলিয়ন কোশ","বাইপোলার কোশ"],a:0},
+ {q:"মায়োপিয়া বা নিকট দৃষ্টি ত্রুটি দূর করতে কোন লেন্স যুক্ত চশমা ব্যবহার করা হয়?",o:["উত্তল লেন্স","অবতল লেন্স","বাইফোকাল লেন্স","সিলিন্ড্রিকাল লেন্স"],a:1},
+ {q:"হাইপারমেট্রোপিয়া বা দূর দৃষ্টি ত্রুটি দূর করতে কোন লেন্স ব্যবহার করা হয়?",o:["অবতল লেন্স","উত্তল লেন্স","বাইফোকাল লেন্স","প্রোগ্রেসিভ লেন্স"],a:1},
+ {q:"অ্যামিবার গমন অঙ্গের নাম কী?",o:["সিলিয়া","ফ্লাজেলা","ক্ষণপদ বা সিউডোপোডিয়া","মাংসল পদ"],a:2},
+ {q:"প্যারামেসিয়ামের গমন অঙ্গের নাম কী?",o:["ফ্লাজেলা","সিলিয়া","ক্ষণপদ","সিটা"],a:1},
+ {q:"মাছের গমনে সাহায্যকারী 'V' আকৃতির পেশির নাম কী?",o:["পেক্টোরালিস পেশি","মায়োটোম পেশি","বাইসেপস পেশি","ল্যাটিসিমাস পেশি"],a:1},
+ {q:"পায়রার ডানায় থাকা বড়ো পালক বা রেমিজেস (Remiges)-এর সংখ্যা কয়টি?",o:["12টি","15টি","23টি","10টি"],a:2},
+ {q:"মানুষের হাতের কনুইতে কোন ধরনের অস্থিসন্ধি দেখা যায়?",o:["বল ও সকেট সন্ধি","কবজা সন্ধি (Hinge joint)","পিভট সন্ধি","স্যাডল সন্ধি"],a:1},
+ {q:"মানবদেহে বল ও সকেট (Ball and Socket) সন্ধির একটি উদাহরণ হলো—",o:["হাঁটুর সন্ধি","স্কন্ধ বা কাঁধের সন্ধি","কনুইয়ের সন্ধি","গোড়ালির সন্ধি"],a:1},
+ {q:"যে পেশির সংকোচনে ভাঁজ করা অঙ্গ প্রসারিত হয়, তাকে কী বলে?",o:["ফ্লেক্সর পেশি","এক্সটেনসর পেশি","অ্যাবডাক্টর পেশি","রোটেটর পেশি"],a:1},
+ {q:"ট্রাইসেপস (Triceps) পেশিটি কী ধরনের পেশির উদাহরণ?",o:["ফ্লেক্সর পেশি","এক্সটেনসর পেশি","অ্যাডাক্টর পেশি","অ্যাবডাক্টর পেশি"],a:1}
+];
+let current = 0, score = 0, answered = false;
+let examCount = Number(localStorage.getItem("sca_control_coordination_exam_count") || 0) + 1;
+localStorage.setItem("sca_control_coordination_exam_count", String(examCount));
+const $ = id => document.getElementById(id);
+function renderQuestion(){
+  answered = false;
+  const item = questions[current];
+  $("qnum").textContent = "QUESTION " + (current + 1);
+  $("progressText").textContent = "Question: " + (current + 1) + "/" + questions.length;
+  $("scoreText").textContent = "Score: " + score + "/" + questions.length + " | " + examCount;
+  $("progressBar").style.width = (current / questions.length * 100) + "%";
+  $("question").textContent = item.q;
+  $("options").innerHTML = "";
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = current === questions.length - 1 ? "ফলাফল দেখুন →" : "পরের প্রশ্ন →";
+  item.o.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerHTML = "<strong>" + ["(ক)","(খ)","(গ)","(ঘ)"][index] + "</strong> " + option;
+    btn.addEventListener("click", () => chooseAnswer(index));
+    $("options").appendChild(btn);
+  });
+}
+function chooseAnswer(index){
+  if(answered) return;
+  answered = true;
+  const item = questions[current];
+  const buttons = [...$("options").children];
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");});
+  if(index === item.a){
+    score++;
+    $("feedback").textContent = "সঠিক উত্তর! +1 নম্বর";
+    $("feedback").className = "feedback good";
+  } else {
+    buttons[index].classList.add("wrong");
+    $("feedback").textContent = "ভুল উত্তর। সঠিক উত্তর: " + ["(ক)","(খ)","(গ)","(ঘ)"][item.a] + " " + item.o[item.a];
+    $("feedback").className = "feedback bad";
+  }
+  $("scoreText").textContent = "Score: " + score + "/" + questions.length + " | " + examCount;
+  $("progressBar").style.width = ((current + 1) / questions.length * 100) + "%";
+  $("nextBtn").disabled = false;
+}
+$("nextBtn").addEventListener("click",()=>{
+  if(!answered) return;
+  if(current < questions.length - 1){current++;renderQuestion();}
+  else showResult();
+});
+function showResult(){
+  $("progressBar").style.width = "100%";
+  const percent = Math.round(score / questions.length * 100);
+  let message = percent >= 90 ? "অসাধারণ! দারুণ প্রস্তুতি!" : percent >= 70 ? "খুব ভালো! আরও একটু অনুশীলন করুন।" : percent >= 40 ? "ভালো চেষ্টা! ভুল উত্তরগুলো আবার দেখে নিন।" : "আরও অনুশীলন করুন, আপনি পারবেন!";
+  $("quizContent").innerHTML = `
+    <div class="result">
+      <div class="result-icon">${percent>=70?"🏆":"📘"}</div>
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>${message}</p>
+      <div class="score">Score: ${score}/30 <span style="font-size:18px;color:#68758d">| ${examCount}</span></div>
+      <div class="result-grid">
+        <div class="result-box"><strong>${score}</strong><span>সঠিক উত্তর</span></div>
+        <div class="result-box"><strong>${30-score}</strong><span>ভুল উত্তর</span></div>
+        <div class="result-box"><strong>${percent}%</strong><span>প্রাপ্ত শতাংশ</span></div>
+      </div>
+      <button class="btn btn-primary" id="retryBtn">আবার পরীক্ষা দিন ↻</button>
+    </div>`;
+  $("progressText").textContent = "Completed: 30/30";
+  $("scoreText").textContent = "Score: " + score + "/30 | " + examCount;
+  $("retryBtn").addEventListener("click",()=>{
+    examCount++;
+    localStorage.setItem("sca_control_coordination_exam_count",String(examCount));
+    current=0;score=0;
+    $("quizContent").innerHTML = `<div class="qnum" id="qnum">QUESTION 1</div><h3 class="question" id="question"></h3><div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="btn btn-primary" id="nextBtn" disabled>পরের প্রশ্ন →</button></div>`;
+    $("nextBtn").addEventListener("click",()=>{
+      if(!answered) return;
+      if(current < questions.length - 1){current++;renderQuestion();}
+      else showResult();
+    });
+    renderQuestion();
+  });
+}
+renderQuestion();
+</script>
+</body>
+</html>

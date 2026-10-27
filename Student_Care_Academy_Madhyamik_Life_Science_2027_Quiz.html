@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক জীবন বিজ্ঞান 2027 | Student Care Academy</title>
+<style>
+  :root{--navy:#10254d;--blue:#1d4ed8;--gold:#fbbf24;--green:#15803d;--red:#b91c1c;--paper:#f4f7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:linear-gradient(135deg,#081735,#173b75 55%,#6d28d9);color:#172033;min-height:100vh;padding:18px}
+  .app{max-width:850px;margin:0 auto}
+  .brand{background:linear-gradient(100deg,#fff,#fff8db);border:3px solid var(--gold);border-radius:18px;padding:18px 12px;text-align:center;box-shadow:0 12px 28px #0004;margin-bottom:18px;overflow:hidden}
+  .brand h1{margin:0;font-size:clamp(22px,5vw,36px);font-weight:900;color:#10254d;animation:glow 2.2s ease-in-out infinite alternate}
+  .brand p{margin:7px 0 0;font-weight:800;color:#b45309;font-size:clamp(14px,3vw,20px);animation:slide 3s ease-in-out infinite}
+  @keyframes glow{from{text-shadow:0 0 2px #fbbf24;transform:scale(1)}to{text-shadow:0 0 13px #f59e0b,0 0 22px #fcd34d;transform:scale(1.015)}}
+  @keyframes slide{0%,100%{letter-spacing:0}50%{letter-spacing:1.2px}}
+  .panel{background:#fff;border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 18px 40px #0004}
+  .topline{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .tag{background:#e0eaff;color:#12377b;border-radius:999px;padding:8px 12px;font-weight:800;font-size:14px}
+  .progress-wrap{height:9px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:12px 0 22px}
+  .progress{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:width .3s}
+  .question{font-size:clamp(18px,3.8vw,24px);line-height:1.65;font-weight:800;margin:10px 0 18px}
+  .options{display:grid;gap:11px}
+  .option{width:100%;text-align:left;border:2px solid #dbe3f2;background:#f8faff;border-radius:13px;padding:13px 15px;font:inherit;font-size:clamp(15px,3.3vw,18px);line-height:1.5;cursor:pointer;transition:.18s;color:#172033}
+  .option:hover:not(:disabled){border-color:#2563eb;background:#eff6ff;transform:translateY(-1px)}
+  .option:disabled{cursor:default;opacity:1}
+  .option.correct{border-color:#16a34a;background:#dcfce7;color:#14532d;font-weight:800}
+  .option.wrong{border-color:#dc2626;background:#fee2e2;color:#7f1d1d;font-weight:800}
+  .feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;font-weight:800;line-height:1.5}
+  .feedback.show{display:block}.feedback.good{background:#dcfce7;color:#166534}.feedback.bad{background:#fee2e2;color:#991b1b}
+  .actions{display:flex;justify-content:flex-end;margin-top:20px}
+  .btn{border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:900;cursor:pointer;background:linear-gradient(100deg,#1d4ed8,#6d28d9);color:#fff;box-shadow:0 5px 12px #1d4ed844}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .result{display:none;text-align:center;padding:10px 0}
+  .result h2{font-size:clamp(25px,5vw,36px);color:#10254d;margin:8px 0}
+  .score-circle{width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:20px auto;background:linear-gradient(135deg,#dbeafe,#ede9fe);border:6px solid #6366f1;color:#172554}
+  .score-circle strong{font-size:40px}
+  .result p{font-size:18px;line-height:1.6}
+  .review{margin-top:20px;text-align:left}
+  .review details{border:1px solid #dbe3f2;border-radius:10px;padding:10px 13px;margin:8px 0;background:#f8faff}
+  .review summary{font-weight:800;cursor:pointer;line-height:1.5}
+  .review p{font-size:15px;margin:8px 0 0}
+  .footer{text-align:center;color:#e5e7eb;font-size:13px;margin:16px 0 0}
+  @media(max-width:480px){body{padding:10px}.panel{border-radius:15px}.option{padding:12px}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <main class="panel">
+    <div id="quiz">
+      <div class="topline">
+        <span class="tag">মাধ্যমিক জীবন বিজ্ঞান 2027</span>
+        <span class="tag" id="count">প্রশ্ন 1 / 30</span>
+        <span class="tag" id="score">Score: 0</span>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="actions"><button class="btn" id="next" disabled>পরের প্রশ্ন →</button></div>
+    </div>
+    <section class="result" id="result">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>তোমার মোট স্কোর</p>
+      <div class="score-circle"><strong id="finalScore">0/30</strong><span>মোট স্কোর</span></div>
+      <p id="message"></p>
+      <p><strong>Exam Attempt:</strong> <span id="attempts">1</span></p>
+      <button class="btn" id="restart">আবার পরীক্ষা দাও ↻</button>
+      <div class="review"><h3>উত্তর পর্যালোচনা</h3><div id="reviewList"></div></div>
+    </section>
+  </main>
+  <div class="footer">অনুশীলন করো • আত্মবিশ্বাসের সঙ্গে এগিয়ে চলো</div>
+</div>
+<script>
+const questions = [
+{q:"ক্রোমোজোমের সেন্ট্রোমিয়ার একেবারে প্রান্তে অবস্থান করলে, সেই ক্রোমোজোমকে কী বলে?",o:["মেটাসেন্ট্রিক","সাব-মেটাসেন্ট্রিক","অ্যাক্রোসেন্ট্রিক","টেলোসেন্ট্রিক"],a:3},
+{q:"কাইনেটোকোর (Kinetochore) ক্রোমোজোমের কোন অংশের সাথে যুক্ত থাকে?",o:["টেলোমিয়ার","ক্রোমোমিয়ার","সেন্ট্রোমিয়ার","স্যাটেলাইট"],a:2},
+{q:"মানুষের জনন মাতৃকোশে (Primary Spermatocyte / Oocyte) ক্রোমোজোম সংখ্যা কত?",o:["23টি","46টি","22টি","44টি"],a:1},
+{q:"কোশচক্রের কোন দশায় কোশের বৃদ্ধি সবচেয়ে বেশি ঘটে এবং RNA ও প্রোটিন সংশ্লেষিত হয়?",o:["G1 দশা","S দশা","G2 দশা","M দশা"],a:0},
+{q:"উদ্ভিদকোশে কোশপাত বা সেল প্লেট (Cell plate) গঠনে সাহায্য করে কোন কোশ অঙ্গাণু?",o:["লাইসোজোম","ডিকটিওজোম (গলগি বডি)","রাইবোজোম","মাইটোকনড্রিয়া"],a:1},
+{q:"স্পিন্ডল ফাইবার বা বেমতন্তু মূলত কোন প্রোটিন দ্বারা গঠিত হয়?",o:["অ্যাকটিন","মায়োসিন","টিউবিউলিন","কোলাজেন"],a:2},
+{q:"ক্যারিওকাইনেসিসের পর প্রাণীকোশে সাইটোকাইনেসিস না ঘটলে যে বহু-নিউক্লিয়াসযুক্ত অবস্থার সৃষ্টি হয়, তাকে কী বলে?",o:["সিনোসাইট","সিনসিটিয়াম","প্লাজমোডিয়াম","ডাইক্যারিওন"],a:1},
+{q:"মিয়োসিস-I এর কোন উপদশায় ক্রোমোজোমের মধ্যে কায়াজমা (Chiasma) গঠিত হয়?",o:["লেপ্টোটিন","জাইগোটিন","প্যাকাইটিন","ডিপ্লোটিন"],a:3},
+{q:"ক্রসিং ওভারের ফলে সমসংস্থ ক্রোমোজোমের ক্রোমাটিড খণ্ডের বিনিময় ঘটাকে কী বলে?",o:["সাইনাপসিস","রিকম্বিনেশন","বাইভ্যালেন্ট","ডিসজাংশন"],a:1},
+{q:"প্লাসমোডিয়ামের বহুবিভাজন পদ্ধতিকে কী বলা হয়?",o:["কোরকোদগম","খণ্ডীভবন","সাইজোগনি","পুনরুৎপাদন"],a:2},
+{q:"রসালো মূলের সাহায্যে প্রাকৃতিক অঙ্গজ জনন সম্পন্ন করে কোন উদ্ভিদ?",o:["আদা","ওল","রাঙা আলু (মিষ্টি আলু)","কচুরিপানা"],a:2},
+{q:"পোরোগ্যামি (Porogamy) পদ্ধতিতে পরাগনালি ডিম্বকের কোন অংশ দিয়ে ভ্রূণস্থলীতে প্রবেশ করে?",o:["ডিম্বকমূল (Chalaza)","ডিম্বকত্বক (Integument)","ডিম্বকরন্ধ্র (Micropyle)","ডিম্বাশয়"],a:2},
+{q:"সপুষ্পক উদ্ভিদের শস্য (Endosperm) নিউক্লিয়াসের ক্রোমোজোম প্রকৃতি কীরূপ?",o:["হ্যাপ্লয়েড (n)","ডিপ্লয়েড (2n)","ট্রিপ্লয়েড (3n)","টেট্রাপ্লয়েড (4n)"],a:2},
+{q:"মাইক্রোপ্রোপাগেশন (Micropropagation) পদ্ধতিতে উৎপন্ন অবিকল মাতৃউদ্ভিদের বৈশিষ্ট্যযুক্ত উদ্ভিদগুলিকে কী বলে?",o:["ক্যালাস","এক্সপ্ল্যান্ট","সোমাক্লোন (বা ক্লোন)","প্লান্টলেট"],a:2},
+{q:"মানব বিকাশের কোন দশায় মানুষের প্রজনন অঙ্গের পূর্ণতা এবং গৌণ যৌন বৈশিষ্ট্যের বিকাশ ঘটে?",o:["শৈশব","বয়ঃসন্ধিকাল","পরিণত দশা","বার্ধক্য"],a:1},
+{q:"ক্রোমোজোমের যে নির্দিষ্ট বিন্দু বা স্থানে জিন অবস্থান করে, তাকে কী বলে?",o:["লোকাস","অ্যালিল","ক্রোমোমিয়ার","কাইনেটোকোর"],a:0},
+{q:"মাইটোসিস বিভাজনের সবচেয়ে দীর্ঘস্থায়ী দশা কোনটি?",o:["প্রফেজ","মেটাফেজ","অ্যানাফেজ","টেলোফেজ"],a:0},
+{q:"একটি মাতৃকোশ (2n) থেকে মিয়োসিস বিভাজনের শেষে কয়টি হ্যাপ্লয়েড (n) অপত্য কোশ সৃষ্টি হয়?",o:["2টি","4টি","6টি","8টি"],a:1},
+{q:"জোড়কলম বা গ্রাফটিং (Grafting) পদ্ধতিতে মাটির সাথে যুক্ত উন্নত মূলবিশিষ্ট ডালটিকে কী বলে?",o:["স্টক","সিয়ন","বুলবিল","অফসেট"],a:0},
+{q:"পাখির সাহায্যে পরাগযোগ ঘটাকে বিজ্ঞানের ভাষায় কী বলে?",o:["অ্যানিমোফিলি","এন্টোমোফিলি","অরনিথোফিলি","হাইড্রোফিলি"],a:2},
+{q:"বয়ঃসন্ধিকালে ছেলেদের পেশিবহুল শরীর এবং গৌণ যৌন লক্ষণ প্রকাশে মুখ্য ভূমিকা পালনকারী হরমোনটি হলো—",o:["ইস্ট্রোজেন","টেস্টোস্টেরন","প্রজেস্টেরন","ইনসুলিন"],a:1},
+{q:"জীবের শুষ্ক ওজন (Dry weight) অপরিবর্তনীয়ভাবে বৃদ্ধি পাওয়াকে কী বলে?",o:["বিকাশ","জনন","বৃদ্ধি","বিভেদন"],a:2},
+{q:"গুড়িকন্দ (Corm) এর সাহায্যে প্রাকৃতিক অঙ্গজ বংশবিস্তার করে কে?",o:["ওল","আলু","আদা","কচুরিপানা"],a:0},
+{q:"যে সমস্ত ক্রোমোজোমে স্যাটেলাইট (Satellite) নামক গোলাকার অংশ থাকে, তাদের কী বলা হয়?",o:["সেক্স ক্রোমোজোম","SAT ক্রোমোজোম","অটোজোম","মেটাসেন্ট্রিক ক্রোমোজোম"],a:1},
+{q:"কোন কোশ বিভাজনকে প্রত্যক্ষ বিভাজন বলা হয়?",o:["মাইটোসিস","মিয়োসিস","অ্যামাইটোসিস","সাইটোকাইনেসিস"],a:2},
+{q:"ফার্নের প্রোথ্যালাস (Prothallus) বা লিঙ্গধর উদ্ভিদটি দেখতে সাধারণত কীরূপ হয়?",o:["সূত্রাকার","গোলাকার","হৃৎপিণ্ডাকার","দণ্ডাকার"],a:2},
+{q:"হাইড্রা (Hydra) নামক প্রাণীটি প্রধানত কোন পদ্ধতিতে অযৌন জনন সম্পন্ন করে?",o:["বহুবিভাজন","খণ্ডীভবন","কোরকোদগম (Budding)","রেণু উৎপাদন"],a:2},
+{q:"নিষেকের পর সপুষ্পক উদ্ভিদের জাইগোট (Zygote) বিভাজিত হয়ে কিসে পরিণত হয়?",o:["ফলে","বীজে","ভ্রূণে","শস্যে"],a:2},
+{q:"কোন নাইট্রোজেন বেসটি শুধুমাত্র DNA-তে থাকে কিন্তু RNA-তে থাকে না?",o:["অ্যাডেনিন","ইউরাসিল","সাইটোসিন","থাইমিন"],a:3},
+{q:"মিয়োসিস-I বিভাজনের সময় সমসংস্থ ক্রোমোজোমগুলি পরস্পর থেকে বিচ্ছিন্ন হয়ে বিপরীত মেরুর দিকে যাওয়াকে কী বলে?",o:["সাইনাপসিস","ক্রসিং ওভার","ডিসজাংশন (পৃথগভবন)","কায়াজমা"],a:2}
+];
+let index=0, score=0, answered=false, attempts=Number(localStorage.getItem("sca_lifescience_attempts")||0);
+const $=id=>document.getElementById(id);
+function render(){
+  answered=false;
+  $("count").textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+  $("score").textContent=`Score: ${score}`;
+  $("progress").style.width=`${index/questions.length*100}%`;
+  $("question").textContent=`${index+1}. ${questions[index].q}`;
+  $("options").innerHTML="";
+  $("feedback").className="feedback";$("feedback").textContent="";
+  $("next").disabled=true;
+  $("next").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরের প্রশ্ন →";
+  questions[index].o.forEach((option,i)=>{
+    const b=document.createElement("button");b.className="option";b.textContent=`${["(ক)","(খ)","(গ)","(ঘ)"][i]} ${option}`;
+    b.onclick=()=>choose(i);$("options").appendChild(b);
+  });
+}
+function choose(choice){
+  if(answered)return;answered=true;
+  const q=questions[index], buttons=[...$("options").children];
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&choice!==q.a)b.classList.add("wrong")});
+  const f=$("feedback");f.classList.add("show");
+  if(choice===q.a){score++;f.classList.add("good");f.textContent="সঠিক উত্তর! +1 নম্বর";}
+  else{f.classList.add("bad");f.textContent=`ভুল উত্তর। সঠিক উত্তর: ${["(ক)","(খ)","(গ)","(ঘ)"][q.a]} ${q.o[q.a]}`;}
+  $("score").textContent=`Score: ${score}`;$("next").disabled=false;
+}
+function finish(){
+  $("quiz").style.display="none";$("result").style.display="block";
+  attempts++;localStorage.setItem("sca_lifescience_attempts",String(attempts));
+  $("finalScore").textContent=`${score}/${questions.length}`;$("attempts").textContent=String(attempts);
+  const pct=score/questions.length*100;
+  $("message").textContent=pct>=80?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":pct>=50?"ভালো চেষ্টা! ভুল হওয়া প্রশ্নগুলো আবার অনুশীলন করো।":"আরও অনুশীলন করো—তুমি অবশ্যই উন্নতি করবে।";
+  $("progress").style.width="100%";
+  $("reviewList").innerHTML="";
+  questions.forEach((q,i)=>{const d=document.createElement("details");const s=document.createElement("summary");s.textContent=`${i+1}. ${q.q}`;const p=document.createElement("p");p.textContent=`সঠিক উত্তর: ${["(ক)","(খ)","(গ)","(ঘ)"][q.a]} ${q.o[q.a]}`;d.append(s,p);$("reviewList").appendChild(d)});
+}
+$("next").onclick=()=>{if(!answered)return;if(index<questions.length-1){index++;render()}else finish()};
+$("restart").onclick=()=>{index=0;score=0;$("result").style.display="none";$("quiz").style.display="block";render();window.scrollTo({top:0,behavior:"smooth"})};
+render();
+</script>
+</body>
+</html>

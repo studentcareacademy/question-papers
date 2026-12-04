@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরিবেশের জন্য ভাবনা | Student Care Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--gold:#f5c542;--navy:#071b3b;--blue:#123d78;--cyan:#16c7d9;--green:#19a66a;--red:#e74c3c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#173d72 0,#07172f 52%,#030b18 100%);font-family:'Hind Siliguri',sans-serif;color:#fff;padding:18px}
+.wrapper{max-width:850px;margin:0 auto}
+.brand{text-align:center;padding:18px 12px 20px;border:1px solid rgba(245,197,66,.5);border-radius:18px;background:linear-gradient(120deg,rgba(8,28,59,.95),rgba(18,61,120,.8));box-shadow:0 0 25px rgba(22,199,217,.15);margin-bottom:18px}
+.brand h1{font-size:clamp(23px,5vw,38px);margin:0;color:var(--gold);font-weight:800;letter-spacing:.3px;animation:glow 2s ease-in-out infinite alternate;text-shadow:0 0 10px rgba(245,197,66,.4)}
+.brand p{margin:5px 0 0;font-size:17px;font-weight:600;color:#fff;animation:fade 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #f5c542,0 0 12px #f5c542}to{text-shadow:0 0 12px #fff0a6,0 0 25px #f5c542}}
+@keyframes fade{from{opacity:.7}to{opacity:1}}
+.heading{text-align:center;margin:14px 0 18px}
+.heading h2{font-size:clamp(20px,4vw,28px);margin:0;color:#fff}
+.heading span{color:var(--cyan);font-size:15px}
+.panel{background:linear-gradient(145deg,#102d56,#0a1d3a);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.pill{background:#06152b;border:1px solid rgba(22,199,217,.55);padding:8px 13px;border-radius:30px;font-weight:700;color:#fff}
+.pill strong{color:var(--gold);font-size:20px;margin-left:5px}
+.progress{height:8px;background:#06152b;border-radius:10px;overflow:hidden;margin-bottom:22px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .3s}
+.qno{color:var(--gold);font-size:16px;font-weight:700;margin-bottom:8px}
+.question{font-size:clamp(19px,3.8vw,24px);line-height:1.55;font-weight:700;margin:0 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:1px solid rgba(255,255,255,.25);background:#0a2143;color:#fff;border-radius:13px;padding:13px 15px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;min-height:58px;transition:.2s}
+.option:hover:not(:disabled){border-color:var(--gold);background:#173d72;transform:translateY(-2px)}
+.option .letter{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#174b83;color:var(--gold);margin-right:9px;font-weight:800}
+.option.correct{background:rgba(25,166,106,.22);border:2px solid #29d68b}
+.option.wrong{background:rgba(231,76,60,.2);border:2px solid #ff7568}
+.option:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:12px;font-size:17px;font-weight:700}
+.feedback.show{display:block}
+.feedback.good{background:rgba(25,166,106,.18);border:1px solid #29d68b;color:#9effce}
+.feedback.bad{background:rgba(231,76,60,.15);border:1px solid #ff7568;color:#ffd0ca}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{border:0;border-radius:30px;padding:12px 28px;background:linear-gradient(90deg,#f5c542,#ffdf76);color:#13233c;font:800 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(245,197,66,.2)}
+button.primary:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center;display:none}
+.result h2{font-size:30px;color:var(--gold);margin:5px 0 8px}
+.score{font-size:clamp(42px,10vw,68px);font-weight:800;color:#fff;margin:5px 0}
+.result p{font-size:18px;margin:8px 0 20px}
+.result .sub{color:#b9d7f8;font-size:15px}
+.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.option{min-height:54px}.brand{padding:15px 8px}.brand p{font-size:15px}.topline{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <div class="heading">
+    <h2>অধ্যায়: পরিবেশের জন্য ভাবনা</h2>
+    <span>মাধ্যমিক ২০২৭ • গুরুত্বপূর্ণ ৫০টি MCQ</span>
+  </div>
+  <main class="panel">
+    <div id="quiz">
+      <div class="topline">
+        <div class="pill">প্রশ্ন <span id="qnum">1</span> / 50</div>
+        <div class="pill">Score <strong id="score">0</strong> <span style="color:#9bbce3">| Exam <b id="attempt">1</b></span></div>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="qno" id="questionLabel">প্রশ্ন 1</div>
+      <h3 class="question" id="question"></h3>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="primary" id="next" disabled>পরবর্তী প্রশ্ন →</button></div>
+    </div>
+    <section class="result" id="result">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <div class="score"><span id="finalScore">0</span> / 50</div>
+      <p id="message"></p>
+      <p class="sub">Exam <span id="finalAttempt">1</span> • Student Care Academy</p>
+      <div class="result-actions">
+        <button class="primary" id="retry">আবার পরীক্ষা দাও ↻</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+{q:"বায়ুমণ্ডলের যে স্তরে ঝড়, বৃষ্টি, বজ্রপাত ইত্যাদি প্রাকৃতিক ঘটনাগুলি ঘটে, তা হলো—",o:["স্ট্র্যাটোস্ফিয়ার","ট্রপোস্ফিয়ার","মেসোস্ফিয়ার","থার্মোস্ফিয়ার"],a:1},
+{q:"বায়ুমণ্ডলের শীতলতম স্তর কোনটি?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","এক্সোস্ফিয়ার"],a:2},
+{q:"স্ট্র্যাটোস্ফিয়ারের উচ্চতা বৃদ্ধির সাথে উষ্ণতার কী পরিবর্তন ঘটে?",o:["হ্রাস পায়","বৃদ্ধি পায়","অপরিবর্তিত থাকে","প্রথমে বাড়ে ও পরে কমে"],a:1},
+{q:"জেট বিমানগুলি সাধারণত বায়ুমণ্ডলের কোন স্তর দিয়ে চলাচল করে?",o:["ট্রপোস্ফিয়ার","মেসোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","আয়নোস্ফিয়ার"],a:2},
+{q:"মেরুজ্যোতি বা অরোরা (Aurora) বায়ুমণ্ডলের কোন স্তরে দেখা যায়?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","আয়নোস্ফিয়ার (থার্মোস্ফিয়ার)"],a:3},
+{q:"পৃথিবীতে আগত বেতার তরঙ্গ বায়ুমণ্ডলের কোন স্তর থেকে প্রতিফলিত হয়ে ফিরে আসে?",o:["ওজোনোস্ফিয়ার","আয়নোস্ফিয়ার","ট্রপোস্ফিয়ার","ম্যাগনেটোস্ফিয়ার"],a:1},
+{q:"বায়ুমণ্ডলের কোন স্তরটি 'ক্ষুব্ধমণ্ডল' নামে পরিচিত?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","থার্মোস্ফিয়ার"],a:0},
+{q:"ট্রপোস্ফিয়ারে প্রতি 1 km উচ্চতা বৃদ্ধিতে উষ্ণতা কতটা হ্রাস পায়?",o:["5.5°C","6.5°C","7.5°C","10°C"],a:1},
+{q:"ওজোন স্তর বায়ুমণ্ডলের কোন স্তরে অবস্থিত?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","এক্সোস্ফিয়ার"],a:1},
+{q:"ওজোন স্তরের ঘনত্ব পরিমাপের একক কী?",o:["পাস্কাল","ডবসন (DU)","ডেসিবেল","বার"],a:1},
+{q:"ওজোন গহ্বর (Ozone Hole) প্রথম কোথায় আবিষ্কৃত হয়?",o:["সুমেরু অঞ্চলে","কুমেরু (আন্টার্কটিকা) অঞ্চলে","নিরক্ষীয় অঞ্চলে","মরু অঞ্চলে"],a:1},
+{q:"সূর্যের কোন রশ্মি ওজোন স্তর দ্বারা শোষিত হয়?",o:["অবলোহিত রশ্মি","অতিবেগুনি রশ্মি (UV)","গামা রশ্মি","এক্স-রশ্মি"],a:1},
+{q:"CFC-র কোন পরমাণুটি ওজোন স্তর ধ্বংসের জন্য প্রধানত দায়ী?",o:["কার্বন","ফ্লুরিন","ক্লোরিন","হাইড্রোজেন"],a:2},
+{q:"একটি সক্রিয় ক্লোরিন পরমাণু (Cl) প্রায় কতগুলি ওজোন (O₃) অণুকে ধ্বংস করতে পারে?",o:["100টি","1,000টি","1 লক্ষটি","10 লক্ষটি"],a:2},
+{q:"ওজোন স্তর ক্ষয়ের সাথে সম্পর্কিত আন্তর্জাতিক চুক্তিটি হলো—",o:["কিয়োটো প্রোটোকল","মন্ট্রিল প্রোটোকল","প্যারিস চুক্তি","রামসার কনভেনশন"],a:1},
+{q:"প্রধান গ্রিনহাউস গ্যাস কোনটি?",o:["CH₄","N₂O","CO₂","O₃"],a:2},
+{q:"বিশ্ব উষ্ণায়নে (Global Warming) কোন গ্যাসটির অবদান সবচেয়ে বেশি?",o:["মিথেন","কার্বন ডাইঅক্সাইড","ক্লোরোফ্লুরোকার্বন","নাইট্রাস অক্সাইড"],a:1},
+{q:"নিচের কোন গ্যাসটি গ্রিনহাউস গ্যাস নয়?",o:["জলীয় বাষ্প","মিথেন","অক্সিজেন (O₂)","ওজোন"],a:2},
+{q:"গ্রিনহাউস প্রভাবের সঙ্গে পৃথিবী থেকে নির্গত কোন রশ্মির শোষণ জড়িত?",o:["অতিবেগুনি রশ্মি","অবলোহিত রশ্মি (IR)","দৃশ্যমান আলো","মহাজাগতিক রশ্মি"],a:1},
+{q:"গ্রিনহাউস গ্যাস নির্গমন হ্রাস করার জন্য স্বাক্ষরিত চুক্তিটি হলো—",o:["মন্ট্রিল প্রোটোকল","কিয়োটো প্রোটোকল","বসুন্ধরা সম্মেলন","জেনেভা চুক্তি"],a:1},
+{q:"ধানখেত ও জলাভূমি থেকে উৎপন্ন একটি প্রধান গ্রিনহাউস গ্যাস হলো—",o:["SO₂","CH₄","CFC","NO₂"],a:1},
+{q:"কোন গ্রিনহাউস গ্যাসটির তাপ শোষণ ক্ষমতা CO₂ অপেক্ষা প্রায় 25 গুণ বেশি?",o:["CH₄","N₂O","জলীয় বাষ্প","O₃"],a:0},
+{q:"জীবাশ্ম জ্বালানি নয় কোনটি?",o:["কয়লা","পেট্রোলিয়াম","প্রাকৃতিক গ্যাস","বায়োগ্যাস"],a:3},
+{q:"নিচের কোন কয়লাটিতে কার্বনের পরিমাণ সবচেয়ে বেশি থাকে?",o:["পিট","লিগনাইট","বিটুমিনাস","অ্যানথ্রাসাইট"],a:3},
+{q:"কোন জ্বালানিটির তাপনমূল্য (Calorific Value) সবচেয়ে বেশি?",o:["কাঠ","কয়লা","কেরোসিন","হাইড্রোজেন গ্যাস"],a:3},
+{q:"তাপনমূল্যের SI একক কী?",o:["J·kg","kJ·g⁻¹","J·kg⁻¹","Cal·g⁻¹"],a:2},
+{q:"LPG-এর প্রধান উপাদান কোনটি?",o:["মিথেন","বিউটেন","ইথেন","প্রোপেন"],a:1},
+{q:"রান্নার গ্যাসের (LPG) সিলিন্ডারে গ্যাস লিক হলে তীব্র গন্ধ পাওয়ার জন্য কী মেশানো হয়?",o:["মিথাইল মারক্যাপ্টান","ইথাইল মারক্যাপ্টান","ক্লোরোফর্ম","অ্যামোনিয়া"],a:1},
+{q:"CNG-এর প্রধান উপাদান কী?",o:["বিউটেন","প্রোপেন","মিথেন","হাইড্রোজেন"],a:2},
+{q:"কোন জ্বালানিটি পরিবেশ বান্ধব (তুলনামূলকভাবে কম দূষণ ঘটায়)?",o:["ডিজেল","কয়লা","CNG","কাঠ"],a:2},
+{q:"বায়োগ্যাস প্ল্যান্টে কোন ব্যাকটেরিয়ার সাহায্যে জৈব বর্জ্য বিয়োজিত হয়ে বায়োগ্যাস উৎপন্ন হয়?",o:["অ্যাজোটোব্যাক্টর","মিথানোজেনিক ব্যাকটেরিয়া","রাইজোবিয়াম","ল্যাকটোব্যাসিলাস"],a:1},
+{q:"একটি অচিরাচরিত বা পুনর্নবীকরণযোগ্য শক্তির উৎস হলো—",o:["পেট্রোল","প্রাকৃতিক গ্যাস","সৌরশক্তি","কয়লা"],a:2},
+{q:"সৌরকোষ (Solar Cell) তৈরিতে কোন অর্ধপরিবাহী মৌলটি প্রধানত ব্যবহৃত হয়?",o:["তামা","সিলিকন","অ্যালুমিনিয়াম","লোহা"],a:1},
+{q:"একটি আদর্শ সৌরকোষ থেকে প্রাপ্ত বিভবপ্রভেদের মান প্রায় কত?",o:["0.5 V – 1.0 V","5 V – 10 V","12 V","220 V"],a:0},
+{q:"বায়ুকলের (Windmill) সাহায্যে তড়িৎ উৎপাদনের জন্য বায়ুর ন্যূনতম বেগ কত হওয়া প্রয়োজন?",o:["5 km/h","10 km/h","15 km/h","40 km/h"],a:2},
+{q:"ভারতের কোথায় বৃহত্তম বায়ুশক্তি উৎপাদন কেন্দ্র অবস্থিত?",o:["দীঘা (পশ্চিমবঙ্গ)","মুপ্পান্ডাল (তামিলনাড়ু)","কচ্ছ (গুজরাট)","লাদাখ"],a:1},
+{q:"ভূ-তাপীয় শক্তি (Geothermal Energy) উৎপাদনের প্রধান উৎস কী?",o:["সূর্যের তাপ","পৃথিবীর অভ্যন্তরের ম্যাগমা বা হট স্পট","সমুদ্রের ঢেউ","বায়ুপ্রবাহ"],a:1},
+{q:"ভারতের একটি উল্লেখযোগ্য ভূ-তাপীয় শক্তি উৎপাদন কেন্দ্র হলো—",o:["মণিকরণ (হিমাচল প্রদেশ)","সুন্দরবন (পশ্চিমবঙ্গ)","তারাপুর (মহারাষ্ট্র)","কালপক্কম (তামিলনাড়ু)"],a:0},
+{q:"জোয়ার-ভাটার শক্তিকে কাজে লাগিয়ে তড়িৎ উৎপাদনের উপযুক্ত স্থান ভারতের কোথায় রয়েছে?",o:["চিল্কা হ্রদ","সুন্দরবন ও কচ্ছ উপসাগর","ডাল হ্রদ","পুলিকট হ্রদ"],a:1},
+{q:"বায়োফুয়েল বা জৈব জ্বালানির একটি উদাহরণ হলো—",o:["ডিজেল","ইথানল (গ্যাসোহল)","কেরোসিন","ন্যাপথা"],a:1},
+{q:"কোন উদ্ভিদের বীজ থেকে বায়োডিজেল প্রস্তুত করা হয়?",o:["সূর্যমুখী","জ্যাট্রোফা (Jatropha)","সরিষা","নারকেল"],a:1},
+{q:"'ফায়ার আইস' (Fire Ice) বা আগুনে বরফ কাকে বলা হয়?",o:["শুষ্ক বরফকে","মিথেন হাইড্রেটকে","কঠিন অ্যামোনিয়াকে","তরল নাইট্রোজেনকে"],a:1},
+{q:"মিথেন হাইড্রেটের রাসায়নিক সংকেত কোনটি?",o:["CH₄·H₂O","4CH₄·23H₂O","CH₄·10H₂O","2CH₄·5H₂O"],a:1},
+{q:"মিথেন হাইড্রেট সাধারণত কোথায় সঞ্চিত থাকে?",o:["বায়ুমণ্ডলের ওজোন স্তরে","সমুদ্রের তলদেশে পাললিক শিলাস্তরে ও মেরু অঞ্চলের বরফের নিচে","আগ্নেয়গিরির গহ্বরে","মরুভূমির বালির নিচে"],a:1},
+{q:"কয়লা খনিতে জমে থাকা মিথেন গ্যাসকে কী বলা হয়?",o:["প্রোডিউসার গ্যাস","ওয়াটার গ্যাস","কোলবেড মিথেন (CBM)","মার্শ গ্যাস"],a:2},
+{q:"জ্বালানি কোশে (Fuel Cell) জ্বালানি হিসেবে সাধারণত কী ব্যবহৃত হয়?",o:["কার্বন","হাইড্রোজেন","নাইট্রোজেন","সালফার"],a:1},
+{q:"জ্বালানি কোশে কোন শক্তি কোন শক্তিতে রূপান্তরিত হয়?",o:["তাপশক্তি → তড়িৎশক্তি","রাসায়নিক শক্তি → তড়িৎশক্তি","যান্ত্রিক শক্তি → তড়িৎশক্তি","সৌরশক্তি → তড়িৎশক্তি"],a:1},
+{q:"নিচের কোনটি গ্রিনহাউস গ্যাস ও ওজোন স্তর ধ্বংসকারী গ্যাস—উভয় হিসেবেই কাজ করে?",o:["CO₂","CFC","CH₄","জলীয় বাষ্প"],a:1},
+{q:"বায়ুমণ্ডলের কোন স্তরটি সবচেয়ে ঘন এবং মোট বায়ুর প্রায় 75% এই স্তরে থাকে?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","এক্সোস্ফিয়ার"],a:0},
+{q:"অ্যাসিড বৃষ্টির জন্য দায়ী প্রধান গ্যাস দুটি কী কী?",o:["CO₂ এবং CH₄","SO₂ এবং NO₂","CFC এবং O₃","CO এবং H₂S"],a:1}
+];
+let current=0, score=0, attempt=1, answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ answered=false;
+ $('qnum').textContent=current+1;
+ $('questionLabel').textContent='প্রশ্ন '+(current+1);
+ $('score').textContent=score;
+ $('bar').style.width=(current/questions.length*100)+'%';
+ $('question').textContent=questions[current].q;
+ $('options').innerHTML='';
+ $('feedback').className='feedback';
+ $('feedback').textContent='';
+ $('next').disabled=true;
+ $('next').textContent=current===questions.length-1?'ফলাফল দেখুন':'পরবর্তী প্রশ্ন →';
+ const letters=['A','B','C','D'];
+ questions[current].o.forEach((option,i)=>{
+  const btn=document.createElement('button');
+  btn.className='option';
+  btn.innerHTML='<span class="letter">'+letters[i]+'</span>'+option;
+  btn.addEventListener('click',()=>choose(i));
+  $('options').appendChild(btn);
+ });
+}
+function choose(index){
+ if(answered)return;
+ answered=true;
+ const correct=questions[current].a;
+ const buttons=[...$('options').children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');if(i===index&&i!==correct)b.classList.add('wrong')});
+ const fb=$('feedback');
+ if(index===correct){score++;$('score').textContent=score;fb.textContent='✓ সঠিক উত্তর!';fb.className='feedback show good'}
+ else{fb.textContent='✕ ভুল উত্তর। সঠিক উত্তর: '+questions[current].o[correct];fb.className='feedback show bad'}
+ $('next').disabled=false;
+}
+function finish(){
+ $('quiz').style.display='none';$('result').style.display='block';
+ $('finalScore').textContent=score;$('finalAttempt').textContent=attempt;
+ const pct=score/questions.length*100;
+ $('message').textContent=pct>=80?'অসাধারণ! তোমার প্রস্তুতি খুব ভালো।':pct>=50?'ভালো চেষ্টা! আরও একটু অনুশীলন করো।':'আরও অনুশীলন করো। তুমি পারবে!';
+ $('bar').style.width='100%';
+}
+$('next').addEventListener('click',()=>{if(!answered)return;if(current<questions.length-1){current++;render()}else finish()});
+$('retry').addEventListener('click',()=>{attempt++;current=0;score=0;$('quiz').style.display='block';$('result').style.display='none';render()});
+render();
+</script>
+</body>
+</html>

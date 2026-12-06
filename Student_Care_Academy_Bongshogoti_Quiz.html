@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | বংশগতি Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b45;--blue:#243d91;--gold:#ffcf4a;--ink:#172554;--green:#15945b;--red:#d83a4e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;background:radial-gradient(circle at top,#344b9e 0,#121b46 48%,#080e27 100%);color:#fff;padding:18px}
+.wrap{max-width:780px;margin:0 auto}
+.brand{padding:20px 12px;text-align:center;border:1px solid #ffffff35;border-radius:20px;background:#ffffff0d;box-shadow:0 12px 35px #0003;margin:5px 0 18px}
+.brand h1{margin:0;font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#fff,#ffe18a,#fff);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 3s linear infinite}
+.brand p{margin:5px 0 0;color:#f7d979;font-size:16px;font-weight:600}
+@keyframes shine{to{background-position:200% center}}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 45px #0004}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.pill{background:#edf1ff;color:#243d91;border-radius:30px;padding:8px 13px;font-weight:700;font-size:14px}
+.progress{height:9px;background:#e7eaf3;border-radius:20px;overflow:hidden;margin:10px 0 22px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#314ca8,#e6b83e);transition:width .35s}
+.chapter{text-align:center;color:#b88410;font-weight:800;font-size:15px;margin:0 0 8px}
+.question{font-size:clamp(19px,4.4vw,24px);font-weight:700;line-height:1.65;margin:0 0 22px}
+.options{display:grid;gap:12px}
+.option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:2px solid #e1e6f2;border-radius:14px;padding:13px 15px;background:#fff;color:#18234e;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;transition:.2s}
+.option:hover:not(:disabled){border-color:#4d62bd;background:#f5f6ff;transform:translateY(-1px)}
+.letter{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#edf0fb;color:#263e91;font-weight:800}
+.option.correct{border-color:#15945b;background:#e9f8f0;color:#08633b}
+.option.wrong{border-color:#d83a4e;background:#fff0f1;color:#a51e32}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:12px;font-weight:700;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#e9f8f0;color:#08633b}
+.feedback.bad{background:#fff0f1;color:#a51e32}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{border:0;border-radius:30px;padding:12px 27px;background:linear-gradient(110deg,#243d91,#4965ca);color:#fff;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 6px 15px #243d9133}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center;padding:10px 0}
+.result h2{font-size:28px;margin:5px 0 12px;color:#1d347e}
+.score{font-size:clamp(42px,10vw,64px);font-weight:800;color:#c08b12;line-height:1.2}
+.result-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0 22px}
+.result-meta div{background:#f0f3ff;border-radius:13px;padding:11px 18px;font-weight:700}
+.result-meta strong{display:block;font-size:26px;color:#243d91}
+.note{color:#64708e;font-size:14px;margin-top:16px}
+@media(max-width:480px){body{padding:10px}.brand{padding:16px 8px}.option{font-size:16px;padding:11px}.panel{border-radius:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <main class="panel">
+    <div id="quizArea">
+      <div class="topline">
+        <span class="pill" id="questionNo">Question 1 / 30</span>
+        <span class="pill">বংশগতি অধ্যায়</span>
+        <span class="pill">Score: <b id="liveScore">0</b></span>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <p class="chapter">🔴 বংশগতি অধ্যায় 🔴</p>
+      <h2 class="question" id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="primary" id="nextBtn" disabled>পরবর্তী প্রশ্ন →</button></div>
+    </div>
+    <section class="result" id="resultArea">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>আপনার মোট স্কোর</p>
+      <div class="score" id="finalScore">0 / 30</div>
+      <div class="result-meta">
+        <div>সঠিক উত্তর<strong id="correctCount">0</strong></div>
+        <div>ভুল উত্তর<strong id="wrongCount">0</strong></div>
+        <div>Exam<strong id="examCount">1</strong></div>
+      </div>
+      <button class="primary" id="restartBtn">আবার পরীক্ষা দিন ↻</button>
+      <p class="note">আপনার ফলাফল দেখে প্রস্তুতি আরও ভালো করুন।</p>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+{q:"বংশগতির জনক (Father of Genetics) কাকে বলা হয়?",o:["চার্লস ডারউইন","গ্রেগর জোহান মেন্ডেল","হুগো দ্য ভ্রিস","টি. এইচ. মর্গান"],a:1},
+{q:"মেন্ডেল তাঁর একসংকর জনন পরীক্ষায় F₂ জনুতে কী কী ফিনোটাইপিক অনুপাত পেয়েছিলেন?",o:["1:2:1","9:3:3:1","3:1","2:1"],a:2},
+{q:"মটর গাছের ক্ষেত্রে নিচের কোনটি একটি প্রচ্ছন্ন বৈশিষ্ট্য?",o:["কাণ্ডের দৈর্ঘ্য দীর্ঘ","ফুলের বর্ণ বেগুনি","বীজপত্রের বর্ণ হলুদ","শুঁটির আকৃতি কুঞ্চিত"],a:3},
+{q:"নিচের কোন জিনোটাইপটি একটি হেটেরোজাইগাস জীবকে নির্দেশ করে?",o:["TT","tt","Tt","RR"],a:2},
+{q:"মেন্ডেলের একসংকর জনন পরীক্ষা থেকে কোন সূত্রটি প্রতিষ্ঠিত হয়?",o:["স্বাধীন বিন্যাসের সূত্র","পৃথকীভবনের সূত্র","ব্যবহার ও অব্যবহারের সূত্র","প্রাকৃতিক নির্বাচন তত্ত্ব"],a:1},
+{q:"YyRr জিনোটাইপযুক্ত একটি মটর গাছ থেকে কত প্রকারের গ্যামেট উৎপন্ন হতে পারে?",o:["২ প্রকার","৩ প্রকার","৪ প্রকার","১ প্রকার"],a:2},
+{q:"নিচের কোন ক্রসটিকে টেস্ট ক্রস (Test Cross) বলা হয়?",o:["Tt × Tt","TT × Tt","Tt × tt","TT × TT"],a:2},
+{q:"মেন্ডেলের দ্বিসংকর জননে F₂ জনুতে কয় প্রকার ফিনোটাইপ এবং কয় প্রকার জিনোটাইপ পাওয়া যায়?",o:["২ প্রকার ফিনোটাইপ ও ৪ প্রকার জিনোটাইপ","৪ প্রকার ফিনোটাইপ ও ৯ প্রকার জিনোটাইপ","৪ প্রকার ফিনোটাইপ ও ১৬ প্রকার জিনোটাইপ","৯ প্রকার ফিনোটাইপ ও ৪ প্রকার জিনোটাইপ"],a:1},
+{q:"একটি বিশুদ্ধ দীর্ঘ মটর গাছ (TT) এবং একটি বিশুদ্ধ খর্বকায় মটর গাছের (tt) মধ্যে সংকরায়ণ ঘটানো হলে F₁ জনুতে উৎপন্ন সমস্ত মটর গাছের জিনোটাইপ কী হবে?",o:["TT","tt","Tt","TT ও tt উভয়ই"],a:2},
+{q:"কৃত্রিম ইতর পরাগযোগ ঘটানোর জন্য উভলিঙ্গ ফুল থেকে পরিণত হওয়ার আগেই পুংকেশর বা পরাগধানী কেটে বাদ দেওয়ার পদ্ধতিকে কী বলে?",o:["ব্যাগিং","ট্যাগিং","ইমাস্কুলেশন","ক্রসিং ওভার"],a:2},
+{q:"নিচের কোনটি মেন্ডেল কর্তৃক নির্বাচিত মটর গাছের ৭ জোড়া বিপরীতধর্মী বৈশিষ্ট্যের অন্তর্ভুক্ত নয়?",o:["বীজের আকার","পাতার আকার","ফুলের অবস্থান","শুঁটির বর্ণ"],a:1},
+{q:"মানুষের প্রতিটি দেহকোশে উপস্থিত অটোজোমের সংখ্যা কয়টি?",o:["২২টি","৪৪টি","৪৬টি","২টি"],a:1},
+{q:"মানুষের ক্ষেত্রে কোন লিঙ্গকে হেটেরোগ্যামেটিক লিঙ্গ বলা হয়?",o:["শুধুমাত্র স্ত্রী","শুধুমাত্র পুরুষ","পুরুষ ও স্ত্রী উভয়কেই","কোনোটিই নয়"],a:1},
+{q:"মানুষের ডিম্বাণুতে ক্রোমোজোমের স্বাভাবিক বিন্যাস কোনটি?",o:["22A + X","22A + Y","44A + XX","44A + XY"],a:0},
+{q:"রয়াল ডিজিজ (Royal Disease) নামে পরিচিত বংশগত রোগটি হলো—",o:["থ্যালাসেমিয়া","বর্ণান্ধতা","হিমোফিলিয়া","রাতকানা"],a:2},
+{q:"রক্ত তঞ্চনকারী ফ্যাক্টর-VIII-এর অভাবে কোন রোগটি সৃষ্টি হয়?",o:["হিমোফিলিয়া-A","হিমোফিলিয়া-B","আলফা-থ্যালাসেমিয়া","বিটা-থ্যালাসেমিয়া"],a:0},
+{q:"ক্রিসমাস রোগ (Christmas Disease) অপর কী নামে পরিচিত?",o:["হিমোফিলিয়া-A","হিমোফিলিয়া-B","প্রোটানোপিয়া","ডিউটেরানোপিয়া"],a:1},
+{q:"থ্যালাসেমিয়া রোগীদের দেহে বারবার রক্ত সঞ্চালনের ফলে কোন ধাতু অতিরিক্ত মাত্রায় সঞ্চিত হয়ে হৃৎপিণ্ড ও যকৃতের ক্ষতি করে?",o:["ক্যালসিয়াম","তামা","লোহা","ম্যাগনেশিয়াম"],a:2},
+{q:"আলফা-থ্যালাসেমিয়ার জন্য দায়ী জিনটি মানুষের কত নম্বর ক্রোমোজোমে অবস্থিত?",o:["১১ নম্বর অটোজোমে","১৬ নম্বর অটোজোমে","X ক্রোমোজোমে","Y ক্রোমোজোমে"],a:1},
+{q:"বিটা-থ্যালাসেমিয়ার জন্য দায়ী জিনটি মানুষের কত নম্বর ক্রোমোজোমে অবস্থিত?",o:["১১ নম্বর অটোজোমে","১৬ নম্বর অটোজোমে","২১ নম্বর অটোজোমে","X ক্রোমোজোমে"],a:0},
+{q:"কোলি'স অ্যানিমিয়া (Cooley's Anemia) কোন রোগের অপর নাম?",o:["আলফা-থ্যালাসেমিয়া","বিটা-থ্যালাসেমিয়া মেজর","হিমোফিলিয়া-A","বর্ণান্ধতা"],a:1},
+{q:"কোন ধরনের বর্ণান্ধতায় আক্রান্ত ব্যক্তি লাল বর্ণ চিনতে পারে না?",o:["ডিউটেরানোপিয়া","ট্রাইটানোপিয়া","প্রোটানোপিয়া","অ্যাক্রোমাটোপসিয়া"],a:2},
+{q:"সবুজ বর্ণ চিনতে না পারার ত্রুটিকে কী বলা হয়?",o:["প্রোটানোপিয়া","ডিউটেরানোপিয়া","ট্রাইটানোপিয়া","মায়োপিয়া"],a:1},
+{q:"পিতা ও মাতা উভয়েই থ্যালাসেমিয়ার বাহক হলে, তাদের সন্তানদের থ্যালাসেমিয়া মেজর রোগে আক্রান্ত হওয়ার সম্ভাবনা কত শতাংশ?",o:["০%","২৫%","৫০%","১০০%"],a:1},
+{q:"একজন স্বাভাবিক পুরুষের সঙ্গে একজন হিমোফিলিয়ার বাহক মহিলার বিবাহ হলে তাঁদের পুত্রসন্তানদের মধ্যে হিমোফিলিয়া রোগে আক্রান্ত হওয়ার সম্ভাবনা কত শতাংশ?",o:["০%","২৫%","৫০%","১০০%"],a:2},
+{q:"মেন্ডেলের দ্বিসংকর জননে F₂ জনুতে হলুদ ও গোলাকার বীজযুক্ত (YYRR) বিশুদ্ধ মটর গাছ পাওয়ার সম্ভাবনা কত?",o:["9/16","3/16","1/16","4/16"],a:2},
+{q:"মটর গাছের দ্বিসংকর জননে F₂ জনুতে উৎপন্ন ১৬টি অপত্যের মধ্যে কয়টি অপত্য জিনোটাইপগতভাবে বিশুদ্ধ (হোমোজাইগাস) হয়?",o:["২টি","৪টি","৮টি","৯টি"],a:1,extra:"(YYRR, YYrr, yyRR, yyrr)"},
+{q:"বংশগতিবিদ্যার কোন প্রক্রিয়ায় জীবের মধ্যে প্রকরণ বা ভেদ সৃষ্টি হয়?",o:["অযৌন জনন","অঙ্গজ জনন","যৌন জনন ও মিওসিস","মাইটোসিস বিভাজন"],a:2},
+{q:"ক্রোমোজোমে অবস্থিত যে নির্দিষ্ট অংশ জীবের কোনো একটি নির্দিষ্ট বংশগত বৈশিষ্ট্য নিয়ন্ত্রণ করে, তাকে কী বলে?",o:["সেন্ট্রোমিয়ার","জিন","টেলোমিয়ার","ক্রোমাটিড"],a:1},
+{q:"মেন্ডেলের সূত্রের ব্যতিক্রম হিসেবে নিচের কোন ঘটনাটি বিবেচিত হয়?",o:["পৃথকীভবন","স্বাধীন বিন্যাস","অসম্পূর্ণ প্রকটতা","প্রকটতা"],a:2}
+];
+let index=0, score=0, answered=false;
+const letters=["ক","খ","গ","ঘ"];
+const $=id=>document.getElementById(id);
+function render(){
+ answered=false;
+ const item=questions[index];
+ $("questionNo").textContent=`Question ${index+1} / ${questions.length}`;
+ $("liveScore").textContent=score;
+ $("progressBar").style.width=`${index/questions.length*100}%`;
+ $("questionText").textContent=`${index+1}. ${item.q}`;
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.innerHTML=`<span class="letter">${letters[i]}</span><span>${option}</span>`;
+   btn.addEventListener("click",()=>choose(i));
+   $("options").appendChild(btn);
+ });
+ $("feedback").className="feedback";
+ $("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===questions.length-1?"ফলাফল দেখুন →":"পরবর্তী প্রশ্ন →";
+}
+function choose(choice){
+ if(answered)return;
+ answered=true;
+ const item=questions[index], buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{
+   b.disabled=true;
+   if(i===item.a)b.classList.add("correct");
+   if(i===choice && choice!==item.a)b.classList.add("wrong");
+ });
+ const fb=$("feedback");
+ if(choice===item.a){score++;fb.className="feedback show good";fb.textContent="✓ সঠিক উত্তর! "+item.o[item.a]+(item.extra?" "+item.extra:"");}
+ else{fb.className="feedback show bad";fb.textContent="✗ সঠিক উত্তর: "+letters[item.a]+". "+item.o[item.a]+(item.extra?" "+item.extra:"");}
+ $("liveScore").textContent=score;
+ $("nextBtn").disabled=false;
+}
+function finish(){
+ $("quizArea").style.display="none";
+ $("resultArea").style.display="block";
+ $("progressBar").style.width="100%";
+ const attempts=Number(localStorage.getItem("sca_genetics_attempts")||0)+1;
+ localStorage.setItem("sca_genetics_attempts",String(attempts));
+ $("finalScore").textContent=`${score} / ${questions.length}`;
+ $("correctCount").textContent=score;
+ $("wrongCount").textContent=questions.length-score;
+ $("examCount").textContent=attempts;
+}
+$("nextBtn").addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;render();}else finish();});
+$("restartBtn").addEventListener("click",()=>{index=0;score=0;$("resultArea").style.display="none";$("quizArea").style.display="block";render();});
+render();
+</script>
+</body>
+</html>

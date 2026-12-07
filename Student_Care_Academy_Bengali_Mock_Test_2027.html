@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক বাংলা ব্যাকরণ Mock Test 2027 | Student Care Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b42;--blue:#243d91;--gold:#f5c451;--ink:#172554;--muted:#64748b;--paper:#f4f7ff;--green:#16834a;--red:#c73535}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Hind Siliguri',sans-serif;background:radial-gradient(circle at top,#263e8e 0,#111b43 48%,#080f29 100%);color:#172554;min-height:100vh;padding:22px 12px}
+.wrap{max-width:850px;margin:auto}
+.brand{text-align:center;color:#fff;padding:12px 8px 22px}
+.brand h1{font-size:clamp(23px,5vw,38px);margin:0;font-weight:800;letter-spacing:.3px;animation:glow 2.4s ease-in-out infinite alternate}
+.brand p{font-size:clamp(15px,3vw,20px);margin:5px 0 0;color:#ffe08a;font-weight:600;animation:slide 2.8s ease-in-out infinite}
+@keyframes glow{from{text-shadow:0 0 5px #fff,0 0 12px #f5c451;transform:scale(1)}to{text-shadow:0 0 12px #fff,0 0 26px #f5c451;transform:scale(1.015)}}
+@keyframes slide{0%,100%{opacity:.72;letter-spacing:0}50%{opacity:1;letter-spacing:1px}}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 55px #0006;border:3px solid #f4cb62}
+.topline{background:linear-gradient(100deg,#17275f,#304ba5);color:white;padding:15px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.topline strong{font-size:17px}.pill{background:#f7d36e;color:#18265a;padding:5px 13px;border-radius:30px;font-weight:800;font-size:14px}
+.progress{height:7px;background:#dfe6fa}.bar{height:100%;width:0;background:linear-gradient(90deg,#e9ae32,#ffe38a);transition:width .35s}
+.content{padding:clamp(18px,4vw,32px)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:#596783;font-weight:700;font-size:14px;margin-bottom:15px}
+.question{font-size:clamp(19px,3.5vw,25px);font-weight:700;line-height:1.55;color:#172554;margin:0 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:2px solid #dce3f3;background:#f8faff;border-radius:13px;padding:13px 15px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;color:#23345f;cursor:pointer;transition:.18s;min-height:58px}
+.option:hover:not(:disabled){border-color:#3956b0;background:#edf2ff;transform:translateY(-1px)}
+.option:disabled{cursor:default}
+.option.correct{background:#e5f7ec;border-color:#1a9a57;color:#116338}
+.option.wrong{background:#fff0f0;border-color:#d74a4a;color:#a51e1e}
+.feedback{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;font-size:16px;line-height:1.6}
+.feedback.show{display:block}.feedback.good{background:#e9f8ef;border-left:5px solid #1b9857}.feedback.bad{background:#fff1f1;border-left:5px solid #d34545}
+.explain{margin-top:5px;color:#475569}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.next,button.restart{border:0;border-radius:30px;background:linear-gradient(100deg,#f0b735,#ffdb78);color:#172554;font:800 17px 'Hind Siliguri',sans-serif;padding:12px 28px;cursor:pointer;box-shadow:0 5px 14px #d5a83d55}
+button.next:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center;padding:28px 18px 34px}
+.result h2{font-size:30px;color:#17275f;margin:0 0 8px}
+.scorebox{display:inline-flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;background:#f2f5ff;border:2px solid #d9e1fb;border-radius:18px;padding:17px 24px;margin:18px auto}
+.scorebox .item{min-width:100px}.scorebox small{display:block;color:#64748b;font-size:14px;font-weight:700}.scorebox strong{font-size:32px;color:#17275f}
+.result p{font-size:18px;color:#475569}
+.footer{text-align:center;color:#dce5ff;font-size:13px;padding:15px 5px}
+@media(max-width:600px){.options{grid-template-columns:1fr}.option{min-height:52px}.topline{padding:13px 15px}.content{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <main class="card">
+    <div class="topline">
+      <strong>মাধ্যমিক বাংলা ব্যাকরণ Mock Test 2027</strong>
+      <span class="pill">Full Marks: 30</span>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <section class="content" id="quiz">
+      <div class="meta"><span id="topic">কারক ও অকারক সম্পর্ক</span><span id="counter">Question 1 / 30</span></div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions"><button class="next" id="next" disabled>পরবর্তী প্রশ্ন →</button></div>
+    </section>
+    <section class="result" id="result">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>আপনার Mock Test-এর ফলাফল</p>
+      <div class="scorebox">
+        <div class="item"><small>Total Score</small><strong id="finalScore">0 / 30</strong></div>
+        <div class="item"><small>Exam Attempt</small><strong id="attempt">1</strong></div>
+      </div>
+      <p id="message"></p>
+      <button class="restart" onclick="restartQuiz()">আবার পরীক্ষা দিন ↻</button>
+    </section>
+  </main>
+  <div class="footer">STUDENT CARE ACADEMY • মাধ্যমিক 2027</div>
+</div>
+<script>
+const questions = [
+{topic:"কারক ও অকারক সম্পর্ক",q:'"কান্নায় শোক কমে।" — নিম্নরেখ পদটি কোন্ কারকের উদাহরণ?',o:["করণ কারক","অপাদান কারক","অধিকরণ কারক","নিমিত্ত কারক"],a:0,e:"কান্নার দ্বারা শোক কমে—এখানে ‘কান্না’ শোক কমার উপায় বা হেতু বোঝাচ্ছে, তাই এটি হেত্বর্থক করণ।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:'"বাবা আমাকে একটি কলম কিনে দিলেন।" — বাক্যটিতে মুখ্য কর্ম কোনটি?',o:["বাবা","আমাকে","একটি কলম","কিনে দিলেন"],a:2,e:"দ্বিকর্মক ক্রিয়ার অপ্রাণিবাচক কর্মটি মুখ্য কর্ম এবং প্রাণিবাচক কর্ম ‘আমাকে’ হলো গৌণ কর্ম।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:'"সূর্য উঠলে অন্ধকার দূর হয়।" — এখানে ‘সূর্য’ কোন্ জাতীয় কর্তা?',o:["নিরপেক্ষ কর্তা","প্রযোজক কর্তা","ব্যতিহার কর্তা","সহযোগী কর্তা"],a:0,e:"অসমাপিকা ক্রিয়া ‘উঠলে’-এর কর্তা ‘সূর্য’ এবং সমাপিকা ক্রিয়া ‘দূর হয়’-এর কর্তা ‘অন্ধকার’ আলাদা হওয়ায় ‘সূর্য’ নিরপেক্ষ কর্তা।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:'"মেঘে বৃষ্টি হয়।" — রেখাঙ্কিত পদটি কোন্ কারক?',o:["অধিকরণ কারক","করণ কারক","অপাদান কারক","কর্তৃকারক"],a:2,e:"মেঘ থেকে বৃষ্টি উৎপন্ন বা বিচ্যুত হয়—তাই অপাদান কারক।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:'"ছেলেরা ফুটবল খেলছে।" — এটি কী ধরনের কর্মের উদাহরণ?',o:["সমধাতুজ কর্ম","উদ্দেশ্য কর্ম","বিধেয় কর্ম","সকর্মক ক্রিয়ার কর্ম"],a:3,e:"‘ফুটবল’ হলো ‘খেলছে’ ক্রিয়ার কর্ম; বাক্যটি সাধারণ সকর্মক ক্রিয়ার কর্মের উদাহরণ।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:'"রাজায় রাজায় যুদ্ধ হয়।" — এখানে ‘রাজায় রাজায়’ কোন্ কর্তা?',o:["সহযোগী কর্তা","ব্যতিহার কর্তা","প্রযোজ্য কর্তা","সাধন কর্তা"],a:1,e:"দুই রাজার মধ্যে পারস্পরিক ক্রিয়া বা প্রতিদ্বন্দ্বিতা বোঝাচ্ছে, তাই ব্যতিহার কর্তা।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:"বিভক্তি শব্দের অর্থ কী?",o:["সংযোজন","বিভাজন","সংকোচন","পরিবর্তন"],a:1,e:"বিভক্তি শব্দের অর্থ বিভাজন।"},
+{topic:"কারক ও অকারক সম্পর্ক",q:'"গঙ্গার জল পবিত্র।" — রেখাঙ্কিত পদটির কারক বা অকারক নির্ণয় করো।',o:["অপাদান কারক","অধিকরণ কারক","সম্বন্ধ পদ","সম্বোধন পদ"],a:2,e:"‘গঙ্গার’ পদের সঙ্গে ক্রিয়াপদের সরাসরি সম্পর্ক নেই; পরবর্তী নামপদ ‘জল’-এর সঙ্গে সম্পর্ক রয়েছে। তাই এটি সম্বন্ধ পদ।"},
+{topic:"সমাস",q:"পূর্বপদের অর্থ প্রাধান্য পায় কোন্ সমাসে?",o:["কর্মধারয় সমাসে","তৎপুরুষ সমাসে","অব্যয়ীভাব সমাসে","বহুব্রীহি সমাসে"],a:2,e:"অব্যয়ীভাব সমাসে পূর্বপদের অর্থ প্রাধান্য পায়।"},
+{topic:"সমাস",q:"‘নীলকণ্ঠ’ (নীল কণ্ঠ যাঁর) — এটি কোন্ সমাসের উদাহরণ?",o:["কর্মধারয় সমাস","সমানাধিকরণ বহুব্রীহি","ব্যধিকরণ বহুব্রীহি","মধ্যপদলোপী কর্মধারয়"],a:1,e:"পূর্বপদ বিশেষণ ‘নীল’ এবং পরপদ বিশেষ্য ‘কণ্ঠ’ মিলে তৃতীয় ব্যক্তি শিবকে বোঝাচ্ছে; এটি সমানাধিকরণ বহুব্রীহি।"},
+{topic:"সমাস",q:"‘হাতাহাতি’ — পদটির সঠিক ব্যাসবাক্য ও সমাসের নাম কী?",o:["হাতে হাতে যে যুদ্ধ — ব্যতিহার বহুব্রীহি","হাত ও হাত — দ্বন্দ্ব সমাস","হাতের দ্বারা হাত — করণ তৎপুরুষ","হাতের সদৃশ হাত — উপমান কর্মধারয়"],a:0,e:"‘হাতে হাতে যে যুদ্ধ’—এটি ব্যতিহার বহুব্রীহি সমাস।"},
+{topic:"সমাস",q:"‘সিংহাসন’ — কোন্ সমাসের উদাহরণ?",o:["উপমিত কর্মধারয়","রূপক কর্মধারয়","মধ্যপদলোপী কর্মধারয়","উপমান কর্মধারয়"],a:2,e:"ব্যাসবাক্য: সিংহ চিহ্নিত আসন। এটি মধ্যপদলোপী কর্মধারয় সমাস।"},
+{topic:"সমাস",q:"‘মনমাঝি’ — পদটি কোন্ সমাসের অন্তর্গত?",o:["উপমান কর্মধারয়","উপমিত কর্মধারয়","রূপক কর্মধারয়","সাধারণ কর্মধারয়"],a:2,e:"ব্যাসবাক্য: মন রূপ মাঝি। এটি রূপক কর্মধারয় সমাস।"},
+{topic:"সমাস",q:"‘উপকূল’ — পদটির সমাস নির্ণয় করো।",o:["অব্যয়ীভাব সমাস","তৎপুরুষ সমাস","নিত্যসমাস","বহুব্রীহি সমাস"],a:0,e:"ব্যাসবাক্য: কূলের সমীপে—সামীপ্য অর্থে অব্যয়ীভাব সমাস।"},
+{topic:"সমাস",q:"যে সমাসে সমস্যমান পদগুলির প্রত্যেকটির অর্থই প্রাধান্য পায়, তাকে বলে—",o:["দ্বিগু সমাস","দ্বন্দ্ব সমাস","কর্মধারয় সমাস","বহুব্রীহি সমাস"],a:1,e:"দ্বন্দ্ব সমাসে সমস্যমান পদগুলির প্রত্যেকটির অর্থই প্রাধান্য পায়।"},
+{topic:"সমাস",q:"‘তুষারশুভ্র’ — কোন্ সমাসের উদাহরণ?",o:["উপমিত কর্মধারয়","রূপক কর্মধারয়","উপমান কর্মধারয়","মধ্যপদলোপী কর্মধারয়"],a:2,e:"ব্যাসবাক্য: তুষারের ন্যায় শুভ্র। এখানে সাধারণ ধর্ম ‘শুভ্র’ উল্লেখ আছে; এটি উপমান কর্মধারয়।"},
+{topic:"বাক্য",q:'"যদি পরিশ্রম করো, তবে ফল পাবে।" — গঠনগত দিক থেকে এটি কী ধরনের বাক্য?',o:["সরল বাক্য","জটিল বাক্য","যৌগিক বাক্য","অনুজ্ঞাসূচক বাক্য"],a:1,e:"‘যদি... তবে’ দ্বারা প্রধান ও অপ্রধান খণ্ডবাক্য যুক্ত হয়েছে; তাই এটি জটিল বাক্য।"},
+{topic:"বাক্য",q:'"মরি মরি! কী সুন্দর প্রভাতের রূপ।" — অর্থগত দিক থেকে এটি কোন্ শ্রেণির বাক্য?',o:["প্রার্থনাসূচক বাক্য","আবেগসূচক বাক্য","নির্দেশক বাক্য","সন্দেহবাচক বাক্য"],a:1,e:"মনের আবেগ প্রকাশ পেয়েছে, তাই এটি আবেগসূচক বাক্য।"},
+{topic:"বাক্য",q:"বাক্যের অর্থ স্পষ্ট হওয়ার জন্য এক পদের পর অন্য পদ শোনার ইচ্ছাকে কী বলে?",o:["যোগ্যতা","আসত্তি","আকাঙ্ক্ষা","পদক্রম"],a:2,e:"বাক্যের অর্থ সম্পূর্ণ হওয়ার জন্য এক পদের পর অন্য পদ শোনার ইচ্ছাকে আকাঙ্ক্ষা বলে।"},
+{topic:"বাক্য",q:'"গরু আকাশে ওড়ে।" — এই বাক্যটিতে বাক্য নির্মাণের কোন্ শর্তটি লঙ্ঘিত হয়েছে?',o:["আকাঙ্ক্ষা","আসত্তি","যোগ্যতা","সংগতি"],a:2,e:"বাক্যটির অর্থগত ও বাস্তবসম্মত সামঞ্জস্য নেই; তাই যোগ্যতার অভাব রয়েছে।"},
+{topic:"বাক্য",q:'"ভগবান তোমার মঙ্গল করুন।" — এটি অর্থগত দিক থেকে কোন্ প্রকার বাক্য?',o:["অনুজ্ঞাসূচক বাক্য","প্রার্থনাসূচক বাক্য","নির্দেশক বাক্য","আবেগসূচক বাক্য"],a:1,e:"এখানে মঙ্গল কামনা বা প্রার্থনা প্রকাশ পেয়েছে; তাই প্রার্থনাসূচক বাক্য।"},
+{topic:"বাক্য",q:"সরল বাক্যে কয়টি সমাপিকা ক্রিয়া থাকে?",o:["একটি","দুটি","তিনটি","অসংখ্য"],a:0,e:"সরল বাক্যে একটি সমাপিকা ক্রিয়া থাকে।"},
+{topic:"বাক্য",q:'"যারা বুদ্ধিমান, তারা এ কাজ করে না।" — বাক্যটির সরল বাক্যে রূপান্তর কী হবে?',o:["বুদ্ধিমানরা এ কাজ করে না।","বুদ্ধিমান ব্যক্তি এবং তারা এ কাজ করে না।","বুদ্ধিমান হলে এ কাজ করত না।","এ কাজ বুদ্ধিমানদের দ্বারা হয় না।"],a:0,e:"‘যারা বুদ্ধিমান’ অংশটিকে ‘বুদ্ধিমানরা’ করে বাক্যটি সরল করা যায়।"},
+{topic:"বাচ্য",q:'"শাঁখ বাজে।" — এটি কোন্ বাচ্যের উদাহরণ?',o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:3,e:"এখানে কর্তা উহ্য থাকে এবং ‘শাঁখ’ কর্ম নিজেই কর্তার মতো কাজ করে; তাই কর্মকর্তৃবাচ্য।"},
+{topic:"বাচ্য",q:"যে বাচ্যে ক্রিয়ার অর্থই প্রধানরূপে প্রতীয়মান হয়, তাকে কী বলে?",o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:2,e:"যে বাচ্যে ক্রিয়ার অর্থই প্রধান, তাকে ভাববাচ্য বলে।"},
+{topic:"বাচ্য",q:'"আমার যাওয়া হবে না।" — এটি কোন্ বাচ্যের উদাহরণ?',o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:2,e:"‘আমার যাওয়া হবে না’—এখানে ক্রিয়ার ভাব প্রধান; এটি ভাববাচ্য।"},
+{topic:"বাচ্য",q:"কর্মবাচ্যে কর্তার সঙ্গে সাধারণত কোন্ অনুসর্গ যুক্ত হয়?",o:["হতে, থেকে","দ্বারা, দিয়া, কর্তৃক","জন্য, নিমিত্ত","চেয়ে, অপেক্ষা"],a:1,e:"কর্মবাচ্যে কর্তার সঙ্গে সাধারণত ‘দ্বারা’, ‘দিয়া’ বা ‘কর্তৃক’ অনুসর্গ যুক্ত হয়।"},
+{topic:"বাচ্য",q:'"বাঁশি বাজে ওই দূরে।" — বাক্যটিকে কর্তৃবাচ্যে রূপান্তরিত করলে কী হবে?',o:["বাঁশি বাজানো হচ্ছে ওই দূরে।","কেউ বাঁশি বাজাচ্ছে ওই দূরে।","বাঁশির দ্বারা বাজা হচ্ছে ওই দূরে।","ওই দূরে বাঁশি বাজা হয়।"],a:1,e:"কর্মকর্তৃবাচ্য থেকে কর্তৃবাচ্যে নিতে হলে উপযুক্ত কর্তা ‘কেউ’ যোগ করা হয়।"},
+{topic:"বাচ্য",q:"ভাববাচ্যের ক্রিয়া সর্বদা কোন্ পুরুষের হয়?",o:["উত্তম পুরুষ","মধ্যম পুরুষ","প্রথম পুরুষ (নাম পুরুষ)","সবকটিই ঠিক"],a:2,e:"ভাববাচ্যের ক্রিয়া সর্বদা প্রথম পুরুষ বা নাম পুরুষে হয়।"},
+{topic:"বাচ্য",q:'"রবীন্দ্রনাথ কর্তৃক গীতাঞ্জলি রচিত হয়েছে।" — এটি কোন্ বাচ্যের উদাহরণ?',o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:1,e:"‘রবীন্দ্রনাথ কর্তৃক’ কর্তা নির্দেশক পদ এবং ‘গীতাঞ্জলি রচিত হয়েছে’—এটি কর্মবাচ্যের গঠন।"}
+];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];answered=false;
+ $("topic").textContent=q.topic;
+ $("counter").textContent=`Question ${index+1} / ${questions.length}`;
+ $("question").textContent=`${index+1}. ${q.q}`;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("feedback").className="feedback";$("feedback").innerHTML="";
+ $("next").disabled=true;$("next").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরবর্তী প্রশ্ন →";
+ $("options").innerHTML="";
+ q.o.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.textContent=`${["ক","খ","গ","ঘ"][i]}. ${opt}`;
+  b.onclick=()=>choose(i);$("options").appendChild(b);
+ });
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const q=questions[index],buttons=[...$("options").children],correct=choice===q.a;
+ if(correct)score++;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
+ const fb=$("feedback");fb.className=`feedback show ${correct?"good":"bad"}`;
+ fb.innerHTML=`<strong>${correct?"সঠিক উত্তর! ✓":"ভুল উত্তর! ✗"} সঠিক উত্তর: ${["ক","খ","গ","ঘ"][q.a]}</strong><div class="explain">${q.e}</div>`;
+ $("next").disabled=false;
+}
+$("next").onclick=()=>{
+ if(!answered)return;
+ if(index<questions.length-1){index++;render()}else finish();
+};
+function finish(){
+ $("quiz").style.display="none";$("result").style.display="block";$("bar").style.width="100%";
+ let n=Number(localStorage.getItem("sca_bengali_mock_attempts")||0)+1;
+ localStorage.setItem("sca_bengali_mock_attempts",String(n));
+ $("finalScore").textContent=`${score} / ${questions.length}`;
+ $("attempt").textContent=String(n);
+ const pct=score/questions.length*100;
+ $("message").textContent=pct>=80?"অসাধারণ! আপনার প্রস্তুতি খুব ভালো।":pct>=50?"ভালো চেষ্টা! আরও একটু অনুশীলন করুন।":"আরও অনুশীলন করুন—আপনি পারবেন!";
+}
+function restartQuiz(){index=0;score=0;$("result").style.display="none";$("quiz").style.display="block";render()}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | Bengali Poetry Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b46;--blue:#173d83;--gold:#f4c542;--light:#f3f6ff;--green:#16834a;--red:#c52d3a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#263f82 0,#111a3e 48%,#080d22 100%);font-family:'Hind Siliguri',sans-serif;color:#17213d;min-height:100vh;padding:20px 12px}
+.wrap{max-width:850px;margin:auto}
+.brand{color:#fff;text-align:center;padding:16px 10px 22px}
+.brand h1{font-size:clamp(24px,5vw,38px);margin:0;font-weight:800;letter-spacing:.3px;text-shadow:0 0 10px #80b7ff,0 0 22px #3278ff;animation:glow 2s ease-in-out infinite alternate}
+.brand p{margin:5px 0 0;font-size:17px;font-weight:600;color:#ffe58a;animation:fade 2.8s ease-in-out infinite}
+@keyframes glow{from{transform:scale(1);text-shadow:0 0 7px #8bc5ff,0 0 15px #2875ff}to{transform:scale(1.025);text-shadow:0 0 14px #fff,0 0 30px #2875ff}}
+@keyframes fade{0%,100%{opacity:.65}50%{opacity:1}}
+.panel{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0006}
+.topbar{background:linear-gradient(100deg,#10265d,#2456a5);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar strong{font-size:17px}.progress{font-size:14px;color:#e8efff}
+.progress-track{height:7px;background:#dce5f8}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f5c542,#ff8c38);transition:width .3s}
+.content{padding:clamp(18px,4vw,32px)}
+.q-label{display:inline-block;background:#fff2c4;color:#805600;border:1px solid #f1d47b;border-radius:30px;padding:5px 13px;font-weight:700;font-size:14px;margin-bottom:13px}
+.question{font-size:clamp(19px,3.8vw,25px);line-height:1.55;font-weight:700;margin:0 0 22px;color:#142653}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:2px solid #d9e1f1;border-radius:13px;padding:13px 14px;background:#f9fbff;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:17px;line-height:1.45;transition:.2s}
+.option:hover{border-color:#4679d2;background:#edf4ff}
+.option.selected{border-color:#235bb3;background:#e6efff;box-shadow:0 0 0 2px #235bb322}
+.option.correct{border-color:var(--green);background:#e7f8ee;color:#075e31}
+.option.wrong{border-color:var(--red);background:#fff0f0;color:#8d1823}
+.letter{flex:0 0 29px;height:29px;border-radius:50%;background:#e5ebf8;color:#183d7a;display:grid;place-items:center;font-weight:800}
+.option.correct .letter{background:var(--green);color:#fff}.option.wrong .letter{background:var(--red);color:#fff}
+.feedback{display:none;margin-top:18px;padding:13px 15px;border-radius:12px;font-size:16px;font-weight:600}
+.feedback.show{display:block}.feedback.good{background:#e7f8ee;color:#075e31}.feedback.bad{background:#fff0f0;color:#8d1823}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+button{border:0;border-radius:30px;padding:12px 25px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+#nextBtn{background:linear-gradient(100deg,#173d83,#2870c8);color:#fff;box-shadow:0 5px 14px #173d8340}
+#nextBtn:disabled{opacity:.4;cursor:not-allowed}
+#restartBtn{background:#fff;color:#173d83;border:2px solid #173d83}
+.result{display:none;text-align:center;padding:32px 20px 38px}
+.result h2{font-size:30px;color:#173d83;margin:0 0 8px}
+.score{font-size:clamp(28px,6vw,44px);font-weight:800;color:#16834a;margin:12px 0}
+.result p{font-size:18px;margin:7px}
+.result .message{color:#4b5875}
+@media(max-width:600px){.options{grid-template-columns:1fr}.content{padding:20px 16px}.option{font-size:16px}.topbar{padding:13px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:- Tapan Mandal</p>
+  </header>
+  <main class="panel">
+    <div class="topbar"><strong>বাংলা কবিতা — MCQ পরীক্ষা</strong><span class="progress" id="progressText">Question 1 of 30</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <section class="content" id="quizArea">
+      <div class="q-label" id="qNumber">QUESTION 1</div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions"><span class="progress" id="answeredText">উত্তর নির্বাচন করুন</span><button id="nextBtn" disabled>পরবর্তী প্রশ্ন →</button></div>
+    </section>
+    <section class="result" id="resultArea">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <div class="score" id="scoreText"></div>
+      <p id="attemptText"></p>
+      <p class="message" id="resultMessage"></p>
+      <button id="restartBtn">আবার পরীক্ষা দিন</button>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+{q:"'অসুখী একজন' কবিতাটি বাংলায় কে অনুবাদ করেছেন?",o:["শঙ্খ ঘোষ","নবারুণ ভট্টাচার্য","শক্তি চট্টোপাধ্যায়","সুভাষ মুখোপাধ্যায়"],a:1},
+{q:"“তারপর যুদ্ধ এল” — যুদ্ধ কিসের মতো এসেছিল?",o:["দাবানলের মতো","রক্তের এক আগ্নেয়পাহাড়ের মতো","কালবৈশাখী ঝড়ের মতো","প্রলয়ঙ্করী বন্যার মতো"],a:1},
+{q:"যুদ্ধের আগুনে কারা পুড়ে মারা গিয়েছিল?",o:["সৈন্যরা","শান্ত হলুদ দেবতারা","সাধারণ মানুষ","শিশুরা"],a:1},
+{q:"“শিশু আর বাড়িরা খুন হলো” — কবির মতে কীসের ওপর পাথরের মতো পরপর বছরগুলো নেমে এসেছিল?",o:["মেয়েটির মাথার ওপর","কবির মাথার ওপর","শহরের ওপর","সমতলের ওপর"],a:0},
+{q:"'আয় আরো বেঁধে বেঁধে থাকি' কবিতাটি কবির কোন্ কাব্যগ্রন্থের অন্তর্গত?",o:["মুখ ঢেকে যায় বিজ্ঞাপনে","জলই পাষাণ হয়ে আছে","বাবরের প্রার্থনা","নিহিত পাতালছায়া"],a:1},
+{q:"“আমাদের শিশুদের শব” — শিশুদের শব কোথায় ছড়ানো রয়েছে?",o:["গিরিখাদে","ধ্বংসস্তূপে","ছড়ানো রয়েছে কাছে দূরে","নদীর পাড়ে"],a:2},
+{q:"“আমাদের ইতিহাস নেই / অথবা এমনই আমাদের ইতিহাস” — কবি আমাদের ইতিহাসকে কেমন বলেছেন?",o:["আমাদের চোখ মুখ ঢাকা","আমরা ভিখারি বারোমাস","আমাদের ঘর গেছে উড়ে","পৃথিবী হয়তো গেছে মরে"],a:0},
+{q:"চরম সংকটের মুহূর্তে কবি কয়জনের হাত ধরে বেঁধে বেঁধে থাকার কথা বলেছেন?",o:["পাঁচজন","সাতজন","দশজন","বারোজন"],a:2},
+{q:"'আফ্রিকা' কবিতাটি রবীন্দ্রনাথ ঠাকুরের কোন্ কাব্যগ্রন্থ থেকে নেওয়া হয়েছে?",o:["গীতাঞ্জলি","পত্রপুট","পুনশ্চ","সঞ্চয়িতা"],a:1},
+{q:"স্রষ্টা যখন নিজের প্রতি অসন্তোষে নতুন সৃষ্টিকে বারবার বিধ্বস্ত করছিলেন, তখন ছায়াবৃতা আফ্রিকাকে কে ছিনিয়ে নিয়ে গিয়েছিল?",o:["রুদ্র সমুদ্রের বাহু","প্রাচী ধরিত্রীর বুক","ঘন অরণ্য","প্রদোষকাল ঝঞ্ঝাবাতাসে"],a:0},
+{q:"আফ্রিকা কীসের ছদ্মবেশে নিজের বিরাট রূপকে (বিরূপের শঙ্কাকে) বিদ্রূপ করছিল?",o:["অন্ধকারের ছদ্মবেশে","বিরূপের ছদ্মবেশে","অরণ্যের ছদ্মবেশে","কুয়াশার ছদ্মবেশে"],a:1},
+{q:"সাম্রাজ্যবাদী ইউরোপীয় শক্তি যখন আফ্রিকায় এল, তখন তাদের হাতে কী ছিল?",o:["শান্তির বাণী","লোহার হাতকড়ি","সভ্যতার আলো","তলোয়ার ও বন্দুক"],a:1},
+{q:"“সভ্যের বর্বর লোভ” — এই বর্বর লোভ কীভাবে প্রকাশিত হয়েছিল?",o:["নগ্ন করল আপন নির্লজ্জ অমানুষতা","গর্জে উঠল নিভৃত অবকাশে","চিরচিহ্ন দিয়ে গেল অপমানিত ইতিহাসে","পশুর মতো চিৎকার করে"],a:0},
+{q:"'আফ্রিকা' কবিতায় কবি “যুগান্তের কবি”-কে কার কাছে দাঁড়িয়ে ক্ষমা চাইতে বলেছেন?",o:["সমুদ্রের কাছে","মানহারা মানবীর দ্বারে","সভ্য জগতের কাছে","অরণ্যের দেবতার কাছে"],a:1},
+{q:"'অভিষেক' কাব্যাংশটি 'মেঘনাদবধ কাব্য'-এর কোন্ সর্গ থেকে নেওয়া হয়েছে?",o:["প্রথম সর্গ","দ্বিতীয় সর্গ","তৃতীয় সর্গ","চতুর্থ সর্গ"],a:0},
+{q:"প্রভাষা রাক্ষসীর ছদ্মবেশে ইন্দ্রজিতের কাছে কে এসেছিলেন?",o:["দেবী সরস্বতী","দেবী দুর্গা","দেবী লক্ষ্মী","দেবী গঙ্গা"],a:2},
+{q:"“ঘুচাব ও অপবাদ, বধি রিপুকুলে” — ইন্দ্রজিৎ কোন্ অপবাদের কথা বলেছেন?",o:["বীরবাহুর মৃত্যুর পরও প্রমোদউদ্যানে বিলাসিতার অপবাদ","রামচন্দ্রের কাছে পরাজয়ের অপবাদ","পিতার আদেশ অমান্য করার অপবাদ","মায়াবী যুদ্ধ করার অপবাদ"],a:0},
+{q:"ইন্দ্রজিৎ যখন রথারোহণে যুদ্ধযাত্রার জন্য প্রস্তুত হচ্ছিলেন, তখন তাঁর রথের বর্ণ কেমন ছিল?",o:["স্বর্ণবর্ণ","রক্তবর্ণ","নীলবর্ণ","শ্বেতবর্ণ"],a:0},
+{q:"লঙ্কার রাজা রাবণ ইন্দ্রজিৎকে কোন্ পদে অভিষিক্ত করেছিলেন?",o:["যুবরাজ পদে","সেনাপতি পদে","মন্ত্রী পদে","কোষাধ্যক্ষ পদে"],a:1},
+{q:"'প্রলয়োল্লাস' কবিতায় কবি “তোরা সব জয়ধ্বনি কর” বাক্যটি মোট কতবার ব্যবহার করেছেন?",o:["12 বার","15 বার","19 বার","21 বার"],a:2},
+{q:"“ভাঙা-গড়া খেলা যে তার কিসের তবে ডর?” — এখানে 'তার' বলতে কাকে বোঝানো হয়েছে?",o:["মহাকাল বা শিবকে","বিপ্লবী যুবকদের","ব্রিটিশ শাসকদের","কালবৈশাখী ঝড়কে"],a:0},
+{q:"“ওই আসে সুন্দর!” — 'সুন্দর' কীভাবে আসছে?",o:["শান্তির বেশে","কালবৈশাখীর বেশে","বসন্তের বাতাসে","ভোরের আলোর মতো"],a:1},
+{q:"প্রলয়-নেশায় নৃত্যপাগল মহাকাল কার দ্বারে আঘাত হানেন?",o:["সিন্ধুপারের সিংহদ্বারে","জরা-মরার দ্বারে","আকাশের দরজায়","কারাগারের লৌহকপাটে"],a:0},
+{q:"'সিন্ধুতীরে' কাব্যাংশটি সৈয়দ আলাওলের কোন্ কাব্যগ্রন্থের অন্তর্গত?",o:["সয়ফুলমুলুক বদিউজ্জামাল","পদ্মাবতী","তোহফা","সপ্তপয়কর"],a:1},
+{q:"সমুদ্রকন্যা পদ্মা তীরে কী দেখে বিস্মিত হয়েছিলেন?",o:["একটি সোনার নৌকা","দিব্যপুরী ও সেখানে অচৈতন্য পদ্মাবতী ও চার সখীকে","এক বিশাল অরণ্য","রত্নসেতুর ভগ্নাবশেষ"],a:1},
+{q:"পদ্মাবতী ও তাঁর সখীদের চেতনা ফিরিয়ে আনার জন্য সমুদ্রকন্যা পদ্মা কীসের দ্বারা চিকিৎসা করেছিলেন?",o:["মহৌষধি ও মন্ত্র-তন্ত্রে","সমুদ্রের পবিত্র জলে","অমৃত সুধা পান করিয়ে","আগুনের সেঁক দিয়ে"],a:0},
+{q:"'সিন্ধুতীরে' কবিতায় উল্লিখিত পর্বতটির নাম কী?",o:["হিমালয় পর্বত","সুমেরু পর্বত","বিন্ধ্য পর্বত","কৈলাস পর্বত"],a:1},
+{q:"'অস্ত্রের বিরুদ্ধে গান' কবিতাটি জয় গোস্বামীর কোন্ কাব্যগ্রন্থ থেকে নেওয়া হয়েছে?",o:["পাতার পোশাক","যারা বৃষ্টিতে ভিজেছিল","বজ্রবিদ্যুৎ-ভর্তি খাতা","ঘুমিয়েছ, ঝাউপাতা?"],a:0},
+{q:"কবি গানের বর্ম পরে কী করতে চেয়েছেন?",o:["যুদ্ধ জয় করতে","বুলেট তাড়াতে","শত্রুকে আঘাত করতে","গান শোনাতে"],a:1},
+{q:"“মাথায় কত শকুন বা চিল” — এখানে 'শকুন বা চিল' কিসের প্রতীক?",o:["প্রকৃতির পাখির","যুদ্ধবাজ, লোভী ও হিংস্র শক্তির প্রতীক","আকাশের মেঘের","মানুষের স্বপ্নের"],a:1}
+];
+let current=0, score=0, chosen=false;
+const letters=["ক","খ","গ","ঘ"];
+const qText=document.getElementById("questionText"), opts=document.getElementById("options");
+const next=document.getElementById("nextBtn"), feedback=document.getElementById("feedback");
+function render(){
+ chosen=false;const item=questions[current];
+ document.getElementById("qNumber").textContent="QUESTION "+(current+1);
+ document.getElementById("progressText").textContent="Question "+(current+1)+" of "+questions.length;
+ document.getElementById("progressFill").style.width=(current/questions.length*100)+"%";
+ document.getElementById("answeredText").textContent="উত্তর নির্বাচন করুন";
+ qText.textContent=(current+1)+". "+item.q;opts.innerHTML="";feedback.className="feedback";feedback.textContent="";
+ item.o.forEach((value,i)=>{const el=document.createElement("div");el.className="option";el.innerHTML='<span class="letter">'+letters[i]+'</span><span>'+value+'</span>';el.onclick=()=>select(i,el);opts.appendChild(el)});
+ next.disabled=true;next.textContent=current===questions.length-1?"ফলাফল দেখুন":"পরবর্তী প্রশ্ন →";
+}
+function select(index,el){
+ if(chosen)return;chosen=true;const item=questions[current];const all=[...opts.children];
+ all.forEach((node,i)=>{node.style.cursor="default";if(i===item.a)node.classList.add("correct")});
+ if(index===item.a){score++;feedback.textContent="সঠিক উত্তর!";feedback.className="feedback show good"}
+ else{el.classList.add("wrong");feedback.textContent="ভুল উত্তর। সঠিক উত্তর: ("+letters[item.a]+") "+item.o[item.a];feedback.className="feedback show bad"}
+ document.getElementById("answeredText").textContent="উত্তর জমা হয়েছে";
+ next.disabled=false;
+}
+next.onclick=()=>{if(!chosen)return;if(current<questions.length-1){current++;render()}else showResult()};
+function showResult(){
+ document.getElementById("quizArea").style.display="none";document.getElementById("progressFill").style.width="100%";
+ const attempts=Number(localStorage.getItem("sca_poetry_quiz_attempts")||0)+1;localStorage.setItem("sca_poetry_quiz_attempts",attempts);
+ document.getElementById("resultArea").style.display="block";
+ document.getElementById("scoreText").textContent="Score: "+score+" / "+questions.length+"  |  "+attempts;
+ document.getElementById("attemptText").textContent="আপনার পরীক্ষা সম্পন্ন হয়েছে।";
+ document.getElementById("resultMessage").textContent=score>=25?"অসাধারণ! খুব ভালো প্রস্তুতি।":score>=18?"ভালো হয়েছে। আরও একটু অনুশীলন করুন।":"আবার চেষ্টা করুন—অনুশীলনেই সাফল্য।";
+}
+document.getElementById("restartBtn").onclick=()=>{current=0;score=0;document.getElementById("resultArea").style.display="none";document.getElementById("quizArea").style.display="block";render()};
+render();
+</script>
+</body>
+</html>

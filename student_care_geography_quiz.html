@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | Geography Quiz</title>
+<style>
+:root{--navy:#101b45;--blue:#172b70;--gold:#f5c451;--ink:#17213b;--muted:#65708a;--green:#16834a;--red:#c83b42}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:radial-gradient(circle at top,#293d82,#0b1230 70%);color:#fff;min-height:100vh;padding:18px}
+.wrap{max-width:760px;margin:0 auto}.brand{text-align:center;padding:18px 10px 22px;animation:glow 2.4s ease-in-out infinite alternate}
+.brand h1{font-size:clamp(23px,5vw,34px);margin:0;color:#ffe08a;letter-spacing:.4px;text-shadow:0 0 10px #f5c451,0 0 24px #e49b25}
+.brand p{margin:8px 0 0;font-size:16px;color:#fff;font-weight:700}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #f5c451);transform:translateY(0)}to{filter:drop-shadow(0 0 11px #f5c451);transform:translateY(-2px)}}
+.panel{background:linear-gradient(145deg,#17265d,#101a43);border:1px solid #7182c5;border-radius:22px;padding:22px;box-shadow:0 18px 45px #0008}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.pill{background:#0b1438;border:1px solid #6579c4;border-radius:999px;padding:9px 14px;font-size:14px;color:#ffe08a;font-weight:700}
+.progress{height:8px;background:#344477;border-radius:20px;overflow:hidden;margin:0 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#f3b83f,#fff0a6);transition:width .3s}
+.qnum{color:#f5c451;font-weight:800;font-size:15px;margin-bottom:10px}.question{font-size:clamp(19px,4vw,24px);line-height:1.6;font-weight:800;margin:0 0 20px}
+.options{display:grid;gap:12px}.option{width:100%;text-align:left;border:1px solid #8290c5;background:#202f69;color:#fff;padding:14px 16px;border-radius:13px;font:inherit;font-size:17px;cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){background:#30458d;border-color:#f5c451;transform:translateY(-1px)}.option.selected{border:2px solid #ffd56d;background:#3a4275}.option.correct{background:#12633d;border-color:#54d995}.option.wrong{background:#7c2633;border-color:#ff8790}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+button.action{border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer;background:#f5c451;color:#151b35}button.action:disabled{opacity:.45;cursor:not-allowed}
+.feedback{min-height:30px;margin-top:16px;font-weight:800}.feedback.good{color:#70e6a5}.feedback.bad{color:#ff9ba2}
+.result{text-align:center;padding:14px 4px}.result h2{font-size:30px;color:#ffe08a;margin:6px 0 14px}.score{font-size:clamp(38px,10vw,58px);font-weight:900;color:#fff;margin:10px}.result p{font-size:18px;color:#e4e9ff}.result .sub{font-size:15px;color:#bfcaf3}
+.hidden{display:none!important}.foot{text-align:center;color:#b8c3ec;font-size:12px;margin:18px 0}
+@media(max-width:520px){body{padding:10px}.panel{padding:17px}.option{font-size:16px;padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <main class="panel">
+    <div id="quiz">
+      <div class="topline">
+        <span class="pill" id="counter">প্রশ্ন 1 / 30</span>
+        <span class="pill">Score: <b id="score">0</b> &nbsp;|&nbsp; Exam: <b id="attempt">1</b></span>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions">
+        <button class="action" id="next" disabled>উত্তর জমা দিন</button>
+      </div>
+    </div>
+    <div id="result" class="result hidden">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>আপনার প্রাপ্ত নম্বর</p>
+      <div class="score" id="finalScore">0 / 30</div>
+      <p id="message"></p>
+      <p class="sub">Exam: <b id="finalAttempt">1</b></p>
+      <button class="action" id="restart">আবার পরীক্ষা দিন</button>
+    </div>
+  </main>
+  <div class="foot">Student Care Academy • Geography MCQ Practice</div>
+</div>
+<script>
+const questions = [["পুঞ্জিত ক্ষয়ের প্রধান মাধ্যম কোনটি?", ["নদী", "হিমবাহ", "তুষারপাত", "মাধ্যাকর্ষণ শক্তি"], 3], ["অস্ট্রেলিয়ায় মরুভূমির লবণাক্ত জলের হ্রদকে কী বলা হয়?", ["প্লায়া", "শটস্", "প্যান", "স্যালিনা"], 0], ["দিনের কোন সময়ে বায়ুর আপেক্ষিক আর্দ্রতা সর্বাধিক হয়?", ["ভোরবেলায়", "সন্ধ্যাবেলায়", "দুপুরবেলায়", "সকালবেলায়"], 0], ["কোনো বস্তুগত মাধ্যম ছাড়াই তাপ সঞ্চালনের পদ্ধতিকে কী বলে?", ["পরিচলন", "পরিবহন", "বিকিরণ", "অ্যাডভেকশন"], 2], ["মাদাগাস্কার ও মোজাম্বিক স্রোতের মিলিত প্রবাহের নাম কী?", ["কামচাটকা স্রোত", "মৌসুমী স্রোত", "বেরিং স্রোত", "আগুলহাস স্রোত"], 3], ["কোন তিথিতে সর্বাধিক শক্তিশালী জোয়ার সংঘটিত হয়?", ["অমাবস্যায়", "পূর্ণিমায়", "অষ্টমীতে", "সপ্তমীতে"], 0], ["নিচের কোনটি একটি শিল্পজাত বর্জ্যের উদাহরণ?", ["ব্যবহৃত সিরিঞ্জ", "ধানের তুষ", "ভাঙা ইট", "সেলুলোজ"], 3], ["পৃথিবীর একটি অন্যতম প্রধান পর্বতগ্রন্থি কোনটি?", ["নীলগিরি", "পামীর", "সাতপুরা", "হিমালয়"], 1], ["ভাষার ভিত্তিতে গঠিত ভারতের প্রথম রাজ্যটির নাম কী?", ["বিহার", "অন্ধ্রপ্রদেশ", "উত্তরপ্রদেশ", "নাগাল্যান্ড"], 1], ["‘আশ্বিনের ঝড়’ কোন ঋতুতে দেখা যায়?", ["গ্রীষ্মকালে", "বর্ষাকালে", "শরৎকালে", "শীতকালে"], 2], ["নিচের কোন ফসলকে ‘তৃষ্ণার্ত ফসল’ বলা হয়?", ["চা", "কার্পাস", "কফি", "ধান"], 3], ["পেট্রোরসায়ন শিল্পের প্রধান কাঁচামাল কী?", ["পেট্রোলিয়াম", "ন্যাপথা", "ইথিলিন", "বেঞ্জিন"], 1], ["2011 সালের জনগণনা অনুসারে ভারতের সাক্ষরতার হার কত?", ["78.04%", "75%", "82.14%", "74.04%"], 3], ["নিচের কোনটি একটি সূর্যসমলয় (Sun-synchronous) উপগ্রহের উদাহরণ?", ["GMS", "INSAT", "SPOT", "GOES"], 2], ["সুবর্ণরেখা নদীর বদ্বীপ কোন আকৃতির?", ["পাখির পায়ের মতো", "ধনুকাকৃতি", "তীক্ষ্ণাগ্র", "করাতের দাঁতের মতো"], 2], ["রডোডেনড্রন কোন ধরনের উদ্ভিদ?", ["ম্যানগ্রোভ", "আল্পীয়", "চিরহরিৎ", "মরু উদ্ভিদ"], 1], ["ভারতে ভূ-বৈচিত্র্যসূচক মানচিত্র (Topographical Map) কে প্রস্তুত ও প্রকাশ করে?", ["ISRO", "NATMO", "SOI", "GSI"], 2], ["বরফমুক্ত পর্বত শিখরকে কী বলা হয়?", ["পিরামিড চূড়া", "নুনাটাকস", "এরেট", "হিমশৈল"], 1], ["কোন জলবায়ু অঞ্চলকে ‘Resort Climate’ বলা হয়?", ["নিরক্ষীয়", "মৌসুমী", "ভূমধ্যসাগরীয়", "তুন্দ্রা"], 2], ["সমুদ্র স্রোতে জলের পরিমাণ কোন এককে পরিমাপ করা হয়?", ["নট", "স্ভেরড্রাপ", "মিলিবার", "ফ্যাদম"], 1], ["কোন নদীর বদ্বীপ ‘দক্ষিণ ভারতের শস্যভাণ্ডার’ নামে পরিচিত?", ["গোদাবরী", "কৃষ্ণা", "কাবেরী", "মহানদী"], 2], ["2011 সালের আদমশুমারি অনুযায়ী ভারতের জনঘনত্ব প্রতি বর্গকিমিতে কত জন?", ["324 জন", "382 জন", "412 জন", "350 জন"], 1], ["ভারতের কোন বন্দরকে ‘আরবসাগরের রানী’ বলা হয়?", ["মুম্বাই", "কান্ডালা", "কোচি", "মার্মাগাঁও"], 2], ["বায়ুমণ্ডলের কোন স্তরে উচ্চতা বাড়ার সাথে সাথে উষ্ণতা দ্রুত হারে বাড়ে?", ["ট্রপোস্ফিয়ার", "মেসোস্ফিয়ার", "থার্মোস্ফিয়ার", "স্ট্র্যাটোস্ফিয়ার"], 2], ["কৃত্রিম উপগ্রহের সোজাসুজি নিচে ভূপৃষ্ঠে অবস্থিত বিন্দুকে কী বলে?", ["উপকেন্দ্র", "নাদির বিন্দু", "অক্ষবিন্দু", "প্রতিপাদ বিন্দু"], 1], ["‘পিঙ্ক বল ওয়ার্ম’ পোকা নিচের কোন ফসলের ব্যাপক ক্ষতি করে?", ["ধান", "গম", "চা", "কার্পাস"], 3], ["ভারতের অরণ্য গবেষণাগার কোথায় অবস্থিত?", ["কলকাতা", "দেরাদুন", "নাগপুর", "বেঙ্গালুরু"], 1], ["ভারতের দীর্ঘতম সেচখাল কোনটি?", ["সারদা খাল", "উচ্চ গঙ্গা খাল", "ইন্দিরা গান্ধী খাল", "দোদাবরী খাল"], 2], ["‘এলনিনো’ শব্দের অর্থ কী?", ["ছোট্ট বালিকা", "ছোট্ট বালক", "শান্ত সমুদ্র", "উষ্ণ বায়ু"], 1], ["‘দক্ষিণ ভারতের ম্যানচেস্টার’ কাকে বলা হয়?", ["চেন্নাই", "বেঙ্গালুরু", "কোয়েম্বাটুর", "মাদুরাই"], 2]];
+const letters = ["ক","খ","গ","ঘ"];
+let index = 0, score = 0, selected = null, locked = false;
+const attemptKey = "sca_geography_exam_attempts";
+let attempts = Number(localStorage.getItem(attemptKey) || 0);
+const $ = id => document.getElementById(id);
+function startExam(){
+  attempts += 1;
+  localStorage.setItem(attemptKey, String(attempts));
+  index = 0; score = 0; selected = null; locked = false;
+  $("attempt").textContent = attempts;
+  $("score").textContent = "0";
+  $("quiz").classList.remove("hidden");
+  $("result").classList.add("hidden");
+  renderQuestion();
+}
+function renderQuestion(){
+  selected = null; locked = false;
+  const q = questions[index];
+  $("counter").textContent = `প্রশ্ন ${index+1} / ${questions.length}`;
+  $("qnum").textContent = `QUESTION ${String(index+1).padStart(2,"0")}`;
+  $("question").textContent = q[0];
+  $("bar").style.width = `${(index/questions.length)*100}%`;
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("next").disabled = true;
+  $("next").textContent = "উত্তর জমা দিন";
+  $("options").innerHTML = "";
+  q[1].forEach((option,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.type = "button";
+    btn.textContent = `(${letters[i]}) ${option}`;
+    btn.addEventListener("click",()=>{
+      if(locked) return;
+      selected = i;
+      document.querySelectorAll(".option").forEach(el=>el.classList.remove("selected"));
+      btn.classList.add("selected");
+      $("next").disabled = false;
+    });
+    $("options").appendChild(btn);
+  });
+}
+$("next").addEventListener("click",()=>{
+  if(!locked){
+    if(selected === null) return;
+    locked = true;
+    const correct = questions[index][2];
+    const buttons = [...document.querySelectorAll(".option")];
+    buttons.forEach((btn,i)=>{
+      btn.disabled = true;
+      if(i === correct) btn.classList.add("correct");
+      if(i === selected && selected !== correct) btn.classList.add("wrong");
+    });
+    if(selected === correct){
+      score++;
+      $("score").textContent = score;
+      $("feedback").textContent = "সঠিক উত্তর! খুব ভালো।";
+      $("feedback").className = "feedback good";
+    } else {
+      $("feedback").textContent = `ভুল উত্তর। সঠিক উত্তর: (${letters[correct]}) ${questions[index][1][correct]}`;
+      $("feedback").className = "feedback bad";
+    }
+    $("bar").style.width = `${((index+1)/questions.length)*100}%`;
+    $("next").textContent = index === questions.length-1 ? "ফলাফল দেখুন" : "পরের প্রশ্ন";
+  } else {
+    index++;
+    if(index < questions.length) renderQuestion();
+    else showResult();
+  }
+});
+function showResult(){
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("finalScore").textContent = `${score} / ${questions.length}`;
+  $("finalAttempt").textContent = attempts;
+  const percent = score/questions.length*100;
+  $("message").textContent = percent >= 80 ? "অসাধারণ! আপনার প্রস্তুতি খুব ভালো।" : percent >= 50 ? "ভালো চেষ্টা! আরও অনুশীলন করুন।" : "আরও অনুশীলন করুন—আপনি পারবেন!";
+}
+$("restart").addEventListener("click",startExam);
+startExam();
+</script>
+</body>
+</html>

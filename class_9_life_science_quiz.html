@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Life Science Quiz | Student Care Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101d4d;--blue:#173b8f;--gold:#ffc83d;--green:#13864d;--red:#c93636}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:radial-gradient(circle at top,#294f9c,#091331 70%);color:#fff;min-height:100vh;padding:18px}
+.wrap{max-width:850px;margin:auto}.brand{text-align:center;padding:18px 10px 22px;border:1px solid #ffffff45;border-radius:18px;background:linear-gradient(110deg,#10245c,#1c4696,#10245c);box-shadow:0 8px 28px #0006;overflow:hidden}
+.brand h1{font-size:clamp(23px,5vw,36px);margin:0;font-weight:800;letter-spacing:.3px;animation:glow 2.2s ease-in-out infinite alternate}
+.brand p{margin:5px 0 0;font-size:17px;color:#ffe28a;font-weight:700;animation:slide 3s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #fff,0 0 12px #70bfff}to{text-shadow:0 0 12px #ffe18a,0 0 25px #ffbd36}}
+@keyframes slide{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.panel{margin-top:18px;background:linear-gradient(145deg,#13265d,#0d1942);border:1px solid #ffffff40;border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 12px 35px #0006}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.pill{background:#ffffff18;border:1px solid #ffffff35;padding:8px 14px;border-radius:30px;font-weight:700;color:#ffe18a}
+.progress{height:9px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:10px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ffb72b,#fff08a);transition:width .3s}
+.qnum{color:#ffda69;font-weight:800;font-size:18px}.question{font-size:clamp(19px,4vw,25px);line-height:1.55;font-weight:700;margin:10px 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:2px solid #7891ca;background:#172e6b;color:white;border-radius:13px;padding:14px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;transition:.2s;min-height:58px}
+.option:hover:not(:disabled){background:#244995;border-color:#ffd45c;transform:translateY(-2px)}
+.option:disabled{cursor:default;opacity:1}.option.correct{background:#126b43;border-color:#66e6a4}.option.wrong{background:#8d282d;border-color:#ff8b8b}
+.feedback{display:none;margin-top:17px;padding:13px 16px;border-radius:12px;font-weight:700;font-size:17px}.feedback.show{display:block}.feedback.good{background:#0c5638;border:1px solid #55d99a}.feedback.bad{background:#70272d;border:1px solid #ff9292}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}.btn{border:0;border-radius:30px;background:linear-gradient(100deg,#ffd65d,#ffad28);color:#18234b;padding:12px 28px;font:800 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 14px #0004}.btn:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center;display:none}.result h2{font-size:30px;color:#ffe18a;margin:5px 0 10px}.score{font-size:clamp(36px,9vw,58px);font-weight:800;color:#fff;margin:12px 0}.resultline{font-size:20px;margin:8px}.result .btn{margin-top:18px}.note{color:#cbd7f7;text-align:center;font-size:13px;margin:16px 0 0}
+@media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.option{min-height:52px}.panel{border-radius:15px}.brand p{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:- Tapan Mandal</p>
+  </header>
+  <main class="panel" id="quizPanel">
+    <div class="topline">
+      <span class="pill">Class 9 • Life Science Quiz</span>
+      <span class="pill" id="counter">Question 1 / 50</span>
+      <span class="pill">Score: <b id="liveScore">0</b></span>
+    </div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="qnum" id="qnum">QUESTION 01</div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><button class="btn" id="nextBtn" disabled>পরবর্তী প্রশ্ন →</button></div>
+  </main>
+  <section class="panel result" id="resultPanel">
+    <h2>পরীক্ষা সম্পন্ন!</h2>
+    <div class="score" id="finalScore">0 / 50</div>
+    <div class="resultline" id="attemptLine">Score: 0 | Exam: 1</div>
+    <div class="resultline" id="percentage"></div>
+    <div class="resultline" id="message"></div>
+    <button class="btn" onclick="restartQuiz()">আবার পরীক্ষা দাও ↻</button>
+  </section>
+  <p class="note">প্রতিটি প্রশ্নের সঠিক উত্তর নির্বাচন করে পরবর্তী প্রশ্নে এগিয়ে যাও।</p>
+</div>
+<script>
+const questions = [["হুইটেকার (Whittaker) প্রস্তাবিত পাঁচ রাজ্য শ্রেণিবিন্যাসে প্রোকারিওটিক কোশযুক্ত জীবদের কোন রাজ্যের অন্তর্ভুক্ত করা হয়েছে?", ["প্রোটিস্টা", "ফানজাই", "মনেরা", "প্লান্টি"], 2], ["'হট ডাইলিউট স্যুপ' (Hot dilute soup) বা তপ্ত লঘু স্যুপ-এর ধারণাটি প্রথম কে দিয়েছিলেন?", ["ওপারিন", "হ্যালডেন", "মিলার", "ফক্স"], 1], ["দ্বিপদ নামকরণ প্রথার প্রবর্তক কে?", ["রবার্ট হুক", "অ্যারিস্টটল", "ক্যারোলাস লিনিয়াস", "হুইটেকার"], 2], ["নিচের কোন পর্বের প্রাণীদের দেহে নিডোব্লাস্ট কোশ উপস্থিত থাকে?", ["পরিফেরা", "নিডারিয়া", "অ্যানেলিডা", "আর্থ্রোপোডা"], 1], ["নোটোকর্ড ও পৃষ্ঠীয় ফাঁপা স্নায়ুরজ্জু নিচের কোন পর্বের প্রাণীদের প্রধান বৈশিষ্ট্য?", ["মোলাস্কা", "একাইনোডার্মাটা", "কর্ডাটা", "প্লাটিহেলমিনথিস"], 2], ["নিচের কোন উদ্ভিদ গোষ্ঠীকে উদ্ভিদজগতের 'উভচর' বলা হয়?", ["থ্যালোফাইটা", "ব্রায়োফাইটা", "টেরিডোফাইটা", "জিমনোস্পার্ম"], 1], ["কোন ধরনের উদ্ভিদে ফল গঠিত হয় না?", ["ব্যক্তবীজী (জিমনোস্পার্ম)", "গুপ্তবীজী", "একবীজপত্রী", "দ্বিবীজপত্রী"], 0], ["একবীজপত্রী উদ্ভিদের পাতায় সাধারণত কোন ধরনের শিরাবিন্যাস দেখা যায়?", ["জালিকাকার", "সমান্তরাল", "বক্র", "অনিয়তাকার"], 1], ["'Origin of Species' গ্রন্থটির রচয়িতা কে?", ["ল্যামার্ক", "ডারউইন", "অ্যারিস্টটল", "লিনিয়াস"], 1], ["কোন বিজ্ঞানী সর্বপ্রথম কোশ আবিষ্কার করেন?", ["রবার্ট ব্রাউন", "রবার্ট হুক", "লিউয়েনহুক", "স্লেইডেন"], 1], ["নিচের কোন কোশীয় অঙ্গাণুটি প্রোটিন সংশ্লেষে অংশগ্রহণ করে?", ["লাইসোজোম", "রাইবোজোম", "সেন্ট্রোজোম", "গলগি বস্তু"], 1], ["কোশের ক্রেবস চক্র কোন কোশীয় অঙ্গাণুতে সম্পন্ন হয়?", ["ক্লোরোপ্লাস্ট", "রাইবোজোম", "মাইটোকনড্রিয়া", "নিউক্লিয়াস"], 2], ["DNA অণুতে অ্যাডেনিন (A) সর্বদা কোন ক্ষারকের সাথে যুক্ত থাকে?", ["গুয়ানিন", "সাইটোসিন", "থাইমিন", "ইউরাসিল"], 2], ["RNA অণুতে থাইমিনের পরিবর্তে কোন পিরিমিডিন ক্ষারকটি উপস্থিত থাকে?", ["অ্যাডেনিন", "গুয়ানিন", "সাইটোসিন", "ইউরাসিল"], 3], ["প্রোটিনের গঠনগত একক কোনটি?", ["গ্লুকোজ", "অ্যামাইনো অ্যাসিড", "ফ্যাটি অ্যাসিড", "নিউক্লিওটাইড"], 1], ["নিচের কোনটি একটি জলে দ্রবণীয় ভিটামিন?", ["ভিটামিন A", "ভিটামিন D", "ভিটামিন C", "ভিটামিন K"], 2], ["ভিটামিন B12-এর রাসায়নিক নাম কী?", ["থিয়ামিন", "রাইবোফ্লাভিন", "সায়ানোকোবালামিন", "অ্যাসকরবিক অ্যাসিড"], 2], ["কোন ভিটামিনের অভাবে মানবদেহে রাতকানা রোগ হয়?", ["ভিটামিন A", "ভিটামিন B", "ভিটামিন C", "ভিটামিন D"], 0], ["কোন খনিজ মৌলের অভাবে মানবদেহে রক্তাল্পতা বা অ্যানিমিয়া রোগ দেখা যায়?", ["ক্যালশিয়াম", "আয়োডিন", "লোহা (আয়রন)", "সোডিয়াম"], 2], ["উদ্ভিদের গৌণ বৃদ্ধিতে সাহায্য করে কোন কলা?", ["অগ্রস্থ ভাজক কলা", "নিবেশিত ভাজক কলা", "পার্শ্বস্থ ভাজক কলা", "স্থায়ী কলা"], 2], ["উদ্ভিদদেহে জল ও খনিজ লবণ পরিবহনের মূল দায়িত্ব পালন করে কোন কলা?", ["ফ্লোয়েম", "জাইলেম", "প্যারেনকাইমা", "কোলেনকাইমা"], 1], ["উদ্ভিদের কোন অংশে পর্ব সন্ধি ও পর্বমধ্য উপস্থিত থাকে?", ["মূল", "কাণ্ড", "পাতা", "ফুল"], 1], ["সালোকসংশ্লেষ প্রক্রিয়ায় উৎপন্ন গ্লুকোজ অণুতে উপস্থিত অক্সিজেনের উৎস কী?", ["H₂O", "CO₂", "SO₂", "NO₂"], 1], ["নিচের কোনটি একটি উপচিতি বিপাক প্রক্রিয়া?", ["শ্বসন", "রেচন", "সালোকসংশ্লেষ", "পরিপাক"], 2], ["নিচের কোনটি একটি পতঙ্গভুক উদ্ভিদের উদাহরণ?", ["স্বর্ণলতা", "কলসপত্রী", "লাইকেন", "মিউকর"], 1], ["লাইকেন হলো কোন দুটি জীবের মিথোজীবী সম্পর্কের উদাহরণ?", ["শৈবাল ও ব্যাকটেরিয়া", "শৈবাল ও ছত্রাক", "ছত্রাক ও ভাইরাস", "মস ও ফানজাই"], 1], ["মানবদেহের সবচেয়ে বড়ো পৌষ্টিক গ্রন্থির নাম কী?", ["অগ্ন্যাশয়", "লালাগ্রন্থি", "যকৃৎ", "পাকগ্রন্থি"], 2], ["মানবদেহে পিত্তরস কোথা থেকে ক্ষরিত হয়?", ["অগ্ন্যাশয়", "যকৃৎ", "পাকস্থলী", "ক্ষুদ্রান্ত্র"], 1], ["সবাত শ্বসনে ১ অণু গ্লুকোজ সম্পূর্ণ জারিত হয়ে কত অণু ATP উৎপন্ন করে?", ["২ অণু", "৮ অণু", "১৮ অণু", "৩৮ অণু"], 3], ["উদ্ভিদদেহে বাষ্পমোচন প্রধানত কিসের মাধ্যমে ঘটে?", ["লেন্টিসেল", "কিউটিকল", "পত্ররন্ধ্র (স্টোমাটা)", "মূলরোম"], 2], ["মানুষের হৃৎপিণ্ডের কোন প্রকোষ্ঠে ফুসফুসীয় শিরার মাধ্যমে বিশুদ্ধ রক্ত প্রবেশ করে?", ["ডান অলিন্দ", "বাম অলিন্দ", "ডান নিলয়", "বাম নিলয়"], 1], ["মানুষের হৃৎপিণ্ডের ডান অলিন্দ ও ডান নিলয়ের সংযোগস্থলে কোন কপাটিকা থাকে?", ["দ্বিপত্রক কপাটিকা", "ত্রিপত্রক কপাটিকা", "অর্ধচন্দ্রাকার কপাটিকা", "থিবেসিয়ান কপাটিকা"], 1], ["কোন রক্তবাহের অন্তঃপ্রাচীরে রক্তের বিপরীতমুখী প্রবাহ রোধ করার জন্য কপাটিকা থাকে?", ["ধমনি", "শিরা", "রক্তজালক", "মহাধমনি"], 1], ["রক্ততঞ্চনে সাহায্যকারী একটি প্রধান খনিজ আয়ন কোনটি?", ["Na⁺", "K⁺", "Ca²⁺", "Mg²⁺"], 2], ["প্যারামিসিয়ামের গমন অঙ্গের নাম কী?", ["ক্ষণপদ", "ফ্ল্যাজেলা", "সিলিয়া", "সিটা"], 2], ["নিচের কোন রেচন পদার্থটি উপক্ষার (Alkaloid) নয়?", ["কুইনাইন", "ডাটুরিন", "রেসারপিন", "রজন"], 3], ["আরশোলার রেচন অঙ্গের নাম কী?", ["নেফ্রিডিয়া", "ম্যালপিজিয়ান নালিকা", "ফ্লেম কোশ", "সবুজ গ্রন্থি"], 1], ["মানবদেহে C.S.F. (সেরিব্রোস্পাইনাল ফ্লুইড) কোথায় পাওয়া যায়?", ["হৃৎপিণ্ডে", "বৃক্কে", "মস্তিষ্ক ও সুষুম্নাকাণ্ডে", "ফুসফুসে"], 2], ["মানবদেহে অ্যান্টিবডি উৎপন্ন করে কোন কোশ?", ["বেসোফিল", "মনোসাইট", "B-লিম্ফোসাইট", "নিউট্রোফিল"], 2], ["মায়ের দুধে (Colostrum) কোন অ্যান্টিবডি পাওয়া যায়?", ["IgG", "IgM", "IgA", "IgE"], 2], ["ডিপিটি (DPT) টিকা নিচের কোন রোগটি প্রতিরোধের জন্য দেওয়া হয় না?", ["ডিপথেরিয়া", "পারটুসিস", "টিটেনাস", "পোলিও"], 3], ["টিকাকরণ বা অনাক্রম্যতাকরণের ধারণা প্রথম কে আবিষ্কার করেন?", ["লুই পাস্তুর", "এডওয়ার্ড জেনার", "রবার্ট কচ", "আলেকজান্ডার ফ্লেমিং"], 1], ["ম্যালেরিয়া রোগ সৃষ্টিকারী জীবাণু কোনটি?", ["প্লাজমোডিয়াম ভাইভ্যাক্স", "ভিব্রিও কলেরি", "সালমোনেলা টাইফি", "মাইকোব্যাকটেরিয়াম টিউবারকিউলোসিস"], 0], ["ডেঙ্গু রোগের বাহক কোন মশা?", ["অ্যানোফিলিস মশা", "কিউলেক্স মশা", "ইডিস মশা", "স্যান্ড ফ্লাই"], 2], ["শিম্বগোত্রীয় উদ্ভিদের মূলের অর্বুদে বসবাসকারী নাইট্রোজেন সংবন্ধনকারী ব্যাকটেরিয়া কোনটি?", ["অ্যাজোটোব্যাক্টর", "রাইজোবিয়াম", "ক্লসট্রিডিয়াম", "নাইট্রোসোমোনাস"], 1], ["যে প্রক্রিয়ায় মাটি থেকে নাইট্রোজেন গ্যাস বায়ুমণ্ডলে ফিরে যায়, তাকে কী বলে?", ["নাইট্রিফিকেশন", "ডিনাইট্রিফিকেশন", "অ্যামোনিফিকেশন", "নাইট্রোজেন আবদ্ধকরণ"], 1], ["বাস্তুতন্ত্রে শক্তির প্রবাহ সর্বদা কেমন হয়?", ["একমুখী", "দ্বিমুখী", "বহুমুখী", "চক্রাকার"], 0], ["বাস্তুতন্ত্রে সবুজ উদ্ভিদকে কী বলা হয়?", ["প্রাথমিক খাদক", "গৌণ খাদক", "উৎপাদক", "বিয়োজক"], 2], ["লিন্ডেম্যানের সূত্র অনুযায়ী, একটি পুষ্টিস্তর থেকে পরবর্তী পুষ্টিস্তরে কত শতাংশ শক্তি স্থানান্তরিত হয়?", ["১০%", "২০%", "৫০%", "৯০%"], 0], ["'রেড ডেটা বুক' (Red Data Book) কোন আন্তর্জাতিক সংস্থা প্রকাশ করে?", ["WHO", "UNESCO", "IUCN", "WWF"], 2]];
+let current=0, score=0, answered=false;
+let examCount=Number(localStorage.getItem('sca_lifesci_exam_count')||0)+1;
+function renderQuestion(){
+  answered=false;
+  const q=questions[current];
+  document.getElementById('counter').textContent=`Question ${current+1} / ${questions.length}`;
+  document.getElementById('qnum').textContent=`QUESTION ${String(current+1).padStart(2,'0')}`;
+  document.getElementById('question').textContent=q[0];
+  document.getElementById('liveScore').textContent=score;
+  document.getElementById('progressBar').style.width=`${current/questions.length*100}%`;
+  const box=document.getElementById('options'); box.innerHTML='';
+  q[1].forEach((option,i)=>{
+    const b=document.createElement('button'); b.className='option';
+    b.textContent=`${String.fromCharCode(65+i)}. ${option}`;
+    b.onclick=()=>selectAnswer(i); box.appendChild(b);
+  });
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('nextBtn').textContent=current===questions.length-1?'ফলাফল দেখুন':'পরবর্তী প্রশ্ন →';
+}
+function selectAnswer(choice){
+  if(answered)return; answered=true;
+  const q=questions[current], buttons=[...document.querySelectorAll('.option')], correct=q[2];
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');if(i===choice&&i!==correct)b.classList.add('wrong')});
+  const fb=document.getElementById('feedback');
+  if(choice===correct){score++;fb.textContent='✓ সঠিক উত্তর!';fb.classList.add('show','good')}
+  else{fb.textContent=`✕ ভুল উত্তর। সঠিক উত্তর: ${String.fromCharCode(65+correct)}. ${q[1][correct]}`;fb.classList.add('show','bad')}
+  document.getElementById('liveScore').textContent=score;
+  document.getElementById('nextBtn').disabled=false;
+}
+document.getElementById('nextBtn').onclick=()=>{
+  if(!answered)return;
+  if(current<questions.length-1){current++;renderQuestion()}else showResult();
+};
+function showResult(){
+  document.getElementById('quizPanel').style.display='none';
+  const panel=document.getElementById('resultPanel');panel.style.display='block';
+  const pct=Math.round(score/questions.length*100);
+  document.getElementById('finalScore').textContent=`${score} / ${questions.length}`;
+  document.getElementById('attemptLine').textContent=`Score: ${score}  |  Exam: ${examCount}`;
+  document.getElementById('percentage').textContent=`প্রাপ্ত নম্বর: ${pct}%`;
+  document.getElementById('message').textContent=pct>=80?'অসাধারণ! তোমার প্রস্তুতি খুব ভালো।':pct>=50?'ভালো চেষ্টা! আরও একটু অনুশীলন করো।':'চিন্তা নেই, আবার অনুশীলন করে পরীক্ষা দাও।';
+  document.getElementById('progressBar').style.width='100%';
+  localStorage.setItem('sca_lifesci_exam_count',examCount);
+}
+function restartQuiz(){current=0;score=0;examCount++;document.getElementById('resultPanel').style.display='none';document.getElementById('quizPanel').style.display='block';renderQuestion()}
+renderQuestion();
+</script>
+</body></html>

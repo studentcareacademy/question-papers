@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | Science Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Roboto:wght@500;700;900&display=swap');
+:root{--navy:#101b49;--blue:#173b83;--gold:#ffc83d;--green:#159b68;--red:#d94343}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#263e82,#09122f 65%);font-family:'Hind Siliguri',sans-serif;color:#fff;padding:18px}
+.wrap{max-width:760px;margin:0 auto}.brand{text-align:center;padding:18px 10px 22px;border:1px solid #ffffff35;border-radius:20px;background:linear-gradient(120deg,#15265e,#263f88,#15265e);box-shadow:0 12px 30px #0005;overflow:hidden}
+.brand h1{font-size:clamp(22px,5vw,34px);margin:0;font-weight:800;letter-spacing:.3px;text-shadow:0 0 12px #72c7ff;animation:glow 2s ease-in-out infinite alternate}
+.brand p{font:700 15px Roboto,sans-serif;margin:8px 0 0;color:#ffe08a;animation:float 2.4s ease-in-out infinite}
+@keyframes glow{from{text-shadow:0 0 5px #8edcff,0 0 10px #458dff}to{text-shadow:0 0 12px #fff,0 0 24px #49baff}}
+@keyframes float{50%{transform:translateY(-3px)}}
+.panel{margin-top:18px;background:#fff;color:#172044;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 15px 38px #0005}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:#edf2ff;color:#1d3d83;padding:7px 13px;border-radius:30px;font-weight:700;font-size:14px}
+.progress{height:9px;background:#e8ebf3;border-radius:20px;overflow:hidden;margin:10px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2879df,#20b987);transition:width .3s}
+.chapter{color:#1d66b3;font-size:14px;font-weight:800;margin-bottom:8px}
+.question{font-size:clamp(19px,4.3vw,25px);line-height:1.55;font-weight:800;margin:0 0 20px}
+.options{display:grid;gap:12px}.option{width:100%;text-align:left;border:2px solid #dce3f1;background:#f8faff;color:#18264d;padding:13px 15px;border-radius:13px;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;transition:.18s;display:flex;gap:12px;align-items:flex-start}
+.option:hover:not(:disabled){border-color:#3e75d1;background:#edf4ff;transform:translateY(-1px)}.letter{flex:0 0 29px;height:29px;border-radius:50%;background:#e5ecfa;color:#234b98;display:grid;place-items:center;font:700 14px Roboto,sans-serif}
+.option.correct{background:#e7f8ef;border-color:#20a66b;color:#11643f}.option.correct .letter{background:#159b68;color:#fff}
+.option.wrong{background:#fff0f0;border-color:#dc5555;color:#9b2828}.option.wrong .letter{background:#d94343;color:white}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:16px;padding:13px 15px;border-radius:12px;font-weight:700;font-size:16px}.feedback.show{display:block}.feedback.good{background:#e7f8ef;color:#11643f}.feedback.bad{background:#fff0f0;color:#9b2828}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}.btn{border:0;border-radius:12px;padding:12px 25px;background:linear-gradient(110deg,#174b9b,#2778d8);color:#fff;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 12px #174b9b35}.btn:disabled{opacity:.45;cursor:not-allowed}.result{text-align:center;padding:15px 0}.score{font:900 clamp(42px,10vw,64px) Roboto,sans-serif;color:#174b9b;margin:8px 0}.result h2{font-size:27px;margin:5px}.result p{font-size:18px;color:#485574}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.secondary{background:#edf2ff;color:#19478e;box-shadow:none}.hidden{display:none}.foot{text-align:center;color:#c7d5ff;font-size:12px;margin:15px 0 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><h1>Student Care Academy</h1><p>Teacher:- Tapan Mandal</p></header>
+<main class="panel">
+ <div id="quiz">
+  <div class="topline"><span class="pill" id="qcount">Question 1 / 50</span><span class="pill">Score: <b id="liveScore">0</b></span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="chapter" id="chapter"></div>
+  <h2 class="question" id="question"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="btn" id="next" disabled>পরের প্রশ্ন →</button></div>
+ </div>
+ <div id="result" class="result hidden">
+  <h2>পরীক্ষা সম্পূর্ণ!</h2><p>আপনার মোট স্কোর</p>
+  <div class="score" id="finalScore">0 / 50</div>
+  <p id="attemptText">Exam 1</p>
+  <p id="remark"></p>
+  <div class="result-actions"><button class="btn" onclick="restart()">আবার পরীক্ষা দিন</button><button class="btn secondary" onclick="showAnswers()">উত্তরগুলি দেখুন</button></div>
+ </div>
+ <div id="review" class="hidden"></div>
+</main>
+<div class="foot">© Student Care Academy • Learn, Practice & Succeed</div>
+</div>
+<script>
+const questions = [["পরিবেশের জন্য ভাবনা", "বায়ুমণ্ডলের কোন স্তরে বেতার তরঙ্গ প্রতিফলিত হয়ে পৃথিবীতে ফিরে আসে?", ["ট্রপোস্ফিয়ার", "স্ট্র্যাটোস্ফিয়ার", "আয়নোস্ফিয়ার", "এক্সোস্ফিয়ার"], 2], ["পরিবেশের জন্য ভাবনা", "নিচের কোন জীবাশ্ম জ্বালানিটির তাপনমূল্য সবচেয়ে বেশি?", ["কয়লা", "পেট্রোল", "ডিজেল", "প্রাকৃতিক গ্যাস"], 3], ["পরিবেশের জন্য ভাবনা", "'ফায়ার আইস' (Fire Ice) বা আগুনে বরফ নামে পরিচিত কোনটি?", ["শুষ্ক বরফ", "মিথেন হাইড্রেট", "কঠিন অ্যামোনিয়া", "কার্বন মনোক্সাইড"], 1], ["গ্যাসের আচরণ", "বয়েলের সূত্রে ধ্রুবক রাশি দুটি কী কী?", ["গ্যাসের ভর ও চাপ", "গ্যাসের ভর ও উষ্ণতা", "গ্যাসের আয়তন ও উষ্ণতা", "গ্যাসের চাপ ও আয়তন"], 1], ["গ্যাসের আচরণ", "চার্লসের সূত্রের V - t লেখচিত্রটি তাপমাত্রা অক্ষকে যে বিন্দুতে ছেদ করে, তা হলো—", ["0°C", "273°C", "-273°C", "-100°C"], 2], ["গ্যাসের আচরণ", "বাস্তব গ্যাসগুলি কোন শর্তে আদর্শ গ্যাসের মতো আচরণ করে?", ["উচ্চ চাপ ও নিম্ন উষ্ণতায়", "নিম্ন চাপ ও উচ্চ উষ্ণতায়", "উচ্চ চাপ ও উচ্চ উষ্ণতায়", "নিম্ন চাপ ও নিম্ন উষ্ণতায়"], 1], ["গ্যাসের আচরণ", "300 K উষ্ণতা সেলসিয়াস স্কেলে কত হবে?", ["27°C", "37°C", "573°C", "17°C"], 0], ["রাসায়নিক গণনা", "কোনো গ্যাসের বাষ্পঘনত্ব (D) এবং আণবিক ভরের (M) মধ্যে সম্পর্কটি হলো—", ["D = 2M", "M = 2D", "M = D", "M = D/2"], 1], ["রাসায়নিক গণনা", "12 g কার্বনকে সম্পূর্ণরূপে দহন করলে STP-তে কত লিটার CO₂ উৎপন্ন হবে? (C=12)", ["11.2 L", "22.4 L", "44.8 L", "5.6 L"], 1], ["রাসায়নিক গণনা", "নিচের কোন গ্যাসটির বাষ্পঘনত্ব সবচেয়ে কম?", ["O₂", "N₂", "CH₄", "CO₂"], 2], ["তাপের ঘটনাসমূহ", "কঠিন পদার্থের দৈর্ঘ্য প্রসারণ গুণাঙ্ক (α), ক্ষেত্র প্রসারণ গুণাঙ্ক (β) এবং আয়তন প্রসারণ গুণাঙ্কের (γ) মধ্যে সম্পর্কটি হলো—", ["α = 2β = 3γ", "6α = 3β = 2γ", "α = β = γ", "2α = 3β = 6γ"], 1], ["তাপের ঘটনাসমূহ", "কোন পদার্থটির তাপ পরিবাহিতা সবচেয়ে বেশি?", ["লোহা", "তামা", "রূপা", "হীরা"], 3], ["তাপের ঘটনাসমূহ", "গ্যাসের আয়তন প্রসারণ গুণাঙ্কের মান কত?", ["1/273 °C⁻¹", "273 °C⁻¹", "1/100 °C⁻¹", "0 °C⁻¹"], 0], ["আলো", "মোটরগাড়ির ভিউ ফাইন্ডার (Rear-view mirror) হিসেবে কোন দর্পণ ব্যবহৃত হয়?", ["সমতল দর্পণ", "অবতল দর্পণ", "উত্তল দর্পণ", "অধিবৃত্তাকার দর্পণ"], 2], ["আলো", "কোনো মাধ্যমের প্রতিসরাঙ্ক (μ) কোন বর্ণের আলোর ক্ষেত্রে সর্বাধিক হয়?", ["লাল", "হলুদ", "সবুজ", "বেগুনি"], 3], ["আলো", "একটি উত্তল লেন্সের ফোকাস দূরত্ব f হলে, বস্তুকে কোথায় রাখলে সমশীর্ষ ও বিবর্ধিত অসদ্ প্রতিবিম্ব গঠিত হবে?", ["2f দূরত্বে", "f ও 2f-এর মাঝে", "আলোককেন্দ্র ও ফোকাসের মাঝে", "অসীমে"], 2], ["আলো", "দীর্ঘ দৃষ্টি বা হাইপারমেট্রোপিয়া ত্রুটি দূর করতে কোন লেন্স ব্যবহৃত হয়?", ["অবতল লেন্স", "উত্তল লেন্স", "বাইফোকাল লেন্স", "সিলিন্ড্রিক্যাল লেন্স"], 1], ["আলো", "প্রিজমের মধ্য দিয়ে সাদা আলো প্রতিসরণের ফলে কোন বর্ণের আলোর চ্যুতি সর্বনিম্ন হয়?", ["বেগুনি", "নীল", "হলুদ", "লাল"], 3], ["আলো", "শূন্যস্থানে আলোর বেগ c এবং কোনো মাধ্যমে আলোর বেগ v হলে, ওই মাধ্যমের পরম প্রতিসরাঙ্ক (μ) হবে—", ["μ = c × v", "μ = v/c", "μ = c/v", "μ = c + v"], 2], ["চলতড়িৎ", "রোধাঙ্কের SI একক কোনটি?", ["ওহম (Ω)", "ওহম-মিটার (Ω·m)", "ওহম-মিটার⁻¹ (Ω·m⁻¹)", "সিমেন্স"], 1], ["চলতড়িৎ", "1 BOT বা 1 kWh সমান কত জুল?", ["3.6 × 10⁵ J", "3.6 × 10⁶ J", "3.6 × 10⁴ J", "3600 J"], 1], ["চলতড়িৎ", "ফ্লেমিং-এর বামহস্ত নিয়মে তর্জনী কী নির্দেশ করে?", ["তড়িৎপ্রবাহের অভিমুখ", "পরিবাহীর গতির অভিমুখ", "চৌম্বকক্ষেত্রের অভিমুখ", "বিভবপ্রভেদ"], 2], ["চলতড়িৎ", "গৃহস্থালির বৈদ্যুতিক বর্তনীতে লাইভ তারের বর্ণ কী হয় (আন্তর্জাতিক নিয়ম অনুযায়ী)?", ["কালো", "সবুজ", "বাদামি বা লাল", "হলুদ"], 2], ["চলতড়িৎ", "ফিউজ তারের উপাদান কী?", ["তামা ও দস্তা", "টিন ও সিসা", "লোহা ও নিকেল", "অ্যালুমিনিয়াম ও ম্যাগনেসিয়াম"], 1], ["চলতড়িৎ", "220 V - 100 W একটি বাতির রোধ কত?", ["220 Ω", "100 Ω", "484 Ω", "2.2 Ω"], 2], ["পরমাণুর নিউক্লিয়াস", "α, β এবং γ রশ্মির ভেদন ক্ষমতার সঠিক ক্রম কোনটি?", ["α > β > γ", "γ > β > α", "β > γ > α", "α > γ > β"], 1], ["পরমাণুর নিউক্লিয়াস", "তেজস্ক্রিয় মৌল থেকে একটি α-কণা নির্গত হলে উৎপন্ন নতুন মৌলটির পারমাণবিক সংখ্যা কত একক হ্রাস পায়?", ["1 একক", "2 একক", "4 একক", "অপরিবর্তিত থাকে"], 1], ["পরমাণুর নিউক্লিয়াস", "সূর্য ও অন্যান্য নক্ষত্রের শক্তির উৎস কী?", ["নিউক্লীয় বিভাজন", "নিউক্লীয় সংযোজন", "রাসায়নিক দহন", "তেজস্ক্রিয় ক্ষয়"], 1], ["পরমাণুর নিউক্লিয়াস", "ক্যানসার চিকিৎসায় কোন তেজস্ক্রিয় আইসোটোপটি ব্যবহৃত হয়?", ["কোবাল্ট-৬০ (⁶⁰Co)", "কার্বন-১৪ (¹⁴C)", "ইউরেনিয়াম-২৩৫ (²³⁵U)", "সোডিয়াম-২৪ (²⁴Na)"], 0], ["পর্যায় সারণি ও মৌলদের ধর্মের পর্যাবৃত্ততা", "দীর্ঘ পর্যায় সারণিতে মোট কয়টি শ্রেণি (Group) এবং কয়টি পর্যায় (Period) আছে?", ["৭টি শ্রেণি, ১৮টি পর্যায়", "১৮টি শ্রেণি, ৭টি পর্যায়", "৯টি শ্রেণি, ৭টি পর্যায়", "১৮টি শ্রেণি, ৯টি পর্যায়"], 1], ["পর্যায় সারণি ও মৌলদের ধর্মের পর্যাবৃত্ততা", "নিচের কোন মৌলটি একটি সন্ধিগত মৌল নয়?", ["Fe", "Cu", "Zn", "Ni"], 2], ["পর্যায় সারণি ও মৌলদের ধর্মের পর্যাবৃত্ততা", "হ্যালোজেন মৌলগুলি দীর্ঘ পর্যায় সারণির কোন শ্রেণিতে অবস্থিত?", ["১ নং শ্রেণি", "২ নং শ্রেণি", "১৭ নং শ্রেণি", "১৮ নং শ্রেণি"], 2], ["পর্যায় সারণি ও মৌলদের ধর্মের পর্যাবৃত্ততা", "পারমাণবিক ব্যাসার্ধের সঠিক ক্রম কোনটি?", ["F > O > N > C", "C > N > O > F", "O > F > C > N", "N > C > O > F"], 1], ["আয়নীয় ও সমযোজী বন্ধন", "নিচের কোন যৌগটিতে সমযোজী ত্রিবন্ধন বর্তমান?", ["H₂O", "CO₂", "C₂H₂", "C₂H₄"], 2], ["আয়নীয় ও সমযোজী বন্ধন", "নিচের কোন যৌগটির স্বতন্ত্র অণুর কোনো অস্তিত্ব নেই?", ["চিনি", "গ্লুকোজ", "সোডিয়াম ক্লোরাইড (NaCl)", "অ্যামোনিয়া (NH₃)"], 2], ["আয়নীয় ও সমযোজী বন্ধন", "জলে দ্রবীভূত হয় এমন একটি সমযোজী যৌগ হলো—", ["ন্যাপথালিন", "কর্পূর", "চিনি বা গ্লুকোজ", "বেঞ্জিন"], 2], ["তড়িৎপ্রবাহ ও রাসায়নিক বিক্রিয়া", "জলের তড়িৎবিশ্লেষণে ক্যাথোড ও অ্যানোডে উৎপন্ন গ্যাসের আয়তনের অনুপাত কত?", ["1 : 2", "2 : 1", "1 : 1", "1 : 8"], 1], ["তড়িৎপ্রবাহ ও রাসায়নিক বিক্রিয়া", "অ্যালুমিনিয়াম নিষ্কাশনে অ্যানোড হিসেবে কী ব্যবহৃত হয়?", ["প্লাটিনাম", "তামা", "গ্রাফাইট", "লোহা"], 2], ["তড়িৎপ্রবাহ ও রাসায়নিক বিক্রিয়া", "কোনটি একটি মৃদু তড়িৎবিশ্লেষ্য পদার্থ?", ["HCl", "NaOH", "NH₄OH", "NaCl"], 2], ["পরীক্ষাগার ও রাসায়নিক শিল্পে অজৈব রসায়ন", "হেবার পদ্ধতিতে অ্যামোনিয়া (NH₃) শিল্পোৎপাদনে অনুঘটক হিসেবে কী ব্যবহৃত হয়?", ["প্লাটিনাম চূর্ণ", "সূক্ষ্মভাবে চূর্ণ আয়রন (Fe)", "ভ্যানাডিয়াম পেন্টক্সাইড (V₂O₅)", "নিকেল (Ni)"], 1], ["পরীক্ষাগার ও রাসায়নিক শিল্পে অজৈব রসায়ন", "স্পর্শ পদ্ধতিতে সালফিউরিক অ্যাসিড (H₂SO₄) প্রস্তুতিতে ব্যবহৃত অনুঘটকটি হলো—", ["Fe₂O₃", "V₂O₅", "MnO₂", "CuO"], 1], ["পরীক্ষাগার ও রাসায়নিক শিল্পে অজৈব রসায়ন", "লাইকার অ্যামোনিয়ার আপেক্ষিক গুরুত্ব কত?", ["1.00", "0.88", "1.84", "1.42"], 1], ["পরীক্ষাগার ও রাসায়নিক শিল্পে অজৈব রসায়ন", "সোডিয়াম নাইট্রোপ্রুসাইডের ক্ষারীয় জলীয় দ্রবণে H₂S গ্যাস চালনা করলে দ্রবণের বর্ণ কী হয়?", ["নীল", "সবুজ", "বেগুনি", "হলুদ"], 2], ["ধাতুবিদ্যা", "কোন ধাতুটিকে কার্বন বিজারণ পদ্ধতিতে নিষ্কাশন করা যায়?", ["সোডিয়াম (Na)", "ক্যালসিয়াম (Ca)", "জিঙ্ক (Zn)", "অ্যালুমিনিয়াম (Al)"], 2], ["ধাতুবিদ্যা", "থার্মিট মিশ্রণে ফেরিক অক্সাইড (Fe₂O₃) এবং অ্যালুমিনিয়াম চূর্ণের ভরের অনুপাত কত থাকে?", ["1 : 3", "3 : 1", "2 : 1", "1 : 2"], 1], ["ধাতুবিদ্যা", "জিবসাইট কোন ধাতুর আকরিক?", ["তামা", "লোহা", "অ্যালুমিনিয়াম", "দস্তা"], 2], ["জৈব রসায়ন", "নিচের কোনটি একটি অ্যালকাইন শ্রেণির যৌগ?", ["C₂H₆", "C₂H₄", "C₂H₂", "CH₄"], 2], ["জৈব রসায়ন", "ইথাইল অ্যালকোহল (CH₃CH₂OH) এবং ডাইমিথাইল ইথার (CH₃OCH₃) পরস্পরের কী ধরনের সমাবয়ব?", ["অবস্থানগত সমাবয়ব", "কার্যকারী মূলক ঘটিত সমাবয়ব", "শৃঙ্খল ঘটিত সমাবয়ব", "জ্যামিতিক সমাবয়ব"], 1], ["জৈব রসায়ন", "কাঁচা ফল পাকাতে কোন জৈব যৌগটি ব্যবহৃত হয়?", ["মিথেন", "ইথিলিন", "অ্যাসিটিক অ্যাসিড", "ইথানল"], 1], ["জৈব রসায়ন", "ডিনেচার্ড স্পিরিটে ইথানলের সাথে কোন বিষাক্ত পদার্থটি মেশানো থাকে?", ["মিথানল", "ফেনল", "অ্যাসিটোন", "ক্লোরোফর্ম"], 0]];
+let index=0,score=0,answered=false,attempt=0;
+const letters=['A','B','C','D'];
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];answered=false;
+ $('qcount').textContent=`Question ${index+1} / ${questions.length}`;
+ $('liveScore').textContent=score;$('bar').style.width=`${index/questions.length*100}%`;
+ $('chapter').textContent=q[0];$('question').textContent=`${index+1}. ${q[1]}`;
+ $('options').innerHTML='';
+ q[2].forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.innerHTML=`<span class="letter">${letters[i]}</span><span>${opt}</span>`;b.onclick=()=>choose(i);$('options').appendChild(b)});
+ $('feedback').className='feedback';$('feedback').textContent='';$('next').disabled=true;
+ $('next').textContent=index===questions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন →';
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const correct=questions[index][3],buttons=[...$('options').children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');if(i===choice&&choice!==correct)b.classList.add('wrong')});
+ const f=$('feedback');f.className='feedback show '+(choice===correct?'good':'bad');
+ if(choice===correct){score++;f.textContent='সঠিক উত্তর! দারুণ করেছেন।'}else{f.textContent=`ভুল উত্তর। সঠিক উত্তর: ${letters[correct]}. ${questions[index][2][correct]}`;}
+ $('liveScore').textContent=score;$('next').disabled=false;
+}
+$('next').onclick=()=>{if(!answered)return;if(index<questions.length-1){index++;render()}else finish()};
+function finish(){
+ $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+ attempt=Number(localStorage.getItem('scaExamAttempts')||0)+1;localStorage.setItem('scaExamAttempts',attempt);
+ $('finalScore').textContent=`${score} / ${questions.length}`;$('attemptText').textContent=`Exam ${attempt}`;
+ const pct=score/questions.length*100;
+ $('remark').textContent=pct>=80?'অসাধারণ! আপনার প্রস্তুতি খুব ভালো।':pct>=50?'ভালো চেষ্টা! আরও অনুশীলন করুন।':'নিয়মিত অনুশীলন করুন, নিশ্চয়ই উন্নতি হবে।';
+ $('bar').style.width='100%';
+}
+function restart(){index=0;score=0;$('result').classList.add('hidden');$('review').classList.add('hidden');$('quiz').classList.remove('hidden');render()}
+function showAnswers(){
+ $('result').classList.add('hidden');const r=$('review');r.classList.remove('hidden');
+ r.innerHTML='<h2 style="color:#173b83">সঠিক উত্তর তালিকা</h2>'+questions.map((q,i)=>`<div style="padding:12px 0;border-bottom:1px solid #e2e7f0;color:#172044"><b>${i+1}. ${q[1]}</b><br><span style="color:#138354;font-weight:700">উত্তর: ${letters[q[3]]}. ${q[2][q[3]]}</span></div>`).join('')+'<button class="btn" style="margin-top:18px" onclick="restart()">আবার পরীক্ষা দিন</button>';
+}
+render();
+</script>
+</body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b46">
+<title>Student Care Academy | Biology Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101b46;--blue:#1c3f91;--gold:#f6c453;--ink:#17234a;--muted:#64708b;--green:#168653;--red:#c43c4a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Hind Siliguri',sans-serif;background:radial-gradient(circle at 15% 10%,#344f9c 0,#17295e 34%,#0c1538 78%);color:#fff;padding:18px}
+.wrap{width:min(760px,100%);margin:0 auto}.brand{padding:20px 14px 17px;text-align:center;border:1px solid #ffffff30;border-radius:20px;background:linear-gradient(120deg,#14265cdd,#263f88dd);box-shadow:0 12px 35px #0003;overflow:hidden}
+.brand h1{font-size:clamp(25px,6vw,39px);line-height:1.2;margin:0;color:#ffe08a;letter-spacing:.3px;text-shadow:0 0 12px #f6c45366;animation:glow 2s ease-in-out infinite alternate}
+.brand p{font-size:17px;font-weight:700;margin:6px 0 0;color:#fff;animation:rise 1.2s ease both}
+@keyframes glow{from{text-shadow:0 0 5px #f6c45355;transform:scale(1)}to{text-shadow:0 0 18px #ffd76e,0 0 30px #f6c45377;transform:scale(1.025)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sub{text-align:center;color:#dce5ff;font-size:14px;margin:12px 0 16px}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(17px,4vw,28px);box-shadow:0 18px 50px #0004}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.pill{background:#edf2ff;color:#233d83;border-radius:30px;padding:7px 13px;font-weight:700;font-size:14px}
+.progress{height:9px;background:#e8ecf5;border-radius:20px;overflow:hidden;margin:0 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#24499c,#f1bd48);transition:width .3s}
+.qnum{color:#b27b13;font-size:15px;font-weight:800;margin-bottom:7px}
+.question{font-size:clamp(19px,4.5vw,24px);font-weight:700;line-height:1.55;margin:0 0 20px}
+.options{display:grid;gap:11px}.option{width:100%;border:2px solid #dce3f1;background:#f8faff;color:#1a2852;border-radius:13px;padding:13px 15px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.18s}
+.option:hover:not(:disabled){border-color:#4166b5;background:#eef3ff;transform:translateY(-1px)}
+.letter{flex:0 0 29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e5ebfa;color:#24458e;font-weight:800}
+.option.correct{border-color:#15945d;background:#e9f8f0;color:#11623f}.option.correct .letter{background:#15945d;color:#fff}
+.option.wrong{border-color:#d34a57;background:#fff0f1;color:#a42c39}.option.wrong .letter{background:#d34a57;color:#fff}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:16px}.feedback.show{display:block}.feedback.good{background:#e9f8f0;color:#11623f}.feedback.bad{background:#fff0f1;color:#a42c39}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}.btn{border:0;border-radius:12px;background:linear-gradient(120deg,#1d3f91,#315bb5);color:#fff;padding:12px 25px;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 14px #24458e33}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.gold{background:linear-gradient(120deg,#d99a24,#f3c85d);color:#312044}
+.result{display:none;text-align:center;padding:10px 0}.result h2{font-size:28px;color:#1e3f8d;margin:0 0 7px}.score{font-size:clamp(40px,10vw,62px);font-weight:800;color:#c18a1f;line-height:1.25;margin:8px 0}.result p{font-size:18px;color:#344267;margin:8px 0}.result .stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:#f0f4ff;border-radius:12px;padding:10px 17px;font-weight:700}
+.footer{text-align:center;color:#dce5ff;font-size:13px;margin:14px 0 4px}
+@media(max-width:480px){body{padding:10px}.brand{border-radius:16px}.option{font-size:16px;padding:11px 12px}.panel{border-radius:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <div class="sub">Biology Practice Examination · 50 Questions</div>
+  <main class="panel">
+    <section id="quiz">
+      <div class="topline">
+        <span class="pill" id="progressText">Question 1 / 50</span>
+        <span class="pill">Score: <span id="liveScore">0</span></span>
+      </div>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="btn" id="nextBtn" disabled>পরের প্রশ্ন →</button></div>
+    </section>
+    <section class="result" id="result">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>আপনার মোট প্রাপ্ত নম্বর</p>
+      <div class="score" id="finalScore">0 / 50</div>
+      <div class="stats">
+        <div class="stat">সঠিক উত্তর: <span id="correctCount">0</span></div>
+        <div class="stat">ভুল উত্তর: <span id="wrongCount">0</span></div>
+        <div class="stat">Exam: <span id="attemptCount">1</span></div>
+      </div>
+      <p id="message"></p>
+      <button class="btn gold" id="restartBtn">আবার পরীক্ষা দিন ↻</button>
+    </section>
+  </main>
+  <div class="footer">© Student Care Academy · Learn • Practice • Succeed</div>
+</div>
+<script>
+const questions = [["নিচের কোনটি চোখের প্রতিসারক মাধ্যম নয়?", ["কর্নিয়া", "কোরয়েড", "লেন্স", "অ্যাকুয়াস হিউমর"], 1], ["নিচের কোনটি ক্যালোরিজেনিক হরমোন নামে পরিচিত?", ["STH", "থাইরক্সিন", "ACTH", "GTH"], 1], ["কোন প্রকার জননে প্রকরণ (Variation) দেখা যায় এবং জীবের বিশুদ্ধতা বজায় থাকে না?", ["অযৌন জনন", "অঙ্গজ জনন", "যৌন জনন", "মাইক্রোপ্রোপাগেশন"], 2], ["গিনিপিগের দ্বিসংকর জনন পরীক্ষার F₂ জনুতে প্রাপ্ত BbRr ও BBRR জেনোটাইপের অনুপাত কত?", ["2:1", "4:1", "1:2", "1:1"], 1], ["মানুষের গ্যামেটে অটোজোম ও অ্যালোজোমের অনুপাত কত?", ["44:1", "22:2", "22:1", "2:22"], 2], ["ক্যারিওকাইনেসিসের কোন দশায় টেলোসেন্ট্রিক ক্রোমোজোমকে ইংরেজি ‘i’ অক্ষরের মতো দেখায়?", ["প্রফেজ", "মেটাফেজ", "অ্যানাফেজ", "টেলোফেজ"], 2], ["হিমোফিলিয়া রোগের বাহক মাতার জেনোটাইপ কোনটি?", ["X⁺Xʰ", "X⁺X⁺", "XʰY", "XʰXʰ"], 0], ["মিলার ও উরের পরীক্ষায় ব্যবহৃত CH₄, H₂ এবং NH₃ গ্যাসের আয়তন অনুপাত কত ছিল?", ["2:2:1", "2:1:2", "1:2:2", "2:2:2"], 0], ["খাদ্যের উৎস মৌচাক থেকে 100 m-এর বেশি দূরে হলে স্কাউট মৌমাছি কেমন নৃত্য প্রদর্শন করে?", ["চক্রাকার নৃত্য", "ওয়াগল্ নৃত্য", "বিবাহ নৃত্য", "কোনোটিই নয়"], 1], ["নিচের কোনটি X-ক্রোমোজোম ঘটিত রোগ নয়?", ["বর্ণান্ধতা", "হিমোফিলিয়া A", "থ্যালাসেমিয়া", "হিমোফিলিয়া B"], 2], ["নিচের কোন জোড়াটি সঠিক?", ["ওজন গহ্বর – CFC", "শব্দ দূষণ – SPM", "অ্যালগাল ব্লুম – অ্যাসিড বৃষ্টি", "গ্রিনহাউস গ্যাস – O₂"], 0], ["নিচের কোনটি ডারউইনের মতবাদের অন্তর্ভুক্ত নয়?", ["ভেদ বা প্রকরণ", "প্রাকৃতিক নির্বাচন", "অস্তিত্বের জন্য সংগ্রাম", "অর্জিত বৈশিষ্ট্যের বংশানুসরণ"], 3], ["নাইট্রোজেন (N₂) চক্রের সঠিক পর্যায়ক্রমটি কোনটি?", ["আবদ্ধকরণ → ডিনাইট্রিফিকেশন → অ্যামোনিফিকেশন → নাইট্রিফিকেশন", "অ্যামোনিফিকেশন → নাইট্রিফিকেশন → N₂ আবদ্ধকরণ → ডিনাইট্রিফিকেশন", "আবদ্ধকরণ → অ্যামোনিফিকেশন → নাইট্রিফিকেশন → ডিনাইট্রিফিকেশন", "নাইট্রিফিকেশন → N₂ আবদ্ধকরণ → ডিনাইট্রিফিকেশন → অ্যামোনিফিকেশন"], 2], ["ক্লোরিনযুক্ত কীটনাশক (যেমন—DDT) খাদ্যশৃঙ্খলে প্রবেশ করলে নিচের কোন ঘটনাটি ঘটে?", ["ইউট্রিফিকেশন", "বধিরতা", "জৈববিবর্ধন", "বিশ্ব উষ্ণায়ন"], 2], ["পশ্চিমঘাট পর্বতমালা ও শ্রীলঙ্কা হটস্পটের একটি বিপন্ন প্রজাতি কোনটি?", ["লায়ন-টেলড্ ম্যাকাক", "বন মানুষ", "রেড পান্ডা", "গণ্ডার"], 0], ["নীল বর্ণান্ধতাকে কী বলা হয়?", ["প্রোটানোপিয়া", "ডিউটেরানোপিয়া", "ট্রাইটানোপিয়া", "মায়োপিয়া"], 2], ["ক্রোমোজোমের কোন অংশকে NOR (নিউক্লিওলার অর্গানাইজার রিজিয়ন) বলে?", ["মুখ্য খাঁজ", "গৌণ খাঁজ", "টেলোমিয়ার", "ক্রোমাটিড"], 1], ["মানুষের রোলার জিভের জন্য দায়ী জিনটি কোন প্রকৃতির?", ["প্রচ্ছন্ন", "প্রকট", "সহ-প্রকট", "অসম্পূর্ণ প্রকট"], 1], ["অ্যানিলিডা ও আর্থ্রোপোডা পর্বের মধ্যে সংযোগ রক্ষাকারী (Connecting link) প্রাণী কোনটি?", ["আর্কিওপটেরিক্স", "প্লাটিপাস", "পেরিপেটাস", "লিমুলাস"], 2], ["এক্স-সিটু সংরক্ষণে তরল নাইট্রোজেনে (−196°C তাপমাত্রায়) বীজ বা কলা সংরক্ষণ করার পদ্ধতিকে কী বলে?", ["ইন-সিটু সংরক্ষণ", "ক্রায়োসংরক্ষণ", "পাস্তুরাইজেশন", "মাইক্রোপ্রোপাগেশন"], 1], ["ব্ল্যাকফুট ডিজিজ (Black foot disease) কোন দূষণের ফলে ঘটে?", ["পারদ দূষণ", "ক্যাডমিয়াম দূষণ", "আর্সেনিক দূষণ", "সীসা দূষণ"], 2], ["উদ্ভিদ হরমোন অক্সিনের কাজ সম্পর্কে নিচের কোন তথ্যটি সঠিক?", ["অগ্রমুকুলের বৃদ্ধি প্রতিহত করে", "কাক্ষিক মুকুলের বৃদ্ধি ত্বরান্বিত করে", "অগ্রমুকুলের বৃদ্ধি ঘটায় ও কাক্ষিক মুকুলের বৃদ্ধি ব্যাহত করে", "পত্রমোচন ত্বরান্বিত করে"], 2], ["নিউরোনের কোন অংশে নিজল দানা উপস্থিত থাকে?", ["অ্যাক্সন ও মায়েলিন আবরণী", "কোষদেহ ও ডেনড্রন", "সোয়ান কোষ", "র‍্যানভিয়ারের পর্ব"], 1], ["প্যারামেসিয়ামের গমন অঙ্গ কোনটি?", ["ফ্ল্যাজেলা", "ক্ষণপদ", "সিলিয়া", "পেশল পদ"], 2], ["কোন প্রকার কোষ বিভাজনে ক্রসিংওভার ঘটে?", ["অ্যামাইটোসিস", "মাইটোসিস", "মিয়োসিস", "সবকটিতেই"], 2], ["‘On the Origin of Species’ গ্রন্থটির লেখক কে?", ["হুগো দ্য ভ্রিস", "জঁ বাপ্তিস্ত ল্যামার্ক", "চার্লস ডারউইন", "গ্রেগর জোহান মেন্ডেল"], 2], ["মানুষের হাতের ট্রাইসেপস (Triceps) পেশিটি কোন ধরনের পেশি?", ["ফ্লেক্সর পেশি", "এক্সটেনসর পেশি", "অ্যাবডাক্টর পেশি", "অ্যাডাক্টর পেশি"], 1], ["লালাগ্রন্থি কোন ধরনের গ্রন্থি?", ["অন্তঃক্ষরা গ্রন্থি", "বহিঃক্ষরা গ্রন্থি", "মিশ্র গ্রন্থি", "লসিকা গ্রন্থি"], 1], ["কৃত্রিম অঙ্গজ জননের কোন পদ্ধতিতে ‘স্টক’ ও ‘সিয়ন’ ব্যবহৃত হয়?", ["কাটিং", "লেয়ারিং", "গ্রাফটিং বা জোড়কলম", "মাইক্রোপ্রোপাগেশন"], 2], ["বংশগতির একক কাকে বলা হয়?", ["লোকাস", "জিন", "সেন্ট্রোমিয়ার", "ক্রোমোমিয়ার"], 1], ["শ্বাসমূল বা নিউম্যাটোফোর নিচের কোন উদ্ভিদে দেখা যায়?", ["ফণীমনসা", "সুন্দরী", "পাইন", "পদ্ম"], 1], ["হাইড্রা কোন পদ্ধতিতে অযৌন জনন সম্পন্ন করে?", ["দ্বিবিভাজন", "কোরকোদ্‌গম বা বাডিং", "পুনরুৎপাদন", "গেমিউল গঠন"], 1], ["নিচের কোন ক্রোমোজোমটিতে সেন্ট্রোমিয়ার অনুপস্থিত থাকে?", ["টেলোসেন্ট্রিক", "অ্যাক্রোসেন্ট্রিক", "অ্যাসেন্ট্রিক", "মেটাসেন্ট্রিক"], 2], ["চোখের লেন্স ও রেটিনার মধ্যবর্তী প্রকোষ্ঠে কোন তরল পদার্থ থাকে?", ["অ্যাকুয়াস হিউমর", "ভিট্রিয়াস হিউমর", "সেরিব্রোস্পাইনাল ফ্লুইড", "লসিকা"], 1], ["মেন্ডেলের একসংকর জনন পরীক্ষায় F₂ জনুতে প্রাপ্ত ফেনোটাইপ অনুপাত কত?", ["1:2:1", "3:1", "9:3:3:1", "2:1"], 1], ["নিচের কোন অস্থিসন্ধিটি এক তলে 180° কোণে ঘুরতে পারে?", ["বল ও সকেট সন্ধি", "কব্জা সন্ধি (Hinge joint)", "পিভট সন্ধি", "স্যাডল সন্ধি"], 1], ["বর্ণান্ধতার জন্য দায়ী জিনটি কোন ক্রোমোজোমে অবস্থান করে?", ["Y-ক্রোমোজোমে", "X-ক্রোমোজোমে", "অটোজোমে", "মাইটোকন্ড্রিয়াল DNA-তে"], 1], ["মুখ্য খাঁজে সেন্ট্রোমিয়ার থাকলে, গৌণ খাঁজের পরবর্তী ফোলা অংশটিকে কী বলে?", ["ক্রোমাটিড", "স্যাটেলাইট", "টেলোমিয়ার", "সেন্ট্রিওল"], 1], ["লোকাস, DNA, জিন এবং ক্রোমোজোম—এই চারটি বিষয়ের মধ্যে কোনটি বাকি তিনটি বিষয়কে অন্তর্ভুক্ত করে?", ["লোকাস", "DNA", "জিন", "ক্রোমোজোম"], 3], ["F₁ জনুর সংকর জীবের সাথে জনিতৃ জনুর বিশুদ্ধ প্রচ্ছন্ন জীবের সংকরায়ণকে কী বলে?", ["ব্যাক ক্রস", "টেস্ট ক্রস", "রেসিপ্রোকাল ক্রস", "দ্বিসংকর জনন"], 1], ["কোষচক্রের ইন্টারফেজের কোন দশায় DNA সংশ্লেষ ঘটে বলে একে ‘সংশ্লেষ দশা’ বলে?", ["G₁ দশা", "S দশা", "G₂ দশা", "G₀ দশা"], 1], ["কোন হরমোনের কম ক্ষরণে ডায়াবেটিস ইনসিপিডাস বা বহুমূত্র রোগ হয়?", ["ইনসুলিন", "গ্লুকাগন", "ADH বা ভ্যাসোপ্রেসিন", "থাইরক্সিন"], 2], ["নিচের কোন উদ্ভিদটিতে জলপরাগী (Hydrophilous) পরাগযোগ দেখা যায়?", ["ধান", "হাইড্রিলা বা পাতাঝাঁঝি", "শিমুল", "আম"], 1], ["শিমুল ফুলের পরাগসংযোগ কোন প্রাণীর দ্বারা ঘটে?", ["মৌমাছি", "প্রজাপতি", "পাখি (পক্ষীপরাগী)", "শামুক"], 2], ["রুই মাছের পটকার অগ্র প্রকোষ্ঠে অবস্থিত কোন অঙ্গটি গ্যাস উৎপন্ন করে পটকাকে ফুলিয়ে তোলে?", ["রেটিয়া মিরাবিলিয়া", "রেড গ্রন্থি", "ফুলকা", "ল্যাটেরাল লাইন"], 1], ["প্রাণী কোষ বিভাজনে বেমতন্তু (Spindle fibre) গঠনে সাহায্য করে কোন কোষীয় অঙ্গাণু?", ["রাইবোজোম", "সেন্ট্রোজোম", "লাইসোজোম", "গলগি বডি"], 1], ["দূরের বস্তু দেখার জন্য চোখের উপযোজনের সময় সিলিয়ারি পেশি ও লেন্সের কী পরিবর্তন ঘটে?", ["সিলিয়ারি পেশি সংকুচিত হয় এবং লেন্স পুরু হয়", "সিলিয়ারি পেশি শিথিল হয় এবং লেন্স পাতলা ও চ্যাপ্টা হয়", "লেন্সের বক্রতা বৃদ্ধি পায়", "সাসপেনসরি লিগামেন্ট শিথিল হয়"], 1], ["মাইটোসিস কোষ বিভাজনের কোন দশায় ক্রোমোজোমগুলি কোষের বিষুব অঞ্চলে বা নিরক্ষীয় তলে সজ্জিত থাকে?", ["প্রফেজ", "মেটাফেজ", "অ্যানাফেজ", "টেলোফেজ"], 1], ["জীববৈচিত্র্য সংরক্ষণে স্থানীয় জনগোষ্ঠীর জ্ঞান নথিবদ্ধ করার যে আইনি নথি তৈরি করা হয়, তার সংক্ষিপ্ত নাম কী?", ["JFM", "PBR (People's Biodiversity Register)", "IUCN", "MAB"], 1], ["বাবা ও মা দুজনেই স্বাভাবিক কিন্তু তাঁদের পুত্রসন্তান হিমোফিলিক হলে, মাতার জেনোটাইপ কী হবে?", ["স্বাভাবিক হোমোজাইগাস (X⁺X⁺)", "স্বাভাবিক বাহক (X⁺Xʰ)", "হিমোফিলিক (XʰXʰ)", "কোনোটিই নয়"], 1]];
+const letters = ["A","B","C","D"];
+let current = 0, score = 0, answered = false, attempt = 1;
+const $ = id => document.getElementById(id);
+function showQuestion(){
+  answered = false;
+  const q = questions[current];
+  $("progressText").textContent = `Question ${current+1} / ${questions.length}`;
+  $("liveScore").textContent = score;
+  $("progressBar").style.width = `${current/questions.length*100}%`;
+  $("qnum").textContent = `QUESTION ${String(current+1).padStart(2,"0")}`;
+  $("question").textContent = q[0];
+  $("options").innerHTML = "";
+  $("feedback").className = "feedback";
+  $("feedback").textContent = "";
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = current === questions.length-1 ? "ফলাফল দেখুন →" : "পরের প্রশ্ন →";
+  q[1].forEach((option,i)=>{
+    const button=document.createElement("button");
+    button.className="option";
+    button.innerHTML=`<span class="letter">${letters[i]}</span><span></span>`;
+    button.querySelector("span:last-child").textContent=option;
+    button.addEventListener("click",()=>selectAnswer(i));
+    $("options").appendChild(button);
+  });
+}
+function selectAnswer(index){
+  if(answered) return;
+  answered=true;
+  const correct=questions[current][2];
+  const buttons=[...$("options").querySelectorAll("button")];
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add("correct");
+    if(i===index && i!==correct)b.classList.add("wrong");
+  });
+  const feedback=$("feedback");
+  if(index===correct){
+    score++;
+    feedback.textContent="সঠিক উত্তর! ✓";
+    feedback.className="feedback show good";
+  }else{
+    feedback.textContent=`ভুল উত্তর। সঠিক উত্তর: ${letters[correct]}. ${questions[current][1][correct]}`;
+    feedback.className="feedback show bad";
+  }
+  $("liveScore").textContent=score;
+  $("nextBtn").disabled=false;
+}
+function finish(){
+  $("quiz").style.display="none";
+  $("result").style.display="block";
+  $("progressBar").style.width="100%";
+  let completed=Number(localStorage.getItem("sca_biology_exam_count")||0)+1;
+  localStorage.setItem("sca_biology_exam_count",String(completed));
+  $("finalScore").textContent=`${score} / ${questions.length}`;
+  $("correctCount").textContent=score;
+  $("wrongCount").textContent=questions.length-score;
+  $("attemptCount").textContent=completed;
+  $("message").textContent=score>=45?"অসাধারণ! আপনার প্রস্তুতি খুব ভালো।":score>=35?"খুব ভালো! আরও একটু অনুশীলন করুন।":score>=25?"ভালো চেষ্টা। ভুল প্রশ্নগুলো আবার পড়ুন।":"নিয়মিত অনুশীলন চালিয়ে যান। আপনি পারবেন!";
+}
+$("nextBtn").addEventListener("click",()=>{
+  if(!answered)return;
+  if(current===questions.length-1){finish();return;}
+  current++;showQuestion();
+});
+$("restartBtn").addEventListener("click",()=>{
+  current=0;score=0;
+  $("result").style.display="none";
+  $("quiz").style.display="block";
+  showQuestion();
+});
+showQuestion();
+</script>
+</body>
+</html>

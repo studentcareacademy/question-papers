@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b45">
+<title>Student Care Academy | Geography Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b45;--blue:#173b82;--gold:#ffc83d;--ink:#17213d;--muted:#69738c;--paper:#f4f6fc;--green:#13864d;--red:#c83e4d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#254b91 0,#101b45 48%,#080f2b 100%);font-family:'Hind Siliguri',sans-serif;color:var(--ink);padding:18px 12px 30px}
+.wrap{max-width:760px;margin:auto}.brand{text-align:center;color:#fff;padding:10px 8px 18px}.brand h1{margin:0;font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:.3px;text-shadow:0 0 10px #72a9ff,0 0 22px #3b72d4;animation:glow 2s ease-in-out infinite alternate}.brand p{margin:5px 0 0;color:#ffe18a;font-size:16px;font-weight:600;animation:fade 2.5s ease-in-out infinite alternate}@keyframes glow{from{text-shadow:0 0 5px #fff,0 0 12px #6ca7ff}to{text-shadow:0 0 12px #fff,0 0 28px #438cff,0 0 38px #438cff}}@keyframes fade{from{opacity:.72}to{opacity:1}}
+.panel{background:#fff;border:3px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px #0006;overflow:hidden}.topbar{background:linear-gradient(110deg,#101b45,#1d438c);color:white;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.stat{font-size:16px;font-weight:700}.stat strong{color:#ffda69;font-size:20px}.progress{height:8px;background:#dfe5f1}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffbd32,#ffe58b);transition:width .3s}
+.content{padding:clamp(18px,4vw,30px)}.qline{display:flex;align-items:flex-start;gap:10px;margin:0 0 22px}.qnum{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17234a;font-size:19px;font-weight:800}.question{font-size:clamp(19px,4vw,24px);line-height:1.55;font-weight:700;margin:2px 0 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{border:2px solid #d7deeb;border-radius:13px;background:#f8faff;padding:13px 14px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;color:#1a2749;cursor:pointer;min-height:58px;transition:.18s}.option:hover:not(:disabled){border-color:#e3a900;background:#fff8df;transform:translateY(-1px)}.option:disabled{cursor:default;opacity:1}.option.correct{background:#e4f7eb;border-color:var(--green);color:#075b30}.option.wrong{background:#ffeaec;border-color:var(--red);color:#9d1f2d}.feedback{display:none;margin-top:18px;padding:13px 15px;border-radius:12px;font-size:17px;font-weight:700}.feedback.show{display:block}.feedback.good{background:#e4f7eb;color:#075b30}.feedback.bad{background:#ffeaec;color:#9d1f2d}.actions{display:flex;justify-content:flex-end;margin-top:20px}.btn{border:0;border-radius:12px;padding:12px 25px;background:linear-gradient(110deg,#f2ad18,#ffda65);color:#18244a;font:800 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 12px #c58b2633}.btn:disabled{opacity:.45;cursor:not-allowed}.intro{text-align:center;padding:32px 20px}.intro h2,.result h2{margin:0 0 10px;color:#15244f;font-size:26px}.intro p{font-size:17px;color:var(--muted);line-height:1.6}.result{text-align:center;padding:30px 20px}.score{font-size:clamp(32px,8vw,54px);font-weight:800;color:#173b82;margin:10px 0}.result p{font-size:18px;color:#58627b}.result .btn{margin-top:14px}.hidden{display:none!important}.note{font-size:14px;color:#78829a;margin-top:16px;text-align:center}
+@media(max-width:560px){.options{grid-template-columns:1fr}.option{min-height:52px}.topbar{padding:12px 14px}.stat{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><h1>Student Care Academy</h1><p>Teacher:-Tapan Mandal</p></header>
+  <main class="panel">
+    <div class="topbar"><div class="stat">স্কোর: <strong id="score">0</strong> / 50</div><div class="stat">পরীক্ষা: <strong id="attempt">1</strong></div><div class="stat">প্রশ্ন: <strong id="progressText">0 / 50</strong></div></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <section id="intro" class="intro"><h2>ভূগোল মডেল কুইজ</h2><p>মোট 50টি প্রশ্ন। প্রতিটি প্রশ্নের সঠিক উত্তর নির্বাচন করুন। উত্তর দেওয়ার পর সঠিক উত্তর দেখতে পাবেন। শেষে আপনার মোট স্কোর দেখানো হবে।</p><button class="btn" id="startBtn">পরীক্ষা শুরু করুন</button></section>
+    <section id="quiz" class="content hidden"><div class="qline"><div class="qnum" id="qnum">1</div><h2 class="question" id="question"></h2></div><div class="options" id="options"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="actions"><button class="btn" id="nextBtn" disabled>পরবর্তী প্রশ্ন</button></div></section>
+    <section id="result" class="result hidden"><h2>পরীক্ষা সম্পূর্ণ!</h2><div class="score" id="finalScore">0 / 50</div><p id="resultMessage"></p><button class="btn" id="retryBtn">আবার পরীক্ষা দিন</button></section>
+  </main>
+  <div class="note">Student Care Academy • Geography Practice Test</div>
+</div>
+<script>
+const questions = [
+{q:"আরোহণ ও অবরোহণ প্রক্রিয়ার সম্মিলিত ফল হলো—",o:["নগ্নীভবন","পর্যায়ন","পুঞ্জিত ক্ষয়","ক্ষয়ীভবন"],a:1},
+{q:"হিমবাহের সঞ্চয়কার্যের ফলে প্রান্তগ্রাবরেখায় সৃষ্ট ত্রিকোণাকার ভূমিকে বলে—",o:["ব্যজনী","কেটল","কেম","ড্রামলিন"],a:2},
+{q:"বায়ুমণ্ডলে ওজোন গ্যাসের অস্তিত্বের কথা প্রথম বলেন—",o:["স্কোবিন","ভি. জার্কনেস","সি. ফেব্রু","স্কোনবিন"],a:3},
+{q:"জিওস্ট্রফিক বায়ু প্রবাহিত হয়—",o:["ট্রপোস্ফিয়ার","মেসোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","আয়নোস্ফিয়ার"],a:0, note:"ট্রপোস্ফিয়ারের ঊর্ধ্বাংশে।"},
+{q:"আপেক্ষিক আর্দ্রতা সর্বাধিক হয়—",o:["ভোরবেলা","সকালবেলা","দুপুরবেলা","সন্ধ্যাবেলা"],a:0},
+{q:"গ্র্যান্ড ব্যাঙ্ক মগ্নচড়াটি অবস্থিত—",o:["নিউমুর","নিউ আমস্টারডাম","নিউ ফাউন্ডল্যান্ডে","ক্যানারি দ্বীপে"],a:2},
+{q:"চন্দ্রের কেন্দ্র যখন পৃথিবীর কেন্দ্রের সবচেয়ে কাছে অবস্থান করে তখন তাকে বলে চন্দ্রের—",o:["সি.জি.গি. অবস্থান","অ্যাপোজি অবস্থান","পেরিজি অবস্থান","সংযোগ অবস্থান"],a:2},
+{q:"ধোঁয়া-ধুলোর মতন বর্জ্য নিষ্কাশনের ব্যবস্থাপনার নাম হলো—",o:["ভরাটকরণ","নিষ্কাশন","কম্পোস্টিং","স্ক্রাবার"],a:3},
+{q:"ভারতের মূল ভূ-খণ্ডের দক্ষিণতম বিন্দু হলো—",o:["ইন্দিরা কল","ইন্দিরা পয়েন্ট","কন্যাকুমারিকা","কিবিথু"],a:2},
+{q:"ভারতের বৃহত্তম কয়ালটি হলো—",o:["অষ্টমুদি","কোলেরু","চিলকা","ভেম্বানাদ"],a:3},
+{q:"রেটুন প্রথা প্রয়োগ করা হয়—",o:["ধান চাষে","ইক্ষু চাষে","কৃষিভিত্তিক শিল্পে","পাট চাষে"],a:1},
+{q:"ভারতের সর্বপ্রথম মোটরগাড়ি নির্মাণ কেন্দ্রটি গড়ে উঠেছে—",o:["জামশেদপুর","চেন্নাই","হিন্দমোটর","পন্থনগর-এ"],a:2,note:"হিন্দমোটর, হুগলি, পশ্চিমবঙ্গ।"},
+{q:"হীরক চতুর্ভুজ পরিকল্পনা যে পরিবহন ব্যবস্থার সঙ্গে যুক্ত সেটি হলো—",o:["সড়ক পথ","রেল পথ","বিমান পথ","রজ্জু পথ"],a:1},
+{q:"উপগ্রহ চিত্রে ব্যবহৃত হয়—",o:["ফলস্ কালার","ট্রু কালার","বাই কালার","সবকটিই"],a:3},
+{q:"পশ্চিমঘাট পর্বতের কোন ঢালে চিরহরিৎ বৃক্ষের অরণ্য দেখা যায়?",o:["পূর্ব ঢালে","পশ্চিম ঢালে","উত্তর ঢালে","দক্ষিণ ঢালে"],a:1,note:"প্রদত্ত প্রশ্নে পূর্বঢাল উল্লেখ থাকলে তা সংশোধন করে পশ্চিম ঢাল হবে।"},
+{q:"ভারতের বৃহত্তম জাহাজ নির্মাণ কেন্দ্রটি কোথায় অবস্থিত?",o:["চেন্নাই","বিশাখাপত্তনম","কোচি","মুম্বই"],a:2,note:"প্রদত্ত প্রশ্নে চেন্নাই উল্লেখ থাকলে তা সংশোধন করে কোচি হবে।"},
+{q:"এল-নিনোর প্রভাবে কোন উপকূলে বৃষ্টির পরিমাণ বেশি হয়?",o:["করমণ্ডল উপকূলে","মালাবার উপকূলে","পেরু উপকূলে","ক্যালিফোর্নিয়া উপকূলে"],a:2},
+{q:"কোন ধাতুর বিষক্রিয়ায় হাড় ভঙ্গুরতা (ইটাই-ইটাই) রোগের সৃষ্টি হয়?",o:["পারদ","সীসা","আর্সেনিক","ক্যাডমিয়াম"],a:3},
+{q:"বহিঃবিধৌত সমভূমি নদী দ্বারা ব্যবচ্ছিন্ন হলে তাকে কী বলে?",o:["ড্রামলিন","ভ্যালিট্রেন","এসকার","কেম"],a:1},
+{q:"LANDSAT হলো একধরনের—",o:["ভূসমলয় উপগ্রহ","সূর্যসমলয় উপগ্রহ","আবহাওয়া উপগ্রহ","কৃত্রিম ধূমকেতু"],a:1,note:"প্রশ্নে ভূসমলয় বলা থাকলে তা অশুদ্ধ; LANDSAT সূর্যসমলয় উপগ্রহ।"},
+{q:"ভারতের উচ্চতম সড়ক সেতুটি (বা গিরিপথ/সড়ক) হলো—",o:["বানিহাল","খারদুংলা","নাথুলা","রোটাং"],a:1,note:"প্রশ্নপত্রে প্রদত্ত তথ্য অনুযায়ী উত্তর।"},
+{q:"ভারতীয় উপমহাদেশ থেকে মৌসুমি বায়ু প্রত্যাগমন করে কোন বায়ুর অবস্থানের কারণে?",o:["দক্ষিণ-পশ্চিম মৌসুমি বায়ু","উত্তর-পূর্ব মৌসুমি বায়ু","পশ্চিমা বায়ু","আয়ন বায়ু"],a:1},
+{q:"দুটি সিফ্ বালিয়াড়ির মাঝের অংশকে কী বলে?",o:["করিডোর বা গাসি","হামাদা","বাজাদা","প্লায়া"],a:0},
+{q:"কোন তিথিতে জোয়ারের প্রাবল্য সর্বাধিক হয়?",o:["শুক্লপক্ষের অষ্টমী","কৃষ্ণপক্ষের অষ্টমী","অমাবস্যা","একাদশী"],a:2},
+{q:"ফ্লাই অ্যাশ ব্যবহৃত হয় কোন শিল্পে?",o:["কাগজ শিল্পে","সিমেন্ট বা ইট নির্মাণ শিল্পে","বস্ত্রবয়ন শিল্পে","পাট শিল্পে"],a:1},
+{q:"2011 খ্রিস্টাব্দে ভারতের জনগণনার স্লোগান কী ছিল?",o:["আমাদের জনগণনা, আমাদের ভবিষ্যৎ","সবকা সাথ সবকা বিকাশ","জনসংখ্যাই শক্তি","সুস্থ ভারত সমৃদ্ধ ভারত"],a:0,note:"Our Census, Our Future।"},
+{q:"হিমবাহ গঠিত 'U' আকৃতির উপত্যকাকে কী বলে?",o:["গিরিখাত","ক্যানিয়ন","হিমদ্রোণী","কর্তিত শৈলশিরা"],a:2},
+{q:"ঊর্ধ্বমুখী উপত্যকা বায়ুকে কী বায়ু বলে?",o:["ক্যাটাবেটিক বায়ু","অ্যানাবেটিক বায়ু","ফন বায়ু","চিনুক বায়ু"],a:1},
+{q:"বিশ্বের বৃহত্তম গিরিখাত কোনটি?",o:["গ্র্যান্ড ক্যানিয়ন","ইয়ারলুং সাংপো গিরিখাত","কালীগণ্ডকী গিরিখাত","কলকা গিরিখাত"],a:0,note:"প্রদত্ত উত্তর অনুযায়ী গ্র্যান্ড ক্যানিয়ন; ইয়ারলুং সাংপোকে সাধারণত বিশ্বের গভীরতম গিরিখাত বলা হয়।"},
+{q:"মরু অঞ্চলের শুষ্ক নদীখাতকে কী বলা হয়?",o:["প্লায়া","ওয়াদি","পেডিমেন্ট","ইনসেলবার্জ"],a:1},
+{q:"পৃথিবীর কোন অঞ্চলে পরিচলন বৃষ্টিপাতের প্রাধান্য দেখা যায়?",o:["মেরু অঞ্চলে","নিরক্ষীয় অঞ্চলে","ভূমধ্যসাগরীয় অঞ্চলে","তুন্দ্রা অঞ্চলে"],a:1},
+{q:"'City of spices' বা মশলার শহর নামে কোন শহর পরিচিত?",o:["কোঝিকোড় বা কালিকট","বেঙ্গালুরু","মুম্বই","কলকাতা"],a:0},
+{q:"D.V.C (দামোদর ভ্যালি কর্পোরেশন) কোন নদী পরিকল্পনা অনুসারে নির্মিত হয়?",o:["হোয়াংহো নদী পরিকল্পনা","টেনেসি নদী উপত্যকা পরিকল্পনা","নীলনদ পরিকল্পনা","মিসিসিপি পরিকল্পনা"],a:1,note:"Tennessee Valley Authority (TVA)।"},
+{q:"ভারতের কোন মৃত্তিকা কার্পাস চাষের পক্ষে আদর্শ?",o:["পলি মৃত্তিকা","ল্যাটেরাইট মৃত্তিকা","রেগুর বা কৃষ্ণ মৃত্তিকা","লোহিত মৃত্তিকা"],a:2},
+{q:"পশ্চিমবঙ্গের সল্টলেকের 'Sector-V' কোন শিল্পের জন্য বিখ্যাত?",o:["লৌহ-ইস্পাত শিল্প","তথ্যপ্রযুক্তি শিল্প","কার্পাস বয়ন শিল্প","মোটরগাড়ি শিল্প"],a:1,note:"IT Industry।"},
+{q:"পৃথিবীর শুষ্কতম মরুভূমির নাম কী?",o:["সাহারা","থর","আটাকামা","কালাহারি"],a:2},
+{q:"EMR (Electro Magnetic Radiation) নিচের কোনটির সাথে যুক্ত?",o:["খোয়াঈ ভূমিরূপ","রিমোট সেন্সিং","বন-সংরক্ষণ","জলবিদ্যুৎ উৎপাদন"],a:1},
+{q:"রিল ক্ষয়ের (Rill Erosion) ফলে কোন ধরনের ভূমিরূপ সৃষ্টি হয়?",o:["খোয়াঈ ভূমিরূপ","বদ্বীপ","প্লাবনভূমি","ড্রামলিন"],a:0},
+{q:"চিপকো আন্দোলন নিচের কোন বিষয়ের সাথে সম্পর্কিত?",o:["নদী বাঁচাও","বন-সংরক্ষণ","মৃত্তিকা দূষণ রোধ","বাঘ সংরক্ষণ"],a:1},
+{q:"ছবির স্তম্ভ অনুযায়ী 'ভারতের Tech-City' বা আইটি শহর হিসেবে কোনটিকে মেলানো হয়েছে?",o:["কলকাতা","পুনে","চেন্নাই","জয়পুর"],a:1},
+{q:"শৈবাল সাগর (Sargasso Sea) কোন মহাসাগরে সৃষ্টি হয়েছে?",o:["প্রশান্ত মহাসাগর","ভারত মহাসাগর","উত্তর আটলান্টিক মহাসাগর","দক্ষিণ মহাসাগর"],a:2},
+{q:"ষাঁড়াষাঁড়ি বান (Tidal Bore) পশ্চিমবঙ্গের কোন নদীতে সবচেয়ে ভালো দেখা যায়?",o:["তিস্তা","হুগলি","দামোদর","মহানন্দা"],a:1},
+{q:"সোনালি চতুর্ভুজ (Golden Quadrilateral) প্রকল্পটি ভারতের কয়টি মেট্রো শহরকে যুক্ত করেছে?",o:["2টি","3টি","4টি","5টি"],a:2,note:"দিল্লি, মুম্বই, চেন্নাই ও কলকাতা।"},
+{q:"ভূপৃষ্ঠ থেকে জিওস্টেশনারি (ভূসমলয়) উপগ্রহের উচ্চতা কত?",o:["প্রায় 800 km","প্রায় 36,000 km","প্রায় 10,000 km","প্রায় 50,000 km"],a:1},
+{q:"সবুজ রসায়ন (Green Chemistry) মূলত কোন বিষয়ের সাথে যুক্ত?",o:["পরিবেশবান্ধব বর্জ্য ব্যবস্থাপনা ও রাসায়নিক প্রক্রিয়া","জৈব সার তৈরি","বনসৃজন","জলসেচ"],a:0},
+{q:"নিচের কোনটি জৈব অভঙ্গুর বর্জ্যের উদাহরণ?",o:["সবজির খোসা","প্লাস্টিক","কাগজ","শুকনো পাতা"],a:1},
+{q:"ভারতের কোন উপকূলে বছরে দুবার বৃষ্টিপাত হয়?",o:["মালাবার উপকূল","করমণ্ডল উপকূল","কঙ্কন উপকূল","উত্তর সরকার উপকূল"],a:1},
+{q:"পর্বতের পাদদেশে ক্ষয়প্রাপ্ত শিলাচূর্ণ সঞ্চিত হয়ে গঠিত সমভূমিকে কী বলে?",o:["পেডিমেন্ট","বাজাদা","প্লায়া","লোয়েস"],a:1},
+{q:"ভারতের জলবায়ুর একটি প্রধান নিয়ন্ত্রক হলো—",o:["আরাবল্লী পর্বত","হিমালয় পর্বতের অবস্থান","বিন্ধ্য পর্বত","সাতপুরা পর্বত"],a:1},
+{q:"ভূ-বৈচিত্র্যসূচক মানচিত্র (Topographical Map) ভারতে কোন সংস্থা প্রকাশ করে?",o:["ISRO","NATMO","Survey of India","GSI"],a:2}
+];
+let index=0, score=0, locked=false;
+let attempts=Number(sessionStorage.getItem('scaGeoAttempts')||0);
+const $=id=>document.getElementById(id);
+function updateAttempt(){attempts++;sessionStorage.setItem('scaGeoAttempts',String(attempts));$('attempt').textContent=String(attempts);}
+function begin(){updateAttempt();index=0;score=0;locked=false;$('score').textContent='0';$('intro').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();}
+function render(){locked=false;const item=questions[index];$('qnum').textContent=String(index+1);$('question').textContent=item.q;$('options').innerHTML='';$('feedback').className='feedback';$('feedback').textContent='';$('nextBtn').disabled=true;$('nextBtn').textContent=index===questions.length-1?'ফলাফল দেখুন':'পরবর্তী প্রশ্ন';$('progressText').textContent=`${index+1} / ${questions.length}`;$('progressBar').style.width=`${index/questions.length*100}%`;
+item.o.forEach((option,i)=>{const b=document.createElement('button');b.className='option';b.type='button';b.textContent=`${['(ক)','(খ)','(গ)','(ঘ)'][i]} ${option}`;b.addEventListener('click',()=>choose(i));$('options').appendChild(b);});}
+function choose(selected){if(locked)return;locked=true;const item=questions[index],buttons=[...$('options').children],correct=item.a;buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');if(i===selected&&i!==correct)b.classList.add('wrong');});const f=$('feedback');if(selected===correct){score++;$('score').textContent=String(score);f.className='feedback show good';f.textContent='✓ সঠিক উত্তর! '+item.o[correct]+(item.note?' — '+item.note:'');}else{f.className='feedback show bad';f.textContent='✗ সঠিক উত্তর: '+['(ক)','(খ)','(গ)','(ঘ)'][correct]+' '+item.o[correct]+(item.note?' — '+item.note:'');}$('nextBtn').disabled=false;$('progressBar').style.width=`${(index+1)/questions.length*100}%`;}
+function next(){if(!locked)return;index++;if(index<questions.length)render();else finish();}
+function finish(){$('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('progressText').textContent=`${questions.length} / ${questions.length}`;$('progressBar').style.width='100%';$('finalScore').textContent=`${score} / ${questions.length}`;const pct=score/questions.length*100;$('resultMessage').textContent=pct>=80?'অসাধারণ! খুব ভালো প্রস্তুতি।':pct>=50?'ভালো চেষ্টা! আরও একবার অনুশীলন করুন।':'চেষ্টা চালিয়ে যান। ভুল উত্তরগুলো আবার পড়ে নিন।';}
+$('startBtn').addEventListener('click',begin);$('nextBtn').addEventListener('click',next);$('retryBtn').addEventListener('click',begin);$('attempt').textContent=String(attempts||1);
+</script>
+</body>
+</html>

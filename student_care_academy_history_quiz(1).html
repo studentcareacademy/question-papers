@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy - ইতিহাস Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; padding:18px 12px 30px;
+    background:linear-gradient(135deg,#101b3d,#182d5c 55%,#101b3d);
+    color:#17213b; font-family:'Hind Siliguri',sans-serif;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .academy{
+    text-align:center;color:#fff;font-weight:800;line-height:1.35;
+    font-size:clamp(23px,5vw,34px);letter-spacing:.4px;
+    text-shadow:0 0 8px #62d8ff,0 0 18px #168cff,0 0 30px #168cff;
+    animation:glow 2s ease-in-out infinite alternate;
+    margin:8px 0 18px;
+  }
+  .academy small{display:block;font-size:clamp(15px,3.5vw,19px);font-weight:600;letter-spacing:1px}
+  @keyframes glow{from{transform:scale(1);text-shadow:0 0 6px #fff,0 0 14px #1aa6ff}
+    to{transform:scale(1.025);text-shadow:0 0 10px #fff,0 0 24px #43d5ff,0 0 36px #168cff}}
+  .panel{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 16px 45px #0006}
+  .top{background:linear-gradient(110deg,#f6b800,#ff7b00);padding:16px 18px;text-align:center;color:#16234a}
+  .top h1{font-size:25px;margin:0;font-weight:800}
+  .top p{margin:4px 0 0;font-weight:600}
+  .stats{display:flex;justify-content:space-between;gap:10px;padding:13px 18px;background:#f3f6fc;border-bottom:1px solid #e3e8f2}
+  .stat{font-weight:700;font-size:15px;color:#1b2c59}
+  .stat span{color:#e34a16;font-size:20px;margin-left:5px}
+  .progress{height:8px;background:#e5eaf4;margin:0 18px 18px;border-radius:20px;overflow:hidden}
+  .progress>div{height:100%;width:0;background:linear-gradient(90deg,#08a6df,#13c77a);transition:width .3s}
+  .content{padding:0 18px 22px}
+  .qcount{color:#e34a16;font-weight:800;margin:0 0 8px;font-size:16px}
+  .question{font-size:clamp(19px,4vw,23px);font-weight:700;line-height:1.55;margin:0 0 18px;color:#17213b}
+  .options{display:grid;gap:11px}
+  .option{
+    width:100%;text-align:left;border:2px solid #dce3ef;background:#fff;color:#18264b;
+    border-radius:13px;padding:12px 14px;font:600 17px 'Hind Siliguri',sans-serif;
+    cursor:pointer;transition:.2s;display:flex;gap:10px;align-items:flex-start;
+  }
+  .option:active{transform:scale(.99)}
+  .letter{flex:0 0 31px;height:31px;border-radius:50%;background:#eaf0fb;color:#1d4e9b;
+    display:grid;place-items:center;font-weight:800}
+  .option.correct{border-color:#16a66a;background:#e9fff4;color:#087747}
+  .option.wrong{border-color:#e24a4a;background:#fff0f0;color:#b42323}
+  .option:disabled{cursor:default}
+  .feedback{min-height:54px;margin:15px 0 4px;padding:12px 14px;border-radius:12px;
+    font-size:17px;font-weight:700;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:#e8fff3;color:#087747}
+  .feedback.bad{background:#fff0f0;color:#b42323}
+  .actions{display:flex;justify-content:flex-end;margin-top:15px}
+  button.next,.restart{
+    border:0;border-radius:12px;padding:12px 25px;background:linear-gradient(110deg,#0969da,#073f9b);
+    color:#fff;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 13px #0a4a9b35
+  }
+  button.next:disabled{opacity:.45;cursor:not-allowed}
+  .result{text-align:center;padding:28px 20px 30px;display:none}
+  .result h2{font-size:29px;margin:0 0 8px;color:#172c61}
+  .bigscore{font-size:48px;font-weight:800;color:#0b9c67;margin:8px}
+  .result p{font-size:18px;font-weight:600}
+  .result .restart{margin-top:12px}
+  .foot{text-align:center;color:#dbe8ff;font-size:13px;margin-top:14px}
+  @media(max-width:420px){.stats{padding:11px 13px}.content{padding:0 13px 18px}.option{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="academy">Student Care Academy<small>Teacher:-Tapan Mandal</small></header>
+  <main class="panel">
+    <div class="top">
+      <h1>🔴 ইতিহাস 🔴</h1>
+      <p>নিজের জ্ঞান যাচাই করো</p>
+    </div>
+    <div class="stats">
+      <div class="stat">Score <span id="score">0</span></div>
+      <div class="stat">Exam <span id="attempt">1</span></div>
+      <div class="stat">Question <span id="number">1/30</span></div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <section class="content" id="quiz">
+      <p class="qcount" id="qcount">প্রশ্ন 1</p>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="next" id="next" disabled>পরবর্তী প্রশ্ন ➜</button></div>
+    </section>
+    <section class="result" id="result">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p>তোমার মোট স্কোর</p>
+      <div class="bigscore" id="finalScore">0 / 30</div>
+      <p id="message"></p>
+      <button class="restart" id="restart">আবার পরীক্ষা দাও</button>
+    </section>
+  </main>
+  <div class="foot">Student Care Academy • History Practice Quiz</div>
+</div>
+<script>
+const questions = [
+ {q:"ভারতে চলচ্চিত্র নির্মাণের পথিকৃৎ বা জনক হিসেবে কে পরিচিত?",o:["সত্যজিৎ রায়","হীরালাল সেন","দাদাসাহেব ফালকে","ঋত্বিক ঘটক"],a:2},
+ {q:"১৯৪৪ খ্রিস্টাব্দে বঙ্গের মন্বন্তরের পটভূমিতে রচিত ‘নবান্ন’ নাটকটির রচয়িতা কে?",o:["উৎপল দত্ত","বিজন ভট্টাচার্য","রবীন্দ্রনাথ ঠাকুর","ব্রজেন্দ্রনাথ বন্দ্যোপাধ্যায়"],a:1},
+ {q:"দেবেন্দ্রনাথ ঠাকুর কাকে ‘ব্রহ্মানন্দ’ উপাধিতে ভূষিত করেছিলেন?",o:["শিবনাথ শাস্ত্রীকে","রাধাকান্ত দেবকে","কেশবচন্দ্র সেনকে","রাজনারায়ণ বসুকে"],a:2},
+ {q:"শ্রীরামকৃষ্ণদেবের ‘যত মত তত পথ’ উক্তিটির মূল তাৎপর্য কী?",o:["নব্যবেদান্তবাদের আদর্শ","নবজাগরণের আদর্শ","সর্বধর্ম সমন্বয়ের আদর্শ","পৌত্তলিকতার আদর্শ"],a:2},
+ {q:"দীনবন্ধু মিত্রের ‘নীলদর্পণ’ নাটকটির ইংরেজি অনুবাদের (The Indigo Planting Mirror) প্রকাশক কে ছিলেন?",o:["কালীপ্রসন্ন সিংহ","মাইকেল মধুসূদন দত্ত","হরিশ্চন্দ্র মুখোপাধ্যায়","রেভারেন্ড জেমস লঙ"],a:3},
+ {q:"উনিশ শতকের কলকাতার সমাজচিত্র ‘হুতুমপ্যাঁচার নকশা’ গ্রন্থের লেখক কালীপ্রসন্ন সিংহের ছদ্মনাম কী ছিল?",o:["টেকচাঁদ ঠাকুর","হুতুমপ্যাঁচা","ভানুসিংহ","পরশুরাম"],a:1},
+ {q:"মুন্ডা বিদ্রোহের (উলগুলান) নেতা বীরসা মুন্ডা কী নামে পরিচিত ছিলেন?",o:["ধরতি আবা","রাষ্ট্রগুরু","লৌহমানব","ব্রহ্মানন্দ"],a:0},
+ {q:"সাঁওতাল বিদ্রোহের (১৮৫৫ খ্রি.) পরিপ্রেক্ষিতে ব্যবহৃত ‘হুল’ শব্দের অর্থ কী?",o:["বিদ্রোহ","আন্দোলন","প্রতিবাদ","শান্তি"],a:0},
+ {q:"ভারতের জাতীয়তাবাদী আন্দোলনের কোন নেতা ‘রাষ্ট্রগুরু’ নামে পরিচিত ছিলেন?",o:["রামমোহন রায়","রাজনারায়ণ বসু","নবগোপাল মিত্র","সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়"],a:3},
+ {q:"১৮৭৬ খ্রিস্টাব্দে প্রতিষ্ঠিত ‘ভারত সভা’ (Indian Association)-র প্রথম সভাপতি কে ছিলেন?",o:["রেভাঃ কৃষ্ণমোহন বন্দ্যোপাধ্যায়","শিবনাথ শাস্ত্রী","সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়","আনন্দমোহন বসু"],a:0},
+ {q:"১৯০৭ খ্রিস্টাব্দে প্রতিষ্ঠিত ‘ইন্ডিয়ান সোসাইটি অফ ওরিয়েন্টাল আর্টস’-এর অন্যতম প্রতিষ্ঠাতা কে ছিলেন?",o:["গণেন্দ্রনাথ ঠাকুর","গগনেন্দ্রনাথ ঠাকুর","নন্দলাল বসু","যামিনী রায়"],a:1},
+ {q:"১৯১৩ খ্রিস্টাব্দে প্রকাশিত ছোটদের বিখ্যাত ‘সন্দেশ’ পত্রিকার প্রতিষ্ঠাতা ও প্রকাশক কে ছিলেন?",o:["পঞ্চানন কর্মকার","রবীন্দ্রনাথ ঠাকুর","কাঙাল হরিনাথ","উপেন্দ্রকিশোর রায়চৌধুরী"],a:3},
+ {q:"আচার্য জগদীশচন্দ্র বসু আবিষ্কৃত ‘ক্রেস্কোগ্রাফ’ যন্ত্রের সাহায্যে কী প্রমাণিত হয়?",o:["উদ্ভিদ খাদ্য উৎপাদন করে","প্রাণীর মতো উদ্ভিদ উত্তেজনায় সাড়া দেয়","উদ্ভিদ সূর্যালোক গ্রহণ করে","উদ্ভিদ মাটি থেকে জল শোষণ করে"],a:1},
+ {q:"১৯০২ খ্রিস্টাব্দে জাতীয় শিক্ষা বিস্তারের উদ্দেশ্যে ‘ডন সোসাইটি’ কে প্রতিষ্ঠা করেন?",o:["সতীশচন্দ্র মুখোপাধ্যায়","সতীশচন্দ্র বসু","শচীন্দ্রপ্রসাদ বসু","প্রমথনাথ মিত্র"],a:0},
+ {q:"ভারতের স্বাধীনতা আন্দোলনের কোন নেত্রী ‘ভারতের নাইটেঙ্গল’ (Nightingale of India) নামে পরিচিত?",o:["তরু দত্ত","সরোজিনী নাইডু","স্বর্ণকুমারী দেবী","অরুণা আসফ আলি"],a:1},
+ {q:"ভারতের সশস্ত্র বিপ্লববাদের জনক কাকে বলা হয়?",o:["ক্ষুদিরাম বসু","সতীশচন্দ্র বসু","বাসুদেব বলবন্ত ফাদকে","সূর্য সেন"],a:2},
+ {q:"নিখিল ভারত ট্রেড ইউনিয়ন কংগ্রেস (AITUC) কত খ্রিস্টাব্দে প্রতিষ্ঠিত হয়েছিল?",o:["১৯১৭ খ্রিস্টাব্দে","১৯২০ খ্রিস্টাব্দে","১৯২৭ খ্রিস্টাব্দে","১৯২৯ খ্রিস্টাব্দে"],a:1},
+ {q:"১৯২১-২২ খ্রিস্টাব্দের ‘একা আন্দোলন’-এ ‘একা’ শব্দের অর্থ কী?",o:["ঐক্যবদ্ধ","একলা","একশো","এক একজন"],a:0},
+ {q:"দেশীয় রাজ্যগুলির ভারতভুক্তিকরণে অগ্রণী ভূমিকার জন্য কে ‘লৌহমানব’ নামে পরিচিত?",o:["মহাত্মা গান্ধী","সর্দার বল্লভভাই প্যাটেল","মহম্মদ আলি জিন্নাহ","ডঃ রাজেন্দ্র প্রসাদ"],a:1},
+ {q:"ব্রিটিশ পার্লামেন্টে ‘ভারতের স্বাধীনতা আইন’ কবে পাশ হয়?",o:["১৯৪৮ খ্রিস্টাব্দের ১৪ই জুলাই","১৯৪৭ খ্রিস্টাব্দের ১৮ই জুলাই","১৯৪৭ খ্রিস্টাব্দের ৩০শে জুলাই","১৯৪৭ খ্রিস্টাব্দের ১৫ই আগস্ট"],a:1},
+ {q:"নিচের কোন ব্যক্তি ডিরোজিওর অনুগামী ‘নব্যবঙ্গ’ (Young Bengal) দলের সদস্য ছিলেন?",o:["রাধাকান্ত দেব","রামতনু লাহিড়ী","দেবেন্দ্রনাথ ঠাকুর","ঈশ্বরচন্দ্র গুপ্ত"],a:1},
+ {q:"বাংলা ভাষা শিক্ষার আদর্শ গ্রন্থ ‘বর্ণপরিচয়’ কে রচনা করেন?",o:["রাজা রামমোহন রায়","মদনমোহন তর্কালঙ্কার","ঈশ্বরচন্দ্র বিদ্যাসাগর","উইলিয়াম কেরি"],a:2},
+ {q:"নিচের কোন তিনজন খ্রিস্টান মিশনারি একত্রে ‘শ্রীরামপুর ত্রয়ী’ নামে পরিচিত ছিলেন?",o:["কেরি, মার্শম্যান ও ওয়ার্ড","হেয়ার, ডিরোজিও ও বেথুন","লঙ, ডাফ ও মেকলে","হেস্টিংস, কর্নওয়ালিস ও বেন্টিঙ্ক"],a:0},
+ {q:"১৯০৬ খ্রিস্টাব্দে ‘বেঙ্গল টেকনিক্যাল ইনস্টিটিউট’ কে প্রতিষ্ঠা করেন?",o:["রাসবিহারী ঘোষ","তারকনাথ পালিত","আশুতোষ মুখোপাধ্যায়","গুরুদাস বন্দ্যোপাধ্যায়"],a:1},
+ {q:"১৮৯৭ খ্রিস্টাব্দে বেলুড়ে ‘রামকৃষ্ণ মিশন’ কে প্রতিষ্ঠা করেন?",o:["রবীন্দ্রনাথ ঠাকুর","স্বামী বিবেকানন্দ","কেশবচন্দ্র সেন","দেবেন্দ্রনাথ ঠাকুর"],a:1},
+ {q:"১৮৩৮ খ্রিস্টাব্দে প্রতিষ্ঠিত ‘জমিদার সভা’ (Landholders' Society)-র অন্যতম সম্পাদক কে ছিলেন?",o:["প্রসন্নকুমার ঠাকুর","দ্বারকানাথ ঠাকুর","রাধাকান্ত দেব","রামগোপাল ঘোষ"],a:0},
+ {q:"ভারতের স্বাধীনতা সংগ্রামের প্রথম মহিলা শহীদ কে ছিলেন?",o:["কল্পনা দত্ত","বীণা দাস","প্রীতিলতা ওয়াদ্দেদার","মাতঙ্গিনী হাজরা"],a:2},
+ {q:"১৮৭২ খ্রিস্টাব্দে বঙ্কিমচন্দ্র চট্টোপাধ্যায় কোন বিখ্যাত মাসিক পত্রিকাটি প্রকাশ করেন?",o:["তত্ত্ববোধিনী পত্রিকা","বঙ্গদর্শন","সমাচার দর্পণ","সোমপ্রকাশ"],a:1},
+ {q:"জওহরলাল নেহেরু কন্যা ইন্দিরাকে উদ্দেশ্য করে লেখা চিঠির সংকলনটির নাম কী?",o:["জীবনস্মৃতি","সেদিনের কথা","লেটার্স ফ্রম এ ফাদার টু হিস ডটার","বর্তমান ভারত"],a:2},
+ {q:"মণিকুন্তলা সেন রচিত স্মৃতিকথামূলক গ্রন্থটির নাম কী?",o:["জীবনস্মৃতি","সেদিনের কথা","ছেড়ে আসা গ্রাম","জীবনের ঝরাপাতা"],a:1}
+];
+
+const letters=["ক","খ","গ","ঘ"];
+let index=0, score=0, locked=false;
+let attempts=Number(localStorage.getItem("scaHistoryAttempts")||0)+1;
+localStorage.setItem("scaHistoryAttempts",String(attempts));
+document.getElementById("attempt").textContent=String(attempts);
+
+const $=id=>document.getElementById(id);
+function render(){
+  locked=false;
+  const item=questions[index];
+  $("number").textContent=(index+1)+"/"+questions.length;
+  $("qcount").textContent="প্রশ্ন "+(index+1);
+  $("question").textContent=item.q;
+  $("score").textContent=score;
+  $("progressBar").style.width=(index/questions.length*100)+"%";
+  $("feedback").className="feedback";
+  $("feedback").textContent="";
+  $("next").disabled=true;
+  $("next").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরবর্তী প্রশ্ন ➜";
+  $("options").innerHTML="";
+  item.o.forEach((option,i)=>{
+    const btn=document.createElement("button");
+    btn.type="button"; btn.className="option";
+    const letter=document.createElement("span");letter.className="letter";letter.textContent=letters[i];
+    const label=document.createElement("span");label.textContent=option;
+    btn.append(letter,label);
+    btn.addEventListener("click",()=>choose(i));
+    $("options").appendChild(btn);
+  });
+}
+function choose(choice){
+  if(locked)return;
+  locked=true;
+  const correct=questions[index].a;
+  const buttons=[...$("options").children];
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add("correct");
+    if(i===choice && choice!==correct)b.classList.add("wrong");
+  });
+  const fb=$("feedback");
+  fb.classList.add("show",choice===correct?"good":"bad");
+  if(choice===correct){score++;fb.textContent="✓ সঠিক উত্তর! খুব ভালো।";}
+  else{fb.textContent="✗ ভুল উত্তর। সঠিক উত্তর: ("+letters[correct]+") "+questions[index].o[correct];}
+  $("score").textContent=score;
+  $("next").disabled=false;
+}
+$("next").addEventListener("click",()=>{
+  if(!locked)return;
+  if(index<questions.length-1){index++;render();}
+  else showResult();
+});
+function showResult(){
+  $("quiz").style.display="none";
+  $("result").style.display="block";
+  $("progressBar").style.width="100%";
+  $("number").textContent=questions.length+"/"+questions.length;
+  $("finalScore").textContent=score+" / "+questions.length;
+  const percent=score/questions.length*100;
+  $("message").textContent=percent>=80?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":percent>=50?"ভালো চেষ্টা! আরও একটু অনুশীলন করো।":"আবার অনুশীলন করো, নিশ্চয়ই উন্নতি হবে।";
+}
+$("restart").addEventListener("click",()=>{
+  index=0;score=0;
+  $("quiz").style.display="block";$("result").style.display="none";
+  $("score").textContent="0";render();
+});
+render();
+</script>
+</body>
+</html>

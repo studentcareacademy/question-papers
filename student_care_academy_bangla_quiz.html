@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy - বাংলা মক টেস্ট</title>
+<style>
+:root{--navy:#071b49;--blue:#123d8c;--gold:#ffd166;--cyan:#36d6e7;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:radial-gradient(circle at top,#174b9d 0,#091d50 48%,#030b22 100%);color:#fff;padding:18px}
+.wrapper{max-width:850px;margin:0 auto}
+.brand{text-align:center;padding:20px 12px 24px;animation:glow 2.4s ease-in-out infinite alternate}
+.brand h1{margin:0;font-size:clamp(23px,5vw,38px);font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 0 8px #36d6e7,0 0 20px #247bff}
+.brand p{margin:9px 0 0;font-size:clamp(16px,3.5vw,22px);font-weight:800;color:var(--gold)}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #36d6e7)}to{filter:drop-shadow(0 0 13px #36d6e7)}}
+.panel{background:linear-gradient(145deg,rgba(14,42,100,.97),rgba(4,18,54,.98));border:2px solid #e4b84e;border-radius:22px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 35px #0008}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:1px solid #5de3f0;background:#092c67;padding:9px 14px;border-radius:30px;font-weight:800;color:#fff}
+.progress{height:9px;background:#243b68;border-radius:20px;overflow:hidden;margin:12px 0 22px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#36d6e7,#ffd166);transition:width .3s}
+.category{color:#ffd166;font-size:14px;font-weight:800;margin-bottom:10px}
+.question{font-size:clamp(19px,4vw,25px);line-height:1.65;font-weight:800;margin:0 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{width:100%;text-align:left;border:1.5px solid #6e9ee8;border-radius:14px;padding:14px 15px;background:linear-gradient(100deg,#123b82,#0b2a65);color:white;font:700 17px/1.5 inherit;cursor:pointer;transition:.2s;min-height:60px}
+.option:hover:not(:disabled){border-color:#ffd166;transform:translateY(-2px);background:#1a4b9a}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#12683f;border-color:#55e69a}
+.option.wrong{background:#8a2634;border-color:#ff8792}
+.feedback{margin-top:18px;padding:14px;border-radius:12px;font-size:17px;font-weight:800;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#0e5639;border:1px solid #4de59a}
+.feedback.bad{background:#702532;border:1px solid #ff8792}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{border:0;border-radius:30px;background:linear-gradient(90deg,#ffd166,#ffad32);color:#17234a;padding:13px 28px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 15px #0005}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+.result{text-align:center;display:none}
+.result h2{font-size:30px;color:#ffd166;margin:5px 0 12px}
+.score{font-size:clamp(35px,8vw,58px);font-weight:900;color:#fff;margin:12px 0}
+.result .summary{font-size:19px;line-height:1.8}
+.result .attempt{display:inline-block;margin-left:8px;padding:5px 12px;border:1px solid #36d6e7;border-radius:20px;color:#ffd166;font-size:18px;vertical-align:middle}
+.review{margin-top:22px;text-align:left}
+.review details{background:#0b2b65;border:1px solid #426aa9;border-radius:10px;padding:10px 13px;margin:9px 0}
+.review summary{cursor:pointer;font-weight:800;line-height:1.6}
+.review p{line-height:1.7;margin:8px 0 2px;color:#dceaff}
+@media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.option{min-height:54px}.topline{justify-content:center}.panel{border-radius:16px}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+
+  <main class="panel">
+    <div id="quizArea">
+      <div class="topline">
+        <div class="pill" id="questionCount">Question 1 / 40</div>
+        <div class="pill">Score: <span id="liveScore">0</span></div>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="category" id="category"></div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="primary" id="nextBtn" disabled>পরবর্তী প্রশ্ন</button></div>
+    </div>
+
+    <section class="result" id="resultArea">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <div class="score">মোট স্কোর: <span id="finalScore">0</span> / 40 <span class="attempt" id="attemptNo">1</span></div>
+      <div class="summary" id="resultText"></div>
+      <button class="primary" id="restartBtn">আবার পরীক্ষা দিন</button>
+      <div class="review" id="review"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const questions = [
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"তপনের লেখা গল্পের প্রশংসা করতে গিয়ে নতুন মেসো তপনের হাতের পাশাপাশি আর কোন অঙ্গের কথা উল্লেখ করেছিলেন?",o:["মাথা","চোখ","পা","কান"],a:1},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"\"ধন জন যৌবন কিছুই নয় জগদীশবাবু।\"— এই উক্তিটি কোন চরিত্রের মুখে শোনা গিয়েছিল?",o:["ভবতোষ","অনাদি","বিরাগী","লেখক"],a:2},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"অপূর্বের কোন স্টেশনে দু'জন বন্ধু লোকের আসার কথা ছিল?",o:["এনাঞ্জাং","ভামো","ফয়ায়","মিকথিলা"],a:1},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"তপনের মনে হঠাৎ আশঙ্কা জাগার কারণ কী ছিল?",o:["মেসোমশাই যদি গল্পটি ছাপাতে ভুলে যান","মেসোমশাই যদি গল্পটি বেশি কারেকশন করে দেন","মাসি যদি গল্পটি ছিঁড়ে ফেলেন","বাবা যদি লেখালেখির কথা জেনে বকাবকি করেন"],a:1},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"\"সে ওদের আনন্দ মাটি করার জন্য বলল\"— এখানে কার কথা বলা হয়েছে?",o:["অমৃত","ইসাব","কালিয়া","হাসান"],a:2},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"সন্ধ্যা তারা পত্রিকায় প্রকাশিত গল্পটি পড়তে বসে তপন কী জানতে পারেনি?",o:["পত্রিকার সম্পাদকের নাম কী","গল্পটির প্রতিটি লাইন নতুন মেসো কারেকশন করে বদলে দিয়েছেন","গল্পটির জন্য কত টাকা পারিশ্রমিক পাওয়া গেছে","মেজোকাকু গল্পটি পড়ে কী মন্তব্য করেছেন"],a:1},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"কারা দুই চোখ বড়ো করে তাকিয়ে থাকে?",o:["তপনের ছোটো ভাইবোনেরা","জগদীশবাবুর বাড়ির অতিথিরা","হরিদার বাড়ির আড্ডার বন্ধুরা (ভবতোষ, অনাদি প্রমুখ)","রেলস্টেশনের কুলিরা"],a:2},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"'বহুরূপী' গল্পে কোন চাঞ্চল্যকে পরিপূর্ণতার আনন্দের প্রকাশ বলা হয়েছে?",o:["জগদীশবাবুর বাড়িতে বিরাগীর আগমনের চাঞ্চল্য","হরিদার বহুরূপী সাজার পূর্বমুহূর্তের চাঞ্চল্য","জগদীশবাবুর বাড়িতে বিরাগীকে প্রণামী দেওয়ার চাঞ্চল্য","ভবতোষ ও অনাদির লটারি জেতার চাঞ্চল্য"],a:0},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"কার কপাল ভালো যে দিনটা হোলির দিন ছিল?",o:["অমৃতের","ইসাবের","কালিয়ার","বাহালির"],a:1},
+{c:"গদ্যাংশ — জ্ঞানচক্ষু, বহুরূপী, পথের দাবী, অদল-বদল",q:"তলওয়ারকরের কোন প্রস্তাবে অপূর্ব তৎক্ষণাৎ সম্মত হয়েছিল?",o:["বর্মা ছেড়ে দেশে ফিরে যাওয়ার প্রস্তাবে","গিরীশ মহাপাত্রকে পুলিশে ধরিয়ে দেওয়ার প্রস্তাবে","বর্মায় নতুন চাকরি নেওয়ার প্রস্তাবে","পুলিশের বড়ো সাহেবের কাছে নালিশ জানানোর প্রস্তাবে"],a:3},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"রাবণপুত্র মেঘনাদের পায়ের তলায় লুটিয়ে পড়ে কোন অলংকার শোভা পেয়েছিল?",o:["মুক্তাহার","কুণ্ডল","কনক বলয়","কুসুমদাম"],a:3},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"\"হয়তো গেছে মরে\"— 'অসুখী একজন' কবিতায় কাদের সম্পর্কে কবি এই সংশয় প্রকাশ করেছেন?",o:["শিশুদের","পশুদের","ইতিহাসের","পৃথিবীর"],a:0},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"'আফ্রিকা' কবিতায় আফ্রিকা মহাদেশ কীভাবে শঙ্কাকে পরাজিত করতে চেয়েছিল?",o:["আবিল দৃষ্টিতে","দুর্বোধ সংকেতে","নিজেকে উগ্র করে","রহস্য তৈরি করে"],a:2},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"'অসুখী একজন' কবিতায় \"আর একটার পর একটা\" কী ঘটেছিল?",o:["বছরগুলো পাথরের মতো নেমে এসেছিল","যুদ্ধের আগুন ছড়িয়ে পড়েছিল","মানুষগুলো ঘরছাড়া হয়েছিল","মন্দিরগুলো ভেঙে পড়েছিল"],a:0},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"\"আমরাও তবে এইভাবে\"— 'আয় আরো বেঁধে বেঁধে থাকি' কবিতায় কবি কীভাবে থাকার কথা বলেছেন?",o:["ভয়ে ভয়ে পালিয়ে বেড়িয়ে","পরস্পর হাতে হাত রেখে ও ঐক্যবদ্ধ হয়ে","যুদ্ধের প্রস্তুতি নিয়ে","সব কিছু মেনে নিয়ে নীরব থেকে"],a:1},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"'সিন্ধুতীরে' কবিতাটি কোন কাব্যগ্রন্থ থেকে নেওয়া হয়েছে এবং এর ভণিতায় কোন কবির নাম পাওয়া যায়?",o:["লোরচন্দ্রানী; দৌলত কাজী","পদ্মাবতী; সৈয়দ আলাওল","চণ্ডীমঙ্গল; মুকুন্দরাম চক্রবর্তী","অন্নদামঙ্গল; ভারতচন্দ্র রায়"],a:1},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"\"সেখানে নিভৃত অবকাশে তুমি\"— 'আফ্রিকা' কবিতায় নিভৃত অবকাশে আফ্রিকা কী করছিল?",o:["প্রকৃতির রহস্য উন্মোচন করছিল","দুর্গমের রহস্য সংগ্রহ করছিল ও চিনছিল জলস্থল-আকাশের দুর্বোধ সংকেত","সভ্য জগতের অপেক্ষায় ছিল","বন্যপ্রাণীদের রক্ষা করছিল"],a:1},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"'অস্ত্রের বিরুদ্ধে গান' কবিতায় কবির শুধু একটা কোকিলের প্রয়োজন হয়েছিল কেন?",o:["বসন্তের আগমন বার্তা দেওয়ার জন্য","অস্ত্রের ঝনঝনানি ও হিংসার বিপরীতে সুর ও ভালোবাসার গান শোনানোর জন্য","প্রকৃতির সৌন্দর্য বর্ণনা করার জন্য","ঘুমন্ত মানুষকে জাগিয়ে তোলার জন্য"],a:1},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"'অসুখী একজন' কবিতায় \"সেই মুহূর্তেই তাদের পাড়ায় পাড়ায়\" কী ঘটছিল?",o:["উৎসবের আমেজ চলছিল","শান্ত সমতলে যুদ্ধের আগুন লেগে গিয়েছিল","বৃষ্টি নেমেছিল","শিশুরা খেলা করছিল"],a:1},
+{c:"কবিতাংশ — অভিষেক, অসুখী একজন, আফ্রিকা, প্রলয়োল্লাস, সিন্ধুতীরে, অস্ত্রের বিরুদ্ধে গান",q:"\"আমি এখন হাজার হাতে পায়ে / এগিয়ে আসি\"— কবি কিসের বিরুদ্ধে লড়াই করার জন্য এভাবে এগিয়ে আসতে চেয়েছেন?",o:["দারিদ্র্যের বিরুদ্ধে","যুদ্ধবাজ ও অস্ত্রব্যবসায়ীদের হিংসা ও ধ্বংসলীলার বিরুদ্ধে","প্রাকৃতিক দুর্যোগের বিরুদ্ধে","কুসংস্কারের বিরুদ্ধে"],a:1},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"একসময় বিশ্বের জ্ঞানাঞ্জন শলাকা সব অর্থেই কী ছিল?",o:["ফাউন্টেন পেন","তুলি","পালকের কলম","শলাকা"],a:2},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"\"পিতলের চাইতে অ্যালুমিনিয়াম হালকা\"— লেখকের মতে এটি কোন ধরনের জ্ঞান?",o:["বিশেষ জ্ঞান","সামান্য জ্ঞান","অসামান্য জ্ঞান","সুগভীর জ্ঞান"],a:1},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"'Sensitive Person'-এর যথাযথ বাংলা পরিভাষা হিসেবে লেখক কোন শব্দটি ব্যবহারের পক্ষপাতী?",o:["সুবেদী","অভিমানী","উত্তেজী","সুগ্রাহী"],a:0},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"অতীতে কাদের পুঁথি নকল করার জন্য লিপিকরদের ডাক পড়ত?",o:["রাজা-মহারাজাদের","সাধারণ দরিদ্র মানুষের","রাজবাড়িতে বা ধনী ও অবস্থাপন্ন গৃহস্থের বাড়িতে","বিদেশি পর্যটকদের"],a:2},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"\"তাঁরা বিধান দিয়েছেন\"— 'বাংলা ভাষায় বিজ্ঞান' প্রবন্ধে যাঁরা বিধান দিয়েছেন তাঁরা কারা এবং কী বিধান দিয়েছেন?",o:["বিজ্ঞানীরা; ইংরেজি ভাষায় বিজ্ঞান চর্চার বিধান","কলিকাতা বিশ্ববিদ্যালয় নিযুক্ত পরিভাষা সমিতি; ইংরেজি শব্দ বাংলা বানানে লেখার বিধান","সাহিত্যিকরা; উপমা ব্যবহারের বিধান","শিক্ষাবিদরা; পাঠ্যপুস্তক পরিবর্তনের বিধান"],a:1},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"\"মনে মনে ফরাসি কবির মতো বলেছি\"— 'হারিয়ে যাওয়া কালি কলম' প্রবন্ধে লেখক মনে মনে কী বলেছিলেন?",o:["কলমই মানুষের আসল পরিচয়","\"তোমরা সব অবলুপ্তির পথে এগিয়ে চলেছ\" (কলমগুলোকে উদ্দেশ্য করে)","ফাউন্টেন পেনই শ্রেষ্ঠ আবিষ্কার","কালি তৈরি করা একটি শিল্প"],a:1},
+{c:"প্রবন্ধাংশ — হারিয়ে যাওয়া কালি কলম, বাংলা ভাষায় বিজ্ঞান",q:"'বাংলা ভাষায় বিজ্ঞান' প্রবন্ধ অনুসারে সাধারণ সাহিত্যে কোন কোন অলংকারের সার্থক প্রয়োগ হতে পারে?",o:["অনুপ্রাস ও যমক","উপমা ও রূপক (এবং অন্যান্য অলংকার)","শ্লেষ ও বক্রোক্তি","অতিশয়োক্তি ও উৎপ্রেক্ষা"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"'বাচ্য' শব্দটির সঠিক ব্যুৎপত্তি কোনটি?",o:["বাচ্ + য","বচ্ + য","বচ্ + অ","বাচ্ + যৎ"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"ব্যাকরণে 'শূন্য বিভক্তি' বলতে মূলত কোন বিভক্তির নামান্তর বোঝানো হয়?",o:["'কে' বিভক্তি","তির্যক বিভক্তি","'র' বা 'এর' বিভক্তি","'অ' বিভক্তি"],a:3},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"নিচের পদগুলির মধ্যে কোনটি অধিকরণ তৎপুরুষ সমাসের দৃষ্টান্ত?",o:["সাহিত্য প্রীতি","কবিগুরু","স্মৃতিসৌধ","ছায়া শীতল"],a:0},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"কোন সমাসকে ব্যাকরণে 'বর্ণনামূলক সমাস' হিসেবে অভিহিত করা হয়?",o:["কর্মধারয়","বহুব্রীহি","তৎপুরুষ","দ্বন্দ্ব"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"প্রদত্ত বিকল্পগুলির মধ্যে ক্রিয়াজাত অনুসর্গ কোনটি?",o:["বিনা","জন্য","সহিত","হইতে"],a:3},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"গঠন বা অর্থগত দিক থেকে নির্দেশক বাক্য সাধারণত কী ধরনের বাক্য?",o:["উপদেশ প্রশ্রয় বাক্য","আবেগ প্রশ্রয় বাক্য","প্রশ্ন প্রশ্রয় বাক্য","তথ্য প্রশ্রয় বাক্য"],a:3},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"বাংলা ব্যাকরণে বাচ্যকে মোট কয়টি শ্রেণিতে ভাগ করা যায়?",o:["চার","তিন","পাঁচ","ছয়"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"\"খাঁটি গোরুর দুধ খেতে হবে।\"— এই বাক্যটিতে বাক্য নির্মাণের কোন শর্তটি লঙ্ঘিত হয়েছে?",o:["আসত্তি","যোগ্যতা","আকাঙ্ক্ষা","ক্রমান্বয়"],a:0},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"বাক্যের ক্রিয়াপদের সঙ্গে যে নামপদের প্রত্যক্ষ সম্পর্ক থাকে না, তাকে কী বলে?",o:["কারক","অ-কারক","অনুসর্গ","বিভক্তি"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"'সাধন কর্তা'-র অপর নাম কী?",o:["প্রযোজক কর্তা","প্রযোজ্য কর্তা","করণ কর্তা","ব্যতিহার কর্তা"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"'পঙ্কজ' সমাসবদ্ধ পদটির মধ্যে উপপদ অংশ কোনটি?",o:["জ","পঙ্ক","পঙ্কে","জন্মে যা"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"\"আলোয় মাঠের কোল ভরেছে\"— রেখাঙ্কিত 'আলোয়' পদটির কারক ও বিভক্তি কী?",o:["অধিকরণ কারকে 'য়' বিভক্তি","করণ কারকে 'য়' বিভক্তি","কর্ম কারকে 'য়' বিভক্তি","অপাদান কারকে 'য়' বিভক্তি"],a:1},
+{c:"ব্যাকরণ — কারক-অকারক, সমাস, বাক্য, বাচ্য",q:"'সাবধান' সমাসবদ্ধ পদটির সঠিক ব্যাসবাক্য ও সমাসের নাম কোনটি?",o:["অবধানের সহিত বর্তমান — সহার্থক বহুব্রীহি সমাস","নেই অবধান যার — নঞ বহুব্রীহি সমাস","অবধানকে অতিক্রান্ত — অব্যয়ীভাব সমাস","অবধান রূপ ধন — রূপক কর্মধারয় সমাস"],a:0}
+];
+
+let index=0, score=0, answered=false, attempt=1;
+const $=id=>document.getElementById(id);
+function getAttempt(){try{return Number(localStorage.getItem("sca_bangla_exam_attempts")||0)+1}catch(e){return 1}}
+function saveAttempt(){try{localStorage.setItem("sca_bangla_exam_attempts",String(attempt))}catch(e){}}
+function render(){
+  answered=false;
+  const item=questions[index];
+  $("questionCount").textContent=`Question ${index+1} / ${questions.length}`;
+  $("liveScore").textContent=score;
+  $("progressBar").style.width=((index)/questions.length*100)+"%";
+  $("category").textContent=item.c;
+  $("question").textContent=`${index+1}. ${item.q}`;
+  $("options").innerHTML="";
+  $("feedback").className="feedback";$("feedback").textContent="";
+  $("nextBtn").disabled=true;
+  item.o.forEach((choice,i)=>{
+    const b=document.createElement("button");
+    b.className="option";
+    b.textContent=`${["(ক)","(খ)","(গ)","(ঘ)"][i]} ${choice}`;
+    b.onclick=()=>choose(i);
+    $("options").appendChild(b);
+  });
+  $("nextBtn").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরবর্তী প্রশ্ন";
+}
+function choose(selected){
+  if(answered)return;
+  answered=true;
+  const item=questions[index], buttons=[...$("options").children];
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===selected&&selected!==item.a)b.classList.add("wrong")});
+  const fb=$("feedback");
+  if(selected===item.a){score++;fb.textContent="সঠিক উত্তর!";fb.className="feedback show good"}
+  else{fb.textContent=`ভুল উত্তর। সঠিক উত্তর: ${["(ক)","(খ)","(গ)","(ঘ)"][item.a]} ${item.o[item.a]}`;fb.className="feedback show bad"}
+  $("liveScore").textContent=score;
+  $("nextBtn").disabled=false;
+}
+function finish(){
+  $("quizArea").style.display="none";$("resultArea").style.display="block";
+  $("finalScore").textContent=score;
+  $("attemptNo").textContent=`Exam ${attempt}`;
+  const percent=Math.round(score/questions.length*100);
+  $("resultText").innerHTML=`আপনার সঠিক উত্তর: <b>${score}</b> টি<br>ভুল উত্তর: <b>${questions.length-score}</b> টি<br>প্রাপ্ত নম্বর: <b>${percent}%</b>`;
+  $("progressBar").style.width="100%";
+  $("review").innerHTML="<h3>উত্তর পর্যালোচনা</h3>"+questions.map((q,i)=>`<details><summary>${i+1}. ${q.q}</summary><p>সঠিক উত্তর: ${["(ক)","(খ)","(গ)","(ঘ)"][q.a]} ${q.o[q.a]}</p></details>`).join("");
+}
+$("nextBtn").onclick=()=>{if(!answered)return;if(index<questions.length-1){index++;render()}else finish()};
+$("restartBtn").onclick=()=>{index=0;score=0;attempt=getAttempt();saveAttempt();$("resultArea").style.display="none";$("quizArea").style.display="block";render();window.scrollTo({top:0,behavior:"smooth"})};
+attempt=getAttempt();saveAttempt();render();
+</script>
+</body>
+</html>

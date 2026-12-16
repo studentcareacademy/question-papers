@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d2b">
+<title>Student Care Academy | Science Quiz</title>
+<style>
+:root{--gold:#ffd76a;--cyan:#53e6ff;--bg:#080d2b;--panel:#111b49;--muted:#b8c5e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:radial-gradient(circle at 50% 0%,#263c83 0,#101947 38%,#070b22 78%);padding:18px 12px 34px}
+.wrap{max-width:760px;margin:auto}
+.brand{position:relative;text-align:center;padding:19px 12px 16px;border:1px solid #6deaff88;border-radius:18px;background:linear-gradient(135deg,#101b4cdd,#15285bdd);box-shadow:0 0 24px #35dfff30,inset 0 0 18px #6beaff12;overflow:hidden}
+.brand:before{content:"";position:absolute;inset:-80% auto -80% -35%;width:28%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff24,transparent);animation:shine 4s linear infinite}
+.brand h1{position:relative;margin:0;color:var(--gold);font-size:clamp(21px,5vw,32px);letter-spacing:.4px;text-shadow:0 0 13px #ffca4e8a;animation:pulse 2.6s ease-in-out infinite}
+.brand p{position:relative;margin:7px 0 0;color:#e9faff;font-size:15px;font-weight:700;letter-spacing:.6px}
+@keyframes pulse{0%,100%{text-shadow:0 0 8px #ffca4e66}50%{text-shadow:0 0 19px #ffca4e,0 0 30px #ffca4e66}}
+@keyframes shine{0%{left:-45%}100%{left:130%}}
+.sub{margin:16px auto 13px;text-align:center;color:var(--cyan);font-weight:800;font-size:18px}
+.status{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 2px 12px;color:#e6edff;font-size:14px}
+.pill{border:1px solid #5de4ff77;background:#101d4a;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.track{height:8px;border-radius:20px;background:#27345f;overflow:hidden;margin-bottom:16px}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#38d8ff,#ffe078);transition:width .3s}
+.card{border:1px solid #647eea88;border-radius:22px;background:linear-gradient(155deg,#15265b,#0d153c 72%);padding:clamp(17px,4vw,28px);box-shadow:0 15px 40px #0006}
+.qno{color:var(--gold);font-weight:800;font-size:14px;margin-bottom:12px}
+.question{font-size:clamp(18px,4.5vw,23px);font-weight:750;line-height:1.65;margin:0 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{display:flex;align-items:flex-start;gap:10px;text-align:left;min-height:58px;padding:13px 14px;border-radius:13px;border:1px solid #7189d9;background:#17265b;color:#fff;font:inherit;font-size:16px;line-height:1.45;cursor:pointer;transition:.18s}
+.option .letter{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#263d80;color:var(--gold);font-weight:900}
+.option:hover:not(:disabled){border-color:var(--cyan);background:#203778;transform:translateY(-2px)}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:#52e69a;background:#124b49}
+.option.wrong{border-color:#ff7777;background:#57243d}
+.option.correct .letter{background:#20a86d;color:#fff}.option.wrong .letter{background:#c53d5a;color:#fff}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:12px;font-weight:700;line-height:1.5}
+.feedback.show{display:block}.feedback.good{background:#0d493d;color:#aaffd1;border:1px solid #36d88e}.feedback.bad{background:#54243a;color:#ffd0d0;border:1px solid #ff7184}
+.actions{display:flex;justify-content:flex-end;margin-top:18px}
+button.next,button.restart{border:0;border-radius:999px;padding:12px 25px;background:linear-gradient(90deg,#ffcf58,#ffeb9a);color:#182044;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 5px 18px #ffcf5840}
+button.next:disabled{opacity:.35;cursor:not-allowed}
+.result{display:none;text-align:center;padding:28px 18px}
+.result.show{display:block}
+.trophy{font-size:56px;margin-bottom:8px}
+.result h2{color:var(--gold);font-size:28px;margin:8px 0}
+.score{font-size:clamp(30px,8vw,48px);font-weight:900;color:#fff;margin:14px 0 6px}
+.score small{font-size:15px;color:var(--cyan);font-weight:700}
+.result p{color:#dce7ff;font-size:17px}
+.result .detail{display:inline-block;margin:8px 0 20px;padding:10px 18px;border:1px solid #5de4ff88;border-radius:12px;color:#bdf7ff}
+footer{text-align:center;color:#8fa2d6;font-size:12px;margin-top:18px}
+@media(max-width:520px){.options{grid-template-columns:1fr}.option{min-height:52px}.status{font-size:12px}.pill{padding:6px 9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <div class="sub">PHYSICAL & LIFE SCIENCE QUIZ</div>
+  <div class="status">
+    <span class="pill" id="progressText">Question 1 / 35</span>
+    <span class="pill">Score: <b id="liveScore">0</b></span>
+  </div>
+  <div class="track"><span id="progressBar"></span></div>
+  <main class="card" id="quizCard">
+    <div id="questionArea">
+      <div class="qno" id="qno">QUESTION 01</div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="next" id="nextBtn" disabled>পরবর্তী প্রশ্ন →</button></div>
+    </div>
+    <section class="result" id="result">
+      <div class="trophy">🏆</div>
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <div class="score"><span id="finalScore">0 / 35</span> <small>Score</small></div>
+      <div class="detail">Exam <b id="examNumber">1</b></div>
+      <p id="message"></p>
+      <button class="restart" id="restartBtn">আবার পরীক্ষা দিন</button>
+    </section>
+  </main>
+  <footer>Student Care Academy • Learn Today, Lead Tomorrow</footer>
+</div>
+<script>
+const questions = [["ওজোন স্তর ক্ষয়ের জন্য প্রধানত দায়ী গ্যাসটি হলো —", ["CO₂", "CH₄", "CFC", "N₂"], 2], ["বায়ুমণ্ডলের কোন স্তরে বেতার তরঙ্গ প্রতিফলিত হয়?", ["ট্রপোস্ফিয়ার", "স্ট্র্যাটোস্ফিয়ার", "আয়নোস্ফিয়ার", "এক্সোস্ফিয়ার"], 2], ["নিচের কোনটি জীবাশ্ম জ্বালানি নয়?", ["কয়লা", "পেট্রোলিয়াম", "প্রাকৃতিক গ্যাস", "বায়োগ্যাস"], 3], ["27°C উষ্ণতায় কোনো গ্যাসের আয়তন 300 mL হলে, স্থির চাপে কোন উষ্ণতায় গ্যাসটির আয়তন 600 mL হবে?", ["54°C", "327°C", "600°C", "273°C"], 1], ["একটি অ্যালকিনের বাষ্পঘনত্ব 14 হলে, ওই অ্যালকিন অণুতে কার্বন পরমাণুর সংখ্যা কয়টি?", ["1", "2", "3", "4"], 1], ["প্রমাণ চাপ ও উষ্ণতায় 4.4 g CO₂ গ্যাসের আয়তন কত?", ["22.4 L", "2.24 L", "11.2 L", "44.8 L"], 1], ["10 g CaCO₃-কে সম্পূর্ণরূপে বিয়োজিত করলে কত গ্রাম CaO উৎপন্ন হবে? (Ca=40, C=12, O=16)", ["5.6 g", "4.4 g", "10 g", "56 g"], 0], ["কঠিন পদার্থের দৈর্ঘ্য প্রসারণ গুণাঙ্ক (α), ক্ষেত্র প্রসারণ গুণাঙ্ক (β) ও আয়তন প্রসারণ গুণাঙ্কের (γ) মধ্যে সঠিক সম্পর্কটি হলো —", ["α = 2β = 3γ", "6α = 3β = 2γ", "α = β = γ", "2α = 3β = 6γ"], 1], ["তাপ পরিবাহিতাঙ্কের (K) SI একক কোনটি?", ["W·m⁻¹·K⁻¹", "W·m·K⁻¹", "J·m⁻¹·K⁻¹", "W·m⁻²·K⁻¹"], 0], ["একটি উত্তল লেন্সের ফোকাস দৈর্ঘ্য 15 cm। লেন্সটি থেকে কত দূরে বস্তু রাখলে বস্তুর দ্বিগুণ আকারের সদবিম্ব গঠিত হবে?", ["7.5 cm", "22.5 cm", "30 cm", "45 cm"], 1], ["মোটরগাড়ির ভিউ ফাইন্ডার হিসেবে কোন ধরনের দর্পণ ব্যবহৃত হয়?", ["সমতল দর্পণ", "অবতল দর্পণ", "উত্তল দর্পণ", "অধিবৃত্তাকার দর্পণ"], 2], ["প্রিজমের মধ্য দিয়ে সাদা আলো প্রতিসরণের ফলে কোন বর্ণের আলোর চ্যুতি সর্বাধিক হয়?", ["লাল", "হলুদ", "সবুজ", "বেগুনি"], 3], ["দীর্ঘ দৃষ্টি বা হাইপারমেট্রোপিয়া ত্রুটি দূর করতে কোন ধরনের লেন্স যুক্ত চশমা ব্যবহৃত হয়?", ["অবতল লেন্স", "উত্তল লেন্স", "বাইফোকাল লেন্স", "সমতল কাচ"], 1], ["তড়িৎ আধানের SI একক কী?", ["অ্যাম্পিয়ার", "ভোল্ট", "কুলম্ব", "ওহম"], 2], ["দুটি 4 Ω রোধকে সমান্তরাল সমবায়ে যুক্ত করলে তুল্যরোধ কত হবে?", ["8 Ω", "4 Ω", "2 Ω", "1 Ω"], 2], ["গৃহস্থালির বৈদ্যুতিক বর্তনীতে ফিউজ তার কোন সমবায়ে যুক্ত থাকে?", ["সমান্তরাল সমবায়ে", "শ্রেণি সমবায়ে", "মিশ্র সমবায়ে", "যেকোনো সমবায়ে"], 1], ["বৈদ্যুতিক মোটরে কোন শক্তি কোন শক্তিতে রূপান্তরিত হয়?", ["যান্ত্রিক শক্তি → তড়িৎশক্তি", "তড়িৎশক্তি → যান্ত্রিক শক্তি", "তাপশক্তি → তড়িৎশক্তি", "রাসায়নিক শক্তি → তড়িৎশক্তি"], 1], ["α, β ও γ রশ্মির মধ্যে কোনটির ভেদন ক্ষমতা সবচেয়ে বেশি?", ["α-রশ্মি", "β-রশ্মি", "γ-রশ্মি", "সবার সমান"], 2], ["পারমাণবিক চুল্লিতে (Nuclear Reactor) কোন ধরনের নিউক্লিয় বিক্রিয়া ঘটানো হয়?", ["অনিয়ন্ত্রিত নিউক্লিয় বিভাজন", "নিয়ন্ত্রিত নিউক্লিয় বিভাজন", "নিউক্লিয় সংযোজন", "কৃত্রিম তেজস্ক্রিয়তা"], 1], ["আধুনিক দীর্ঘ পর্যায় সারণিতে শ্রেণি ও পর্যায়ের সংখ্যা যথাক্রমে কত?", ["7টি শ্রেণি ও 18টি পর্যায়", "18টি শ্রেণি ও 7টি পর্যায়", "9টি শ্রেণি ও 7টি পর্যায়", "18টি শ্রেণি ও 8টি পর্যায়"], 1], ["প্রদত্ত মৌলগুলির মধ্যে কোনটির তড়িৎ ঋণাত্মকতা সর্বাধিক?", ["Cl", "Br", "I", "F"], 3], ["নিচের কোন মৌলটি একটি সন্ধিগত মৌল নয়?", ["Fe", "Cu", "Zn", "Ni"], 2], ["কোন সমযোজী যৌগটির অণুতে ত্রিবন্ধন বর্তমান?", ["CH₄", "C₂H₄", "N₂", "H₂O"], 2], ["নিচের কোন যৌগটি জলে দ্রবীভূত হলেও আয়নে বিয়োজিত হয় না?", ["NaCl", "KOH", "চিনি (C₁₂H₂₂O₁₁)", "H₂SO₄"], 2], ["তড়িৎ লেপনের সময় যে ধাতুর প্রলেপ দিতে হবে সেটিকে কী হিসেবে ব্যবহার করা হয়?", ["ক্যাথোড", "অ্যানোড", "তড়িৎবিশ্লেষ্য", "অ্যানোড মাড"], 1], ["অম্লায়িত জলের তড়িৎ বিশ্লেষণে ক্যাথোডে ও অ্যানোডে উৎপন্ন গ্যাসের আয়তনের অনুপাত কত?", ["1:2", "2:1", "1:1", "1:8"], 1], ["হেবার পদ্ধতিতে অ্যামোনিয়া (NH₃) শিল্পোৎপাদনে কোন অনুঘটক ব্যবহৃত হয়?", ["প্লাটিনাম চূর্ণ", "ভ্যানাডিয়াম পেন্টক্সাইড (V₂O₅)", "আয়রন চূর্ণ (Fe)", "নিকেল (Ni)"], 2], ["নেসলার বিকারকের সাথে অ্যামোনিয়া গ্যাসের বিক্রিয়ায় কোন বর্ণের অধঃক্ষেপ উৎপন্ন হয়?", ["কালো", "সাদা", "বাদামি", "নীল"], 2], ["লাইকার অ্যামোনিয়ার আপেক্ষিক গুরুত্ব কত?", ["0.88", "1.84", "1.42", "0.50"], 0], ["ওলিয়ামের রাসায়নিক সংকেত কোনটি?", ["H₂SO₄", "H₂SO₃", "H₂S₂O₇", "H₂S₂O₈"], 2], ["রেড হেমাটাইট কোন ধাতুর প্রধান আকরিক?", ["কপার", "অ্যালুমিনিয়াম", "জিঙ্ক", "আয়রন (লোহা)"], 3], ["জার্মান সিলভার সংকর ধাতুতে নিচের কোন ধাতুটি উপস্থিত থাকে না?", ["কপার (Cu)", "জিঙ্ক (Zn)", "নিকেল (Ni)", "সিলভার (Ag)"], 3], ["অ্যালডিহাইড যৌগের কার্যকরী মূলক কোনটি?", ["–OH", "–CHO", "–COOH", ">C=O"], 1], ["ডিনেচার্ড স্পিরিট প্রস্তুতিতে ইথানলের সাথে কোন বিষাক্ত পদার্থ মেশানো হয়?", ["অ্যাসিটিক অ্যাসিড", "মিথানল", "ক্লোরোফর্ম", "ইথিন"], 1], ["PVC (পলিভিনাইল ক্লোরাইড)-এর মনোমার কোনটি?", ["ইথিলিন", "ভিনাইল ক্লোরাইড", "টেট্রাফ্লুরোইথিলিন", "প্রোপিলিন"], 1]];
+let current = 0, score = 0, locked = false;
+const $ = id => document.getElementById(id);
+function renderQuestion(){
+  locked = false;
+  const q = questions[current];
+  $('questionArea').style.display = 'block';
+  $('result').classList.remove('show');
+  $('qno').textContent = `QUESTION ${String(current+1).padStart(2,'0')}`;
+  $('question').textContent = q[0];
+  $('progressText').textContent = `Question ${current+1} / ${questions.length}`;
+  $('liveScore').textContent = score;
+  $('progressBar').style.width = `${current/questions.length*100}%`;
+  $('feedback').className = 'feedback';
+  $('feedback').textContent = '';
+  $('nextBtn').disabled = true;
+  $('nextBtn').textContent = current === questions.length-1 ? 'ফলাফল দেখুন →' : 'পরবর্তী প্রশ্ন →';
+  const letters = ['A','B','C','D'];
+  $('options').innerHTML = '';
+  q[1].forEach((option,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span></span>`;
+    btn.querySelector('span:last-child').textContent = option;
+    btn.addEventListener('click',()=>choose(i));
+    $('options').appendChild(btn);
+  });
+}
+function choose(index){
+  if(locked) return;
+  locked = true;
+  const q = questions[current], buttons = [...$('options').children];
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i === q[2]) b.classList.add('correct');
+    if(i === index && index !== q[2]) b.classList.add('wrong');
+  });
+  const fb = $('feedback');
+  if(index === q[2]){
+    score++;
+    fb.textContent = '✓ সঠিক উত্তর! খুব ভালো।';
+    fb.className = 'feedback show good';
+  }else{
+    fb.textContent = `✕ সঠিক উত্তর: ${['A','B','C','D'][q[2]]}. ${q[1][q[2]]}`;
+    fb.className = 'feedback show bad';
+  }
+  $('liveScore').textContent = score;
+  $('nextBtn').disabled = false;
+}
+function finish(){
+  $('questionArea').style.display = 'none';
+  $('progressBar').style.width = '100%';
+  const key = 'sca_science_quiz_attempts';
+  let attempts = Number(localStorage.getItem(key) || 0) + 1;
+  localStorage.setItem(key, String(attempts));
+  $('finalScore').textContent = `${score} / ${questions.length}`;
+  $('examNumber').textContent = String(attempts);
+  const percent = score/questions.length*100;
+  $('message').textContent = percent >= 80 ? 'অসাধারণ! তোমার প্রস্তুতি খুব ভালো।' : percent >= 50 ? 'ভালো চেষ্টা! আরও একটু অনুশীলন করো।' : 'চেষ্টা চালিয়ে যাও। আবার অনুশীলন করলে আরও ভালো হবে।';
+  $('result').classList.add('show');
+  $('progressText').textContent = 'পরীক্ষা শেষ';
+}
+$('nextBtn').addEventListener('click',()=>{
+  if(!locked) return;
+  if(current === questions.length-1) finish();
+  else {current++;renderQuestion();}
+});
+$('restartBtn').addEventListener('click',()=>{
+  current=0;score=0;renderQuestion();
+});
+renderQuestion();
+</script>
+</body>
+</html>

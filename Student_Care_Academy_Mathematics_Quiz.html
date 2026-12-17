@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | Mathematics Quiz</title>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']]},
+  options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--navy:#081b49;--blue:#123b8a;--gold:#ffd45a;--paper:#f4f7ff;--green:#13834b;--red:#c52d3a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#244b91 0,#081638 62%,#050d22 100%);font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;color:#14213d;min-height:100vh;padding:16px}
+.wrapper{max-width:850px;margin:0 auto}
+header{text-align:center;color:white;padding:18px 10px 22px}
+.brand{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:.3px;text-shadow:0 0 8px #7db8ff,0 0 18px #2f78ff;animation:glow 1.8s ease-in-out infinite alternate}
+.teacher{font-size:17px;font-weight:800;margin-top:7px;color:#ffe28a;animation:rise 2.2s ease-in-out infinite alternate}
+@keyframes glow{from{transform:scale(1);text-shadow:0 0 7px #7db8ff,0 0 14px #2f78ff}to{transform:scale(1.025);text-shadow:0 0 13px #fff,0 0 25px #4b9dff}}
+@keyframes rise{from{opacity:.75}to{opacity:1}}
+.panel{background:var(--paper);border:3px solid var(--gold);border-radius:22px;box-shadow:0 14px 35px #0008;overflow:hidden}
+.topbar{background:linear-gradient(100deg,#10265c,#1d4d9d);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stat{font-weight:800;font-size:16px}.stat strong{color:#ffe27a;font-size:21px;margin-left:5px}
+.progress-wrap{height:8px;background:#d9e2f5}.progress{height:100%;width:0;background:linear-gradient(90deg,#ffcf45,#f59e0b);transition:width .3s}
+.content{padding:clamp(17px,4vw,30px)}
+.qmeta{color:#31518c;font-weight:800;font-size:15px;margin-bottom:12px}
+.question{font-size:clamp(18px,3.7vw,22px);font-weight:800;line-height:1.75;margin:0 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:#fff;border:2px solid #c9d5eb;border-radius:13px;padding:13px 15px;text-align:left;font-size:17px;font-weight:700;line-height:1.6;color:#17294e;cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){border-color:#255bb2;background:#eef4ff;transform:translateY(-1px)}
+.option.selected{border-color:#1c58b7;background:#e4efff}
+.option.correct{border-color:var(--green);background:#e2f7eb;color:#075b30}
+.option.wrong{border-color:var(--red);background:#ffeaec;color:#8d1721}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:12px;font-weight:800;line-height:1.65}
+.feedback.show{display:block}.feedback.good{background:#e2f7eb;color:#075b30}.feedback.bad{background:#ffeaec;color:#8d1721}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{background:linear-gradient(100deg,#123b8a,#2864c0);color:#fff;border:0;border-radius:30px;padding:13px 27px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 12px #163c8050}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center;padding:30px 18px}
+.result h2{color:#123b8a;font-size:30px;margin:4px 0 12px}
+.score{font-size:clamp(32px,8vw,52px);font-weight:900;color:#123b8a;margin:15px}
+.result p{font-size:18px;font-weight:700}
+.result .primary{margin-top:15px}
+.note{text-align:center;color:#dbe7ff;font-size:13px;margin:14px 0}
+@media(max-width:600px){body{padding:9px}.options{grid-template-columns:1fr}.topbar{padding:12px 14px}.option{font-size:16px}.content{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="teacher">Teacher:- Tapan Mandal</div>
+</header>
+<main class="panel">
+  <div class="topbar">
+    <div class="stat">Score <strong id="score">0</strong></div>
+    <div class="stat">Exam <strong id="attempts">0</strong></div>
+    <div class="stat">Question <strong><span id="current">1</span>/30</strong></div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <section class="content" id="quiz">
+    <div class="qmeta" id="qmeta">Question 1</div>
+    <p class="question" id="question"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><button class="primary" id="next" disabled>পরের প্রশ্ন</button></div>
+  </section>
+  <section class="result" id="result">
+    <h2>পরীক্ষা সম্পূর্ণ!</h2>
+    <div class="score" id="finalScore">0 / 30</div>
+    <p id="resultText"></p>
+    <p>আপনার মোট পরীক্ষার সংখ্যা: <strong id="finalAttempts">0</strong></p>
+    <button class="primary" id="restart">আবার পরীক্ষা দিন</button>
+  </section>
+</main>
+<div class="note">প্রতিটি প্রশ্নের উত্তর নির্বাচন করে “পরের প্রশ্ন” চাপুন। কোনো Timer নেই।</div>
+</div>
+<script>
+const questions = [
+{q:"বার্ষিক সরল সুদের হার কত হলে কোনো টাকা 10 বছরে সুদে-আসলে 3 গুণ হবে?",o:["10%","15%","20%","25%"],a:2},
+{q:"x টাকার সরল সুদ y টাকা এবং y টাকার সরল সুদ z টাকা (সময় ও বার্ষিক সরল সুদের হার উভয় ক্ষেত্রেই সমান)। নিচের কোন সম্পর্কটি সঠিক?",o:["\\(x^2=yz\\)","\\(y^2=xz\\)","\\(z^2=xy\\)","\\(xyz=1\\)"],a:1},
+{q:"প্রারম্ভিক আসল P, বার্ষিক চক্রবৃদ্ধি সুদের হার r% এবং সুদের পর্ব 3 মাস (ত্রৈমাসিক) হলে, n বছরে সমূল চক্রবৃদ্ধি (A) কত হবে?",o:["\\(A=P\\left(1+\\frac{r}{300}\\right)^{3n}\\)","\\(A=P\\left(1+\\frac{r}{400}\\right)^{4n}\\)","\\(A=P\\left(1+\\frac{r}{200}\\right)^{2n}\\)","\\(A=P\\left(1+\\frac{r}{100}\\right)^{4n}\\)"],a:1},
+{q:"সরল সুদের ক্ষেত্রে আসল—",o:["প্রতি বছর পরিবর্তিত হয়","প্রতি বছর একই থাকে","প্রতি বছর দ্বিগুণ হয়","কোনোটিই নয়"],a:1},
+{q:"একটি অংশীদারি ব্যবসায় দুই বন্ধুর লভ্যাংশের অনুপাত \\(\\frac{1}{4}:\\frac{1}{9}\\) হলে, তাদের মূলধনের অনুপাত কত?",o:["4 : 9","9 : 4","2 : 3","1 : 13"],a:1},
+{q:"\\(a+b=\\sqrt{15}\\) এবং \\(a-b=\\sqrt{7}\\) হলে, ab-এর মান কত?",o:["2","4","8","22"],a:0},
+{q:"\\(a:3=b:5=c:7\\) হলে, \\(\\frac{a+b+c}{b}\\)-এর মান কত?",o:["2","3","5","7"],a:1},
+{q:"যদি \\(p-q\\propto r\\), \\(q-r\\propto p\\) এবং \\(r-p\\propto q\\) হয় (যেখানে p, q, r শূন্য নয়), তবে ভেদ ধ্রুবক তিনটির সমষ্টি কত?",o:["1","-1","0","3"],a:2},
+{q:"নিচের কোনটি একটি দ্বিঘাত সমীকরণ?",o:["\\(5x-7=0\\)","\\(x^2+\\frac{1}{x}=3\\)","\\((x+2)^2-x^2=10\\)","\\(x+\\frac{5}{x}=6\\), \\(x\\ne0\\)"],a:3},
+{q:"\\((\\sqrt7+\\sqrt3)(\\sqrt7-\\sqrt3)=20-x^2\\) হলে, x-এর মান কত?",o:["4","-4","\\(\\pm4\\)","\\(\\pm2\\)"],a:2},
+{q:"দুটি এককেন্দ্রীয় বৃত্তের কেন্দ্র O। বহিঃস্থ বৃত্তের PQ জ্যা অন্তঃস্থ বৃত্তটিকে R ও S বিন্দুতে ছেদ করলে, নিচের কোনটি সঠিক?",o:["PQ = RS","PR = QS","PR = RS","কোনোটিই নয়"],a:1},
+{q:"একটি O কেন্দ্রীয় বৃত্তে \\(\\angle AOB=140^\\circ\\) (কেন্দ্রস্থ কোণ) এবং C বৃত্তের ওপর অবস্থিত একটি বিন্দু (যেখানে O ও C কেন্দ্রস্থ কোণের বিপরীত দিকে)। তবে \\(\\angle ACB\\)-এর মান কত?",o:["\\(70^\\circ\\)","\\(110^\\circ\\)","\\(140^\\circ\\)","\\(40^\\circ\\)"],a:1},
+{q:"O কেন্দ্রীয় বৃত্তে PQRS একটি বৃত্তস্থ চতুর্ভুজ এবং PQ বৃত্তের ব্যাস। যদি \\(\\angle QPS=65^\\circ\\) হয়, তবে \\(\\angle QRS\\)-এর মান কত?",o:["\\(115^\\circ\\)","\\(65^\\circ\\)","\\(90^\\circ\\)","\\(125^\\circ\\)"],a:0},
+{q:"দুটি বৃত্ত পরস্পরকে বহিঃস্থভাবে স্পর্শ করলে, তাদের সাধারণ স্পর্শকের সংখ্যা কয়টি হবে?",o:["1টি","2টি","3টি","4টি"],a:2},
+{q:"\\(\\triangle PQR\\)-এর PQ ও PR বাহুর ওপর D ও E বিন্দু এমনভাবে অবস্থিত যে \\(DE\\parallel QR\\) এবং \\(PD:DQ=2:3\\)। যদি PE = 2.4 সেমি হয়, তবে ER-এর দৈর্ঘ্য কত?",o:["3.6 সেমি","4.8 সেমি","1.6 সেমি","6 সেমি"],a:0},
+{q:"ABCD বৃত্তস্থ চতুর্ভুজের \\(\\angle B=120^\\circ\\) হলে, \\(\\angle D\\)-এর বৃত্তীয় মান কত?",o:["\\(\\frac{\\pi^c}{3}\\)","\\(\\frac{2\\pi^c}{3}\\)","\\(\\frac{\\pi^c}{6}\\)","\\(\\frac{\\pi^c}{2}\\)"],a:0},
+{q:"\\(\\operatorname{cosec}^2\\theta=2\\cot\\theta\\) হলে, \\(\\theta\\)-এর মান কত?",o:["\\(30^\\circ\\)","\\(45^\\circ\\)","\\(60^\\circ\\)","\\(90^\\circ\\)"],a:1},
+{q:"\\(\\left(1+\\tan^2\\theta\\right)\\left(1+\\frac{1}{\\operatorname{cosec}\\theta}\\right)\\left(1-\\frac{1}{\\operatorname{cosec}\\theta}\\right)\\)-এর সরলতম মান কত?",o:["0","1","2","-1"],a:1},
+{q:"\\(\\sin\\alpha=\\cos(\\beta+\\gamma)\\) হলে, \\(\\cot\\left(\\frac{\\alpha+\\beta+\\gamma}{2}\\right)\\)-এর মান কত?",o:["0","1","\\(\\frac12\\)","\\(\\sqrt3\\)"],a:1},
+{q:"একটি স্তম্ভের ছায়ার দৈর্ঘ্য তার উচ্চতার \\(\\sqrt3\\) গুণ হলে, সূর্যের উন্নতি কোণ কত?",o:["\\(30^\\circ\\)","\\(45^\\circ\\)","\\(60^\\circ\\)","\\(90^\\circ\\)"],a:0},
+{q:"একটি আয়তঘনের তিনটি সন্নিহিত তলের ক্ষেত্রফল x, y এবং z হলে, আয়তঘনটির আয়তন (V) কত হবে?",o:["\\(V=xyz\\)","\\(V=\\sqrt{xyz}\\)","\\(V=(xyz)^2\\)","\\(V=\\sqrt[3]{xyz}\\)"],a:1},
+{q:"একটি লম্ব বৃত্তাকার চোঙের ভূমির ব্যাসার্ধ 7 সেমি এবং উচ্চতা 15 সেমি হলে, চোঙটির বক্রতলের (পার্শ্বতলের) ক্ষেত্রফল কত?",o:["330 বর্গসেমি","660 বর্গসেমি","440 বর্গসেমি","770 বর্গসেমি"],a:1},
+{q:"দুটি গোলকের ব্যাসার্ধের অনুপাত 2 : 3 হলে, তাদের সমগ্রতলের ক্ষেত্রফলের অনুপাত কত?",o:["2 : 3","4 : 9","8 : 27","9 : 4"],a:1},
+{q:"একটি শঙ্কুর আয়তন V। যদি তার ব্যাসার্ধ অর্ধেক এবং উচ্চতা দ্বিগুণ করা হয়, তবে নতুন আয়তন কত হবে?",o:["\\(\\frac V2\\)","V","2V","\\(\\frac V4\\)"],a:0},
+{q:"একটি নিরেট গোলক এবং গোলকের পরিলিখিত ঘনকের (অর্থাৎ যে ঘনকের ভেতরে গোলকটি পুরোপুরি এঁটে যায়) ব্যাসার্ধ r হলে, তাদের আয়তনের অনুপাত কত?",o:["\\(\\pi:6\\)","\\(\\pi:3\\)","\\(6:\\pi\\)","1 : 6"],a:0},
+{q:"\\((5\\times1)+(5\\times2)+(5\\times3)+\\dots+(5\\times12)\\)-কে সংক্ষেপে চিহ্নের সাহায্যে প্রকাশ করলে হয়—",o:["\\(\\sum_{k=1}^{12}5k\\)","\\(\\sum_{k=1}^{10}5k\\)","\\(\\sum_{k=0}^{12}5k\\)","\\(\\sum_{k=1}^{5}12k\\)"],a:0},
+{q:"5, 7, 3, 7, 9, 5, 7, 11, 2, 7 তথ্যগুলির সংখ্যাগুরু মান কত?",o:["5","7","9","11"],a:1},
+{q:"\\(x_1,x_2,x_3,\\dots,x_n\\) তথ্যগুলির গড় \\(\\bar{x}\\) হলে, \\(x_1-5,x_2-5,x_3-5,\\dots,x_n-5\\) তথ্যগুলির গড় কত হবে?",o:["\\(\\bar{x}+5\\)","\\(\\bar{x}-5\\)","\\(5\\bar{x}\\)","\\(\\bar{x}-5n\\)"],a:1},
+{q:"যে লেখচিত্রের সাহায্যে পরিসংখ্যা বিভাজনের সংখ্যাগুরু মান পাওয়া যায়, তা হলো—",o:["ওজাইভ","আয়তলেখ","পরিসংখ্যা বহুভুজ","বৃত্তচিত্র"],a:1},
+{q:"\\(\\sum_{i=1}^{10}(x_i-6)=20\\) হলে, \\(\\bar{x}\\)-এর মান কত?",o:["6","7","8","10"],a:2}
+];
+let index=0, score=0, chosen=null, locked=false;
+let attempts=Number(localStorage.getItem('scaMathExamAttempts')||0);
+document.getElementById('attempts').textContent=attempts;
+function render(){
+  chosen=null;locked=false;
+  document.getElementById('current').textContent=index+1;
+  document.getElementById('qmeta').textContent='প্রশ্ন '+(index+1)+' / '+questions.length;
+  document.getElementById('question').innerHTML=questions[index].q;
+  const box=document.getElementById('options');box.innerHTML='';
+  questions[index].o.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='option';b.type='button';
+    b.innerHTML='<span style="color:#1d4d9d;font-weight:900;margin-right:8px">('+String.fromCharCode(97+i)+')</span> '+op;
+    b.addEventListener('click',()=>select(i,b));box.appendChild(b);
+  });
+  document.getElementById('score').textContent=score;
+  document.getElementById('progress').style.width=(index/questions.length*100)+'%';
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('next').disabled=true;
+  document.getElementById('next').textContent=index===questions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন';
+  if(window.MathJax?.typesetPromise) MathJax.typesetPromise();
+}
+function select(i,button){
+  if(locked)return;locked=true;chosen=i;
+  const correct=questions[index].a;
+  const buttons=[...document.querySelectorAll('.option')];
+  buttons.forEach((b,j)=>{b.disabled=true;if(j===correct)b.classList.add('correct');if(j===i&&i!==correct)b.classList.add('wrong')});
+  const fb=document.getElementById('feedback');fb.classList.add('show');
+  if(i===correct){score++;fb.classList.add('good');fb.textContent='সঠিক উত্তর!';}
+  else{fb.classList.add('bad');fb.textContent='ভুল উত্তর। সঠিক উত্তর: ('+String.fromCharCode(97+correct)+') '+questions[index].o[correct];}
+  document.getElementById('score').textContent=score;
+  document.getElementById('next').disabled=false;
+  if(window.MathJax?.typesetPromise)MathJax.typesetPromise();
+}
+document.getElementById('next').addEventListener('click',()=>{
+  if(!locked)return;
+  index++;
+  if(index<questions.length)render();else finish();
+});
+function finish(){
+  attempts++;localStorage.setItem('scaMathExamAttempts',String(attempts));
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('progress').style.width='100%';
+  document.getElementById('finalScore').textContent=score+' / '+questions.length;
+  document.getElementById('resultText').textContent='আপনি '+questions.length+'টির মধ্যে '+score+'টি সঠিক উত্তর দিয়েছেন।';
+  document.getElementById('finalAttempts').textContent=attempts;
+  document.getElementById('attempts').textContent=attempts;
+}
+document.getElementById('restart').addEventListener('click',()=>{
+  index=0;score=0;document.getElementById('quiz').style.display='block';
+  document.getElementById('result').style.display='none';render();
+});
+render();
+</script>
+</body>
+</html>

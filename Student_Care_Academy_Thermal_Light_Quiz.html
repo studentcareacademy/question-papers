@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | Interactive Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(135deg,#071a36,#102d56 55%,#071a36);font-family:'Noto Sans Bengali',sans-serif;color:#172033;min-height:100vh;padding:18px}
+  .wrap{max-width:850px;margin:0 auto}
+  .brand{color:#fff;text-align:center;padding:18px 10px 22px;font-weight:800;letter-spacing:.3px;line-height:1.6;text-shadow:0 0 8px #42d9ff,0 0 18px #287bff;animation:glow 2s ease-in-out infinite alternate}
+  .brand .academy{font-size:clamp(23px,5vw,36px);display:block}
+  .brand .teacher{font-size:clamp(16px,3.5vw,22px);display:block;color:#ffe58a}
+  @keyframes glow{from{filter:brightness(.9);transform:scale(1)}to{filter:brightness(1.25);transform:scale(1.012)}}
+  .quiz{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 16px 45px #0006}
+  .top{background:linear-gradient(90deg,#ffcf33,#ff9d00);padding:13px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800;color:#18233b;flex-wrap:wrap}
+  .progress{height:8px;background:#e8edf5}.bar{height:100%;width:0;background:#08a66a;transition:width .25s}
+  .content{padding:clamp(18px,4vw,32px)}
+  .chapter{color:#d35400;font-weight:800;margin-bottom:12px;font-size:15px}
+  .qno{font-size:14px;color:#68758b;font-weight:700;margin-bottom:8px}
+  .question{font-size:clamp(18px,3.5vw,23px);font-weight:700;line-height:1.8;margin:0 0 22px;color:#111d34}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .option{border:2px solid #dce4ef;border-radius:13px;background:#f8faff;padding:13px 15px;text-align:left;font:600 17px/1.7 'Noto Sans Bengali',sans-serif;color:#19263d;cursor:pointer;transition:.18s;min-height:60px}
+  .option:hover:not(:disabled){border-color:#287bff;background:#eef5ff}
+  .option:disabled{cursor:default;opacity:1}
+  .option.correct{border-color:#159957;background:#e5f8ee;color:#08643a}
+  .option.wrong{border-color:#e34b4b;background:#fff0f0;color:#a51e1e}
+  .feedback{margin-top:18px;padding:14px 16px;border-radius:12px;font-weight:700;line-height:1.7;display:none}
+  .feedback.show{display:block}.feedback.good{background:#e5f8ee;color:#08643a}.feedback.bad{background:#fff0f0;color:#a51e1e}
+  .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .hint{font-size:14px;color:#68758b}
+  .next,.restart{border:0;border-radius:11px;padding:12px 25px;background:#0d6efd;color:#fff;font:700 16px 'Noto Sans Bengali',sans-serif;cursor:pointer}
+  .next:disabled{background:#aab7c9;cursor:not-allowed}
+  .result{text-align:center;padding:35px 15px}
+  .result h2{font-size:28px;color:#102d56;margin:0 0 10px}
+  .score{font-size:clamp(27px,6vw,42px);font-weight:800;color:#07945a;margin:18px 0}
+  .result p{font-size:18px;line-height:1.8}
+  .hidden{display:none}
+  .frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.05;font-size:.92em;margin:0 .12em}
+  .frac sup{border-bottom:1.4px solid currentColor;padding:0 .18em .08em;font-size:1em}
+  .frac sub{padding:.08em .18em 0;font-size:1em}
+  .math{white-space:normal;font-family:Arial,sans-serif}
+  @media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.option{font-size:16px}.top{font-size:14px}}
+  @media print{body{background:#fff}.brand{color:#111;text-shadow:none}.quiz{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <span class="academy">Student Care Academy</span>
+    <span class="teacher">Teacher:-Tapan Mandal</span>
+  </header>
+  <main class="quiz">
+    <div class="top"><span id="progressText">Question 1 / 34</span><span id="scoreText">Score: 0</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <section class="content" id="quizContent">
+      <div class="chapter" id="chapter"></div>
+      <div class="qno" id="qno"></div>
+      <h1 class="question" id="question"></h1>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="controls"><span class="hint" id="hint">সঠিক উত্তরটি নির্বাচন করুন</span><button class="next" id="next" disabled>পরের প্রশ্ন →</button></div>
+    </section>
+    <section class="result hidden" id="result">
+      <h2>পরীক্ষা সম্পূর্ণ!</h2>
+      <p id="attemptLine"></p>
+      <div class="score" id="finalScore"></div>
+      <p id="message"></p>
+      <button class="restart" id="restart">আবার পরীক্ষা দিন</button>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+{c:"চতুর্থ অধ্যায়: তাপ",q:"কোনো আদর্শ গ্যাসের উষ্ণতা 0°C থেকে 1°C বৃদ্ধি করলে, স্থির চাপে তার প্রাথমিক আয়তনের কত অংশ বৃদ্ধি পায়?",o:["1/373 অংশ","1/273 অংশ","273/373 অংশ","273 অংশ"],a:1,e:"স্থির চাপে V ∝ T (কেলভিন)। তাই আয়তন বৃদ্ধি = প্রাথমিক আয়তনের 1/273 অংশ।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"দুটি ভিন্ন ধাতব দণ্ডের প্রাথমিক দৈর্ঘ্য l₁ ও l₂ এবং তাদের দৈর্ঘ্য প্রসারণ গুণাঙ্ক α₁ ও α₂। সকল উষ্ণতায় দণ্ড দুটির দৈর্ঘ্যের পার্থক্য সমান রাখতে হলে, তাদের দৈর্ঘ্যের অনুপাত (l₁/l₂) কত হবে?",o:["α₁/α₂","α₂/α₁","α₁²/α₂²","α₂²/α₁²"],a:1,e:"দৈর্ঘ্য প্রসারণের শর্ত থেকে l₁α₁ = l₂α₂; অতএব l₁/l₂ = α₂/α₁।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"কেলভিন স্কেলে কোনো ধাতুর দৈর্ঘ্য প্রসারণ গুণাঙ্ক 12 × 10⁻⁶ K⁻¹ হলে, সেলসিয়াস স্কেলে ওই ধাতুর দৈর্ঘ্য প্রসারণ গুণাঙ্ক কত হবে?",o:["12 × 10⁻⁶ °C⁻¹","(12 × 10⁻⁶ + 273) °C⁻¹","(12 × 10⁻⁶ / 273) °C⁻¹","21.6 × 10⁻⁶ °C⁻¹"],a:0,e:"কেলভিন ও সেলসিয়াস স্কেলে তাপমাত্রার ব্যবধান সমান; তাই প্রসারণ গুণাঙ্কের সংখ্যামানও সমান।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"11 × 10⁻⁶ °C⁻¹ দৈর্ঘ্য প্রসারণ গুণাঙ্কবিশিষ্ট 4 m লম্বা একটি ধাতব দণ্ডের উষ্ণতা 2°C বাড়ালে দণ্ডটির দৈর্ঘ্য কতটা বাড়বে?",o:["44 × 10⁻⁶ m","22 × 10⁻⁶ m","88 × 10⁻⁶ m","11 × 10⁻⁶ m"],a:2,e:"Δl = αlΔT = 11 × 10⁻⁶ × 4 × 2 = 88 × 10⁻⁶ m।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"কোনো কঠিন পরিবাহীর মধ্য দিয়ে তাপ প্রবাহের হার (Q/t) স্থির থাকলে, প্রবাহিত তাপ (Q) ও সময় (t)-এর লেখচিত্রটি কেমন হবে?",o:["মূলবিন্দুগামী সরলরেখা","অক্ষের সমান্তরাল সরলরেখা","অধিবৃত্ত","উপবৃত্ত"],a:0,e:"Q/t ধ্রুব হলে Q ∝ t; তাই লেখচিত্রটি মূলবিন্দুগামী সরলরেখা।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"ফারেনহাইট স্কেলে কোনো কঠিন পদার্থের দৈর্ঘ্য প্রসারণ গুণাঙ্ক αF হলে, সেলসিয়াস স্কেলে তার মান (αC) কত হবে?",o:["(5/9)αF","(9/5)αF","(4/5)αF","(9/4)αF"],a:1,e:"একক তাপমাত্রা ব্যবধানের রূপান্তর অনুযায়ী αC = (9/5)αF।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"পিতলের দৈর্ঘ্য প্রসারণ গুণাঙ্ক 19 × 10⁻⁶ °C⁻¹ হলে, এর ক্ষেত্র প্রসারণ গুণাঙ্কের মান কত?",o:["9.5 × 10⁻⁶ °C⁻¹","57 × 10⁻⁶ °C⁻¹","38 × 10⁻⁶ °C⁻¹","19 × 10⁻⁶ °C⁻¹"],a:2,e:"ক্ষেত্র প্রসারণ গুণাঙ্ক β = 2α = 38 × 10⁻⁶ °C⁻¹।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"0°C থেকে 10°C উষ্ণতায় জলকে উত্তপ্ত করলে কত ডিগ্রি উষ্ণতায় জলের ঘনত্ব সর্বোচ্চ ও আয়তন সর্বনিম্ন হবে?",o:["0°C","4°C","10°C","2°C"],a:1,e:"জলের ঘনত্ব 4°C তাপমাত্রায় সর্বাধিক এবং আয়তন সর্বনিম্ন হয়।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"শীতকালে পরিবেশের উষ্ণতা কমে গেলে পেন্ডুলাম বা দোলক ঘড়ির কী পরিবর্তন ঘটে?",o:["দোলনকাল বাড়ে ও ঘড়ি স্লো হয়","দোলনকাল কমে ও ঘড়ি ফাস্ট হয়","দোলনকাল একই থাকে","ঘড়ি বন্ধ হয়ে যায়"],a:1,e:"ঠান্ডায় দোলকের দৈর্ঘ্য কমে, ফলে দোলনকাল কমে এবং ঘড়ি দ্রুত চলে।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"যে ইস্পাতের স্কেল 20°C উষ্ণতায় সঠিক পাঠ দেয়, তাকে 10°C উষ্ণতায় (শীতকালে) ব্যবহার করলে পরিমিত দৈর্ঘ্য প্রকৃত দৈর্ঘ্যের তুলনায় কী হবে?",o:["কম হবে","বেশি হবে","সমান হবে","শূন্য হবে"],a:1,e:"ঠান্ডায় স্কেল সংকুচিত হয়; তাই একই প্রকৃত দৈর্ঘ্যের জন্য স্কেলে বেশি পাঠ পাওয়া যায়।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"নিচের কোন্ তরল পদার্থটি তাপ পরিবহণ পদ্ধতিতে দ্রুত তাপ সঞ্চালন করে?",o:["জল","কেরোসিন","পারদ","অ্যালকোহল"],a:2,e:"প্রদত্ত বিকল্পগুলির মধ্যে পারদ তাপের সবচেয়ে ভালো পরিবাহক।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"তাপীয় রোধাঙ্কের মান 1/K হলে, K-কে কী বলা হয়?",o:["তাপীয় রোধ","তাপ পরিবাহিতাঙ্ক","আপেক্ষিক তাপ","প্রসারণ গুণাঙ্ক"],a:1,e:"K হলো তাপ পরিবাহিতাঙ্ক।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"কোনো ধাতুর ক্ষেত্র প্রসারণ গুণাঙ্ক (β) ও আয়তন প্রসারণ গুণাঙ্কের (γ) অনুপাত কত?",o:["1 : 2","2 : 3","3 : 2","1 : 3"],a:1,e:"সমদিকী কঠিনের ক্ষেত্রে β = 2α এবং γ = 3α; তাই β : γ = 2 : 3।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"থার্মোস্ট্যাট বা স্বয়ংক্রিয় উষ্ণতা নিয়ন্ত্রক যন্ত্রে (যেমন—বৈদ্যুতিক ইস্ত্রি) নিচের কোন্‌টি ব্যবহৃত হয়?",o:["ইনভার দণ্ড","দ্বিধাতব পাত","কাচের স্ল্যাব","প্রিজম"],a:1,e:"দ্বিধাতব পাতের অসম প্রসারণের নীতিতে থার্মোস্ট্যাট কাজ করে।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"লোহা ও নিকেলের সংকর ধাতু 'ইনভার'-এর বিশেষ বৈশিষ্ট্য কী?",o:["এর তাপীয় প্রসারণ সবচেয়ে বেশি","এর তাপীয় প্রসারণ প্রায় শূন্য বা নগণ্য","এটি তাপের কুপরিবাহী","এটি গ্যাসীয় পদার্থ"],a:1,e:"ইনভারের তাপীয় প্রসারণ অত্যন্ত কম বা প্রায় নগণ্য।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"শূন্যস্থানে কোনো মাধ্যম না থাকায় তার তাপীয় রোধের মান কত হয়?",o:["শূন্য","এক","অসীম","ঋণাত্মক"],a:2,e:"শূন্যস্থানে তাপ পরিবহণের জন্য মাধ্যম নেই; তাই তাপীয় রোধ অসীম ধরা হয়।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"তড়িৎ পরিবাহিতা অত্যন্ত কম কিন্তু তাপ পরিবাহিতা অত্যন্ত বেশি—এমন একটি অধাতব পদার্থ হল—",o:["তামা","পারদ","হীরা","কাচ"],a:2,e:"হীরা তড়িৎ অপরিবাহী হলেও তাপের অত্যন্ত ভালো পরিবাহক।"},
+{c:"চতুর্থ অধ্যায়: তাপ",q:"পিতল ও লোহার তৈরি একটি দ্বিধাতব পাতকে উত্তপ্ত করলে বাঁকের বাইরের দিকে কোন্ ধাতুর পাত থাকবে?",o:["লোহা","পিতল","উভয়ই সমান থাকবে","কোনোটিই নয়"],a:1,e:"পিতলের প্রসারণ লোহার চেয়ে বেশি; তাই উত্তপ্ত করলে পিতল বাইরের দিকে থাকে।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"কোনো অবতল দর্পণের মুখ্য ফোকাসে একটি বস্তু রাখলে তার প্রতিবিম্ব কোথায় গঠিত হবে?",o:["বক্রতা কেন্দ্রে","মেরু ও ফোকাসের মধ্যে","অসীম দূরত্বে","ফোকাসে"],a:2,e:"মুখ্য ফোকাসে বস্তু রাখলে প্রতিফলিত রশ্মিগুলি সমান্তরাল হয় এবং অসীমে মিলিত হয়েছে বলে ধরা হয়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"অবতল দর্পণের সামনে কোথায় বস্তু রাখলে বস্তুর চেয়ে বড়ো, অসদ ও সমশীর্ষ প্রতিবিম্ব তৈরি হয়?",o:["ফোকাসে","বক্রতা কেন্দ্রে","মেরু ও মুখ্য ফোকাসের মধ্যে","অসীমে"],a:2,e:"বস্তু মেরু ও মুখ্য ফোকাসের মধ্যে থাকলে প্রতিবিম্ব অসদ, সমশীর্ষ ও বিবর্ধিত হয়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"একটি অবতল দর্পণের ফোকাস দৈর্ঘ্য 10 cm হলে, তার বক্রতা ব্যাসার্ধ কত হবে?",o:["5 cm","10 cm","20 cm","40 cm"],a:2,e:"বক্রতা ব্যাসার্ধ R = 2f = 20 cm।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"কোনো বস্তু ও তার সদ, অবশীর্ষ ও সমান আকারের প্রতিবিম্বের মধ্যবর্তী দূরত্ব কত হবে যখন বস্তুটি উত্তল লেন্সের 2f দূরত্বে থাকে?",o:["2f","4f","f","0"],a:1,e:"বস্তু 2f-এ থাকলে প্রতিবিম্বও অপর পাশে 2f-এ গঠিত হয়; দূরত্ব 2f + 2f = 4f।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"একটি বিবর্ধক কাচের রৈখিক বিবর্ধন 4 এবং বস্তুর দূরত্ব 0.1 m হলে, প্রতিবিম্বের দূরত্ব কত হবে?",o:["0.025 m","0.4 m","4 m","0.2 m"],a:1,e:"রৈখিক বিবর্ধন = প্রতিবিম্বের দূরত্ব / বস্তুর দূরত্ব। তাই v = 4 × 0.1 = 0.4 m।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"সবুজ পাতার ওপর লাল আলো ফেললে পাতাটিকে কেমন দেখাবে?",o:["সবুজ","লাল","হলুদ","কালো"],a:3,e:"সবুজ পাতা লাল আলো প্রতিফলিত করতে পারে না; আলো শোষণ করায় কালো দেখায়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"প্রিজমের মধ্য দিয়ে সাদা আলো প্রতিসৃত হলে কোন্ বর্ণের আলোর গতিবেগ কাচের মধ্যে সবচেয়ে কম হয়?",o:["লাল","হলুদ","নীল","বেগুনি"],a:3,e:"বেগুনি আলোর প্রতিসরাঙ্ক বেশি, তাই কাচে তার বেগ সবচেয়ে কম।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"মানুষের চোখের রেটিনায় কোন্ ধরনের প্রতিবিম্ব গঠিত হয়?",o:["অসদ ও সমশীর্ষ","সদ ও অবশীর্ষ","অসদ ও অবশীর্ষ","সদ ও সমশীর্ষ"],a:1,e:"চোখের রেটিনায় সদ ও অবশীর্ষ প্রতিবিম্ব গঠিত হয়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"যে লেন্সের ক্ষমতা +2.5 D, তার প্রকৃতি ও ফোকাস দৈর্ঘ্য কী হবে?",o:["অবতল, −40 cm","উত্তল, +40 cm","উত্তল, +25 cm","অবতল, −25 cm"],a:1,e:"f = 1/P = 1/2.5 m = 0.4 m = +40 cm। ধনাত্মক ক্ষমতা উত্তল লেন্স নির্দেশ করে।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"বায়ু সাপেক্ষে কাচের প্রতিসরাঙ্ক 3/2 হলে, কাচ সাপেক্ষে বায়ুর প্রতিসরাঙ্ক কত?",o:["3/2","2/3","1","1/3"],a:1,e:"আপেক্ষিক প্রতিসরাঙ্ক বিপরীত হলে মানও ব্যস্তানুপাতিক: 2/3।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"কোনো প্রিজমের প্রতিসারক কোণ 60°, আপতন কোণ 60° এবং চ্যুতিকোণ 45° হলে নির্গমন কোণের মান কত হবে?",o:["60°","30°","45°","15°"],a:2,e:"চ্যুতি δ = i + e − A। তাই e = 45° − 60° + 60° = 45°।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"বায়ু থেকে কোনো স্বচ্ছ মাধ্যমে আলোকরশ্মি 60° কোণে আপতিত হলে প্রতিফলিত ও প্রতিসৃত রশ্মি পরস্পরের ওপর লম্ব হয়। এক্ষেত্রে প্রতিসরণ কোণের মান কত?",o:["60°","45°","30°","90°"],a:2,e:"প্রতিফলন কোণ 60°। প্রতিফলিত ও প্রতিসৃত রশ্মি লম্ব হলে r = 90° − 60° = 30°।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"কাচ ও গ্লিসারিনের প্রতিসরাঙ্ক প্রায় সমান হওয়ায় গ্লিসারিনের মধ্যে কাচদণ্ড ডোবালে কী ঘটবে?",o:["কাচদণ্ডটি বড়ো দেখাবে","কাচদণ্ডটি ছোটো দেখাবে","কাচদণ্ডটি অদৃশ্য হয়ে যাবে","কাচদণ্ডটি রঙিন দেখাবে"],a:2,e:"প্রতিসরাঙ্ক প্রায় সমান হওয়ায় সীমানায় আলোর প্রতিসরণ খুব কম হয়; কাচদণ্ড প্রায় অদৃশ্য দেখায়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"আলোর বিচ্ছুরণ ঘটে না নিচের কোন্ মাধ্যমে?",o:["জল","কাচ","গ্লিসারিন","শূন্যস্থান"],a:3,e:"শূন্যস্থানে মাধ্যম নেই, তাই আলোর বিচ্ছুরণ ঘটে না।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"তড়িৎচুম্বকীয় বর্ণালির অন্তর্গত কোন্ রশ্মিটি উত্তপ্ত ভূপৃষ্ঠ থেকে বিকিরিত হয়?",o:["অতিবেগুনি রশ্মি","অবলোহিত রশ্মি","γ-রশ্মি","X-রশ্মি"],a:1,e:"উত্তপ্ত ভূপৃষ্ঠ থেকে প্রধানত অবলোহিত রশ্মি বিকিরিত হয়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"যে তড়িৎচুম্বকীয় তরঙ্গের কম্পাঙ্ক সর্বাধিক, তার ব্যবহারিক প্রয়োগ হল—",o:["কুয়াশায় গাড়ি চালানো","ক্যানসার কোশ ধ্বংস করা","হাড়ের ছবি তোলা","রাতের বেলায় ছবি তোলা"],a:1,e:"প্রদত্ত বিকল্পগুলির মধ্যে সর্বাধিক কম্পাঙ্কের γ-রশ্মি ক্যানসার কোশ ধ্বংসে ব্যবহৃত হয়।"},
+{c:"পঞ্চম অধ্যায়: আলো",q:"বিপদ সংকেত হিসেবে লাল আলো ব্যবহার করা হয়, কারণ র‍্যালের সূত্রানুযায়ী লাল আলোর—",o:["তরঙ্গদৈর্ঘ্য কম ও বিক্ষেপণ বেশি","তরঙ্গদৈর্ঘ্য বেশি ও বিক্ষেপণ কম","বেগ সবচেয়ে কম","প্রতিসরাঙ্ক সবচেয়ে বেশি"],a:1,e:"লাল আলোর তরঙ্গদৈর্ঘ্য বেশি বলে বায়ুতে এর বিক্ষেপণ তুলনামূলক কম হয়।"}
+];
+
+let index=0, score=0, answered=false;
+const attemptKey='sca_thermal_light_quiz_attempts';
+let attempts=Number(localStorage.getItem(attemptKey)||0)+1;
+const $=id=>document.getElementById(id);
+function fractionize(s){
+  return s.replace(/\b(\d+)\/(\d+)\b/g,'<span class="frac"><sup>$1</sup><sub>$2</sub></span>');
+}
+function render(){
+  answered=false;
+  const item=questions[index];
+  $('chapter').textContent=item.c;
+  $('qno').textContent='প্রশ্ন '+(index+1);
+  $('question').innerHTML=fractionize(item.q);
+  $('progressText').textContent='Question '+(index+1)+' / '+questions.length;
+  $('scoreText').textContent='Score: '+score;
+  $('bar').style.width=(index/questions.length*100)+'%';
+  $('feedback').className='feedback';
+  $('feedback').textContent='';
+  $('hint').textContent='সঠিক উত্তরটি নির্বাচন করুন';
+  $('next').disabled=true;
+  $('next').textContent=index===questions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন →';
+  $('options').innerHTML='';
+  item.o.forEach((choice,i)=>{
+    const b=document.createElement('button');
+    b.className='option';
+    b.innerHTML='<strong>('+String.fromCharCode(97+i)+')</strong> '+fractionize(choice);
+    b.addEventListener('click',()=>choose(i));
+    $('options').appendChild(b);
+  });
+}
+function choose(choice){
+  if(answered)return;
+  answered=true;
+  const item=questions[index], buttons=[...$('options').children];
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===item.a)b.classList.add('correct');
+    if(i===choice && choice!==item.a)b.classList.add('wrong');
+  });
+  const good=choice===item.a;
+  if(good)score++;
+  $('scoreText').textContent='Score: '+score;
+  const f=$('feedback');
+  f.className='feedback show '+(good?'good':'bad');
+  f.innerHTML=(good?'✓ সঠিক উত্তর! ':'✗ ভুল উত্তর। সঠিক উত্তর: ')+
+    '<strong>('+String.fromCharCode(97+item.a)+') '+fractionize(item.o[item.a])+'</strong><br>'+item.e;
+  $('hint').textContent=good?'চমৎকার!':'ব্যাখ্যাটি দেখে নিন।';
+  $('next').disabled=false;
+}
+function finish(){
+  $('quizContent').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  $('bar').style.width='100%';
+  $('progressText').textContent='পরীক্ষা সম্পূর্ণ';
+  $('scoreText').textContent='Score: '+score+' / '+questions.length+'  |  '+attempts;
+  $('attemptLine').textContent='Exam No. '+attempts;
+  $('finalScore').textContent=score+' / '+questions.length;
+  const pct=score/questions.length*100;
+  $('message').textContent=pct>=90?'অসাধারণ ফলাফল! তোমার প্রস্তুতি খুব ভালো।':pct>=70?'খুব ভালো! আরও একটু অনুশীলন করো।':pct>=40?'ভালো চেষ্টা। ভুল হওয়া প্রশ্নগুলো আবার দেখে নাও।':'আরও অনুশীলন করো। তুমি নিশ্চয়ই উন্নতি করবে।';
+  localStorage.setItem(attemptKey,String(attempts));
+}
+$('next').addEventListener('click',()=>{
+  if(!answered)return;
+  if(index===questions.length-1){finish();return;}
+  index++;render();
+});
+$('restart').addEventListener('click',()=>{
+  attempts++;
+  index=0;score=0;
+  $('result').classList.add('hidden');
+  $('quizContent').classList.remove('hidden');
+  render();
+});
+render();
+</script>
+</body>
+</html>

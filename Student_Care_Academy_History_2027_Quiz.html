@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | মাধ্যমিক ইতিহাস 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b45;--blue:#2346a0;--gold:#ffd45a;--ink:#17213d;--muted:#68738d;--green:#138653;--red:#d83a4b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#e6edff 0,#f5f7fc 48%,#e9eef8 100%);font-family:'Hind Siliguri',sans-serif;color:var(--ink);padding:18px}
+.wrapper{max-width:850px;margin:0 auto}
+header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:24px 16px 22px;border-radius:22px;background:linear-gradient(125deg,#111b48,#203e91 55%,#392b7d);box-shadow:0 12px 28px #14285b30}
+header:before,header:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff24;border-radius:50%;animation:orbit 9s linear infinite}
+header:before{left:-65px;top:-95px}header:after{right:-70px;bottom:-115px;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg) scale(1.12)}}
+.brand{font-size:clamp(23px,5vw,35px);font-weight:800;letter-spacing:.2px;text-shadow:0 2px 12px #0005;animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #fff6,0 2px 8px #0004}to{text-shadow:0 0 17px #ffe58b,0 2px 10px #0005}}
+.sub{font-size:clamp(16px,3.4vw,21px);font-weight:600;color:#ffe18a;margin-top:5px}
+.tag{display:inline-block;margin-top:12px;padding:4px 15px;border:1px solid #ffffff55;border-radius:30px;font-size:13px;color:#eaf0ff}
+.panel{background:#fff;border:1px solid #e3e8f2;border-radius:20px;margin-top:18px;padding:clamp(17px,4vw,28px);box-shadow:0 8px 25px #15264b0c}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.pill{background:#eef2ff;color:#243f91;padding:7px 13px;border-radius:30px;font-weight:700;font-size:14px}
+.progress{height:8px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:12px 0 22px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3869d8,#9b65db);transition:width .35s}
+.question{font-size:clamp(19px,4vw,24px);font-weight:700;line-height:1.55;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.option{width:100%;text-align:left;border:2px solid #e1e7f1;background:#fbfcff;color:#1b294a;border-radius:13px;padding:13px 15px;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;transition:.18s;display:flex;gap:11px;align-items:flex-start}
+.option:hover:not(:disabled){border-color:#718fe0;background:#f2f5ff;transform:translateY(-1px)}
+.option .letter{flex:0 0 29px;height:29px;border-radius:50%;background:#e9efff;color:#27489f;display:grid;place-items:center;font-size:15px;font-weight:800}
+.option.correct{border-color:#15945c;background:#eaf8f1;color:#075c38}
+.option.correct .letter{background:#15945c;color:white}
+.option.wrong{border-color:#d94b5b;background:#fff0f1;color:#9d1d2b}
+.option.wrong .letter{background:#d94b5b;color:white}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:16px;padding:12px 15px;border-radius:12px;font-weight:600;font-size:16px}
+.feedback.show{display:block}.feedback.good{background:#eaf8f1;color:#08613b}.feedback.bad{background:#fff0f1;color:#9d1d2b}
+.actions{display:flex;justify-content:flex-end;margin-top:18px}
+button.primary{border:0;background:linear-gradient(110deg,#244cae,#593b9d);color:white;padding:12px 25px;border-radius:12px;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 5px 13px #294b9b35}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center}
+.result h2{font-size:29px;color:#1d367d;margin:0 0 8px}
+.score{font-size:clamp(42px,10vw,64px);font-weight:800;color:#173d9b;line-height:1.2;margin:14px 0}
+.score small{font-size:20px;color:#68738d}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{background:#f1f4fb;border-radius:13px;padding:12px 20px;min-width:120px}
+.stat b{display:block;font-size:24px;color:#233f91}
+.stat span{font-size:14px;color:#64708a}
+.message{font-size:18px;font-weight:600;margin:12px 0 22px}
+.hidden{display:none!important}
+footer{text-align:center;color:#7b8499;font-size:13px;padding:17px 0 5px}
+@media(max-width:520px){body{padding:10px}.panel{border-radius:16px}.option{font-size:16px;padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="sub">মাধ্যমিক ইতিহাস 2027</div>
+  <div class="tag">অধ্যায়ভিত্তিক অনুশীলনী পরীক্ষা</div>
+</header>
+
+<main id="quiz" class="panel">
+  <div class="topline">
+    <span class="pill" id="qNumber">প্রশ্ন 1 / 35</span>
+    <span class="pill">স্কোর: <span id="liveScore">0</span></span>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+  <h2 class="question" id="question"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="next" disabled>পরের প্রশ্ন →</button></div>
+</main>
+
+<section id="result" class="panel result hidden">
+  <h2>পরীক্ষা সম্পূর্ণ!</h2>
+  <p>তোমার প্রাপ্ত নম্বর</p>
+  <div class="score"><span id="finalScore">0</span><small> / 35</small></div>
+  <div class="stats">
+    <div class="stat"><b id="attemptCount">1</b><span>পরীক্ষা দেওয়ার সংখ্যা</span></div>
+    <div class="stat"><b id="correctCount">0</b><span>সঠিক উত্তর</span></div>
+    <div class="stat"><b id="wrongCount">0</b><span>ভুল উত্তর</span></div>
+  </div>
+  <div class="message" id="remark"></div>
+  <button class="primary" id="restart">আবার পরীক্ষা দাও ↻</button>
+</section>
+<footer>Student Care Academy • নিজের প্রস্তুতি যাচাই করো</footer>
+</div>
+<script>
+const questions = [
+{q:"প্রথাগত রাজদরবারি ইতিহাসের পরিবর্তে সাধারণ মানুষের দৈনন্দিন জীবন ও সংস্কৃতিকে ইতিহাসের কেন্দ্রে আনার প্রবণতাকে কী বলা হয়?",o:["রাজনৈতিক ইতিহাস","সামরিক ইতিহাস","নতুন সামাজিক ইতিহাস","অর্থনৈতিক ইতিহাস"],a:2},
+{q:"রণজিৎ গুহের নেতৃত্বে ১৯৮০-এর দশকে শুরু হওয়া 'সাব-অলটার্ন স্টাডিজ' মূলত কোন শ্রেণির কণ্ঠস্বর তুলে ধরে?",o:["অভিজাত ও জমিদার শ্রেণি","ঔপনিবেশিক শাসকগোষ্ঠী","শোষিত, প্রান্তিক ও নিম্নবর্গীয় মানুষ","মধ্যবিত্ত বুদ্ধিজীবী"],a:2},
+{q:"নিচের কোন ঐতিহাসিক জুটি 'অ্যানালস্ স্কুল'-এর (ফ্রান্স) প্রতিষ্ঠার সঙ্গে যুক্ত ছিলেন?",o:["মার্ক ব্লখ ও লুসিয়েন ফেভর","যদুনাথ সরকার ও সুরেন্দ্রনাথ সেন","ই বি হ্যাভেল ও পার্সি ব্রাউন","রিচার্ড ইভানস ও জন কিগান"],a:0},
+{q:"১৯১১ খ্রিস্টাব্দে মোহনবাগানের আই.এফ.এ শিল্ড জয়কে কেন শুধুমাত্র খেলার জয় হিসেবে দেখা হয় না?",o:["এটি ছিল প্রথম আন্তর্জাতিক টুর্নামেন্ট","এটি খালি পায়ে ইউরোপীয় শাসকশ্রেণির বিরুদ্ধে বাঙালির জাতীয়তাবাদী জয়ের প্রতীক ছিল","এই জয়ের ফলে ব্রিটিশরা ভারত ছেড়েছিল","এটিই ছিল ভারতের প্রথম ফুটবল ক্লাব"],a:1},
+{q:"নেভিল কার্ডাস তাঁর 'The Spirit of the Game' গ্রন্থে মূলত কোন খেলার নান্দনিক ও সামাজিক দিক তুলে ধরেছেন?",o:["ফুটবল","হকি","ক্রিকেট","টেনিস"],a:2},
+{q:"'খাদ্যাভ্যাসের ইতিহাস' পাঠের মাধ্যমে নিচের কোন বিষয়টি সরাসরি জানা যায়?",o:["কেবল রাজাদের যুদ্ধের কৌশল","কোনো অঞ্চলের জলবায়ু, কৃষি উৎপাদন ও সাংস্কৃতিক মেলবন্ধন","প্রাচীন অস্ত্রশস্ত্রের নির্মাণশৈলী","বিচারব্যবস্থার বিবর্তন"],a:1},
+{q:"কে. টি. আচার্য (K. T. Achaya) কোন বিষয়টির ইতিহাসচর্চায় বিশেষজ্ঞ হিসেবে পরিচিত?",o:["ভারতের রেলপথ","ভারতীয় খাদ্যাভ্যাস ও খাদ্যশিল্প","ভারতের সামরিক ব্যবস্থা","ভারতের চলচ্চিত্র"],a:1},
+{q:"উনিশ শতকে বাংলার ঠাকুরবাড়ির মহিলাদের মধ্যে যিনি শাড়ি পরার আধুনিক রীতি (ব্রাহ্মিকা শাড়ি) প্রচলন করেছিলেন, তিনি হলেন—",o:["সরলাদেবী চৌধুরানী","জ্ঞানদানন্দিনী দেবী","স্বর্ণকুমারী দেবী","কাদম্বিনী দেবী"],a:1},
+{q:"পাশ্চাত্য ও প্রাচ্য নৃত্যশৈলীর ফিউশন ঘটিয়ে যিনি আধুনিক ভারতীয় নৃত্যধারার পথপ্রদর্শক হয়ে উঠেছিলেন, তিনি হলেন—",o:["পণ্ডিত রবিশঙ্কর","উদয়শঙ্কর","সত্যজিৎ রায়","দাদাসাহেব ফালকে"],a:1},
+{q:"ভারতের প্রথম নির্বাক পূর্ণদৈর্ঘ্যের চলচ্চিত্র 'রাজা হরিশ্চন্দ্র' (১৯১৩) কোন পরিচালকের অমর সৃষ্টি?",o:["হীরালাল সেন","দাদাসাহেব ফালকে","প্রমথেশ বড়ুয়া","মৃণাল সেন"],a:1},
+{q:"বাংলায় চলচ্চিত্র প্রদর্শন ও নির্মাণের আদিপুরুষ হিসেবে যাঁকে স্মরণ করা হয়, তিনি হলেন—",o:["রবীন্দ্রনাথ ঠাকুর","হীরালাল সেন","উত্তমকুমার","ঋত্বিক ঘটক"],a:1},
+{q:"লুমিয়ের ভ্রাতৃদ্বয়ের হাত ধরে ১৮৯৫ খ্রিস্টাব্দে প্রথম চলচ্চিত্রের যাত্রা কোন দেশে শুরু হয়েছিল?",o:["ইংল্যান্ড","আমেরিকা","ফ্রান্স","জার্মানি"],a:2},
+{q:"নিচের কোনটি কলকাতার 'ঔপনিবেশিক স্থাপত্য'-এর উদাহরণ নয়?",o:["ভিক্টোরিয়া মেমোরিয়াল","রাইটার্স বিল্ডিং","ফোর্ট উইলিয়াম","দক্ষিণেশ্বর কালীবাড়ি"],a:3},
+{q:"নারায়ণী গুপ্ত এবং পি. টি. নাইয়ারের গবেষণার মূল ক্ষেত্র কোনটি?",o:["সামরিক ইতিহাস","শহরের ইতিহাস","পরিবেশের ইতিহাস","খেলার ইতিহাস"],a:1},
+{q:"স্থানীয় ইতিহাসচর্চা কীভাবে জাতীয় ইতিহাসকে সমৃদ্ধ করে?",o:["জাতীয় ইতিহাসকে অস্বীকার করে","আঞ্চলিক সংস্কৃতি, ঐতিহ্য ও জনজীবনের ক্ষুদ্র তথ্য যুক্ত করে","কেবল বিদেশিদের তথ্য সংগ্রহ করে","শুধুমাত্র রাজবংশের তালিকা তৈরি করে"],a:1},
+{q:"কুছবিহারের আঞ্চলিক ইতিহাস জানার জন্য নিচের কোন গ্রন্থটি সবচেয়ে প্রামাণ্য?",o:["নদীয়া কাহিনী","কোচবিহারের ইতিহাস","বাংলাদেশের ইতিহাস","অ্যানালস অব রুর‍্যাল বেঙ্গল"],a:1},
+{q:"জর্জ স্টিফেনসনের বাষ্পচালিত ইঞ্জিন আবিষ্কারের ফলে উনিশ শতকে ভারতে কোন ব্যবস্থার আমূল পরিবর্তন ঘটে?",o:["নৌ-পরিবহন","স্থলপথ ও রেল-যোগাযোগ ব্যবস্থা","ডাকব্যবস্থা","টেলিগ্রাফ ব্যবস্থা"],a:1},
+{q:"১৮৫৩ খ্রিস্টাব্দে বোম্বে থেকে থানে পর্যন্ত প্রথম রেলপথ চালু হওয়ার এক বছরের মধ্যেই (১৮৫৪ খ্রি.) বাংলায় কোথা থেকে কোথা পর্যন্ত রেলপথ চালু হয়?",o:["কলকাতা থেকে দার্জিলিং","হাওড়া থেকে হুগলি","শিয়ালদহ থেকে রানাঘাট","বর্ধমান থেকে আসানসোল"],a:1},
+{q:"ফোটোগ্রাফিকে ইতিহাসের একটি নির্ভরযোগ্য উপাদান বলা হয়, কারণ—",o:["এটি খুব সস্তা","এটি অতীতের কোনো মুহূর্তের অবিকল ও প্রত্যক্ষ প্রতিচ্ছবি ধরে রাখে","এটিতে কোনো রঙের ব্যবহার নেই","এটি কেবল রাজাদের ছবি তোলে"],a:1},
+{q:"নিচের কোন বৈজ্ঞানিক গ্রন্থটি আচার্য প্রফুল্লচন্দ্র রায়ের লেখা?",o:["কালাজ্বরের চিকিৎসা","এ হিস্ট্রি অব হিন্দু কেমিস্ট্রি","ওয়ান্ডার দ্যাট ওয়াজ ইন্ডিয়া","দ্য সাইলেন্ট স্প্রিং"],a:1},
+{q:"কালাজ্বরের প্রতিষেধক 'ইউরিয়া স্টিবামাইন' আবিষ্কারের সাথে কোন বাঙালি চিকিৎসকের নাম জড়িয়ে আছে?",o:["ডাঃ কাদম্বিনী গঙ্গোপাধ্যায়","ডাঃ উপেন্দ্রনাথ ব্রহ্মচারী","ডাঃ নীলরতন সরকার","ডাঃ রাধাগোবিন্দ কর"],a:1},
+{q:"পরিবেশ রক্ষার দাবিতে ভারতে গড়ে ওঠা 'চিপকো আন্দোলন'-এর অন্যতম প্রধান বৈশিষ্ট্য কী ছিল?",o:["নদীতে বাঁধ দেওয়া","গাছকে জড়িয়ে ধরে বৃক্ষচ্ছেদন রোধ করা","শহরে কারখানা স্থাপন করা","বন্যপ্রাণী শিকার করা"],a:1},
+{q:"র‍্যাচেল কারসনের 'দ্য সাইলেন্ট স্প্রিং' (The Silent Spring) গ্রন্থটি কোন বিষয়ের ওপর বিশ্বব্যাপী সচেতনতা তৈরি করেছিল?",o:["নারী মুক্তি","কীটনাশকের ক্ষতিকর প্রভাব ও পরিবেশ দূষণ","সামরিক অস্ত্র প্রতিযোগিতা","খেলার বিশ্বায়ন"],a:1},
+{q:"আধুনিক ভারতের 'নারী ইতিহাসচর্চা'য় (Women's History) কোন দিকটির ওপর বেশি জোর দেওয়া হয়?",o:["কেবল রানিদের যুদ্ধের বর্ণনা","সমাজ, পরিবার ও রাজনীতিতে নারীর অদৃশ্য অবদান ও লিঙ্গবৈষম্য","নারীদের পোশাকের দাম","শুধুমাত্র প্রাচীন কাব্যের আলোচনা"],a:1},
+{q:"ঔপনিবেশিক ভারতের সরকারি নথিপত্র সংরক্ষণের স্থানকে কী বলা হয়?",o:["জাদুঘর","গ্রন্থাগার","মহফেজখানা বা আর্কাইভস","নাট্যশালা"],a:2},
+{q:"আধুনিক ভারতের ইতিহাস রচনায় 'সরকারি নথিপত্র'-এর প্রধান সীমাবদ্ধতা কোনটি?",o:["এগুলো সহজলভ্য নয়","এগুলো কেবল ব্রিটিশ শাসকদের নিজস্ব দৃষ্টিভঙ্গি থেকে লেখা, তাই এতে সাধারণ মানুষের মতামত অনেক সময় উপেক্ষিত থাকে","এগুলো ইংরেজি ভাষায় লেখা","এগুলো কাগজে লেখা নয়"],a:1},
+{q:"'ভার্নাকুলার প্রেস অ্যাক্ট' বা দেশীয় সংবাদপত্র আইন (১৮৭৮) জারি করে লর্ড লিটন কোন বাঙালি সম্পাদকের পত্রিকার কণ্ঠরোধ করতে চেয়েছিলেন?",o:["বঙ্কিমচন্দ্র চট্টোপাধ্যায় (বঙ্গদর্শন)","দ্বারকানাথ বিদ্যাভূষণ (সোমপ্রকাশ)","হরিশ্চন্দ্র মুখোপাধ্যায় (হিন্দু প্যাট্রিয়ট)","শিশিরকুমার ঘোষ (অমৃতবাজার পত্রিকা)"],a:1},
+{q:"১৮১৮ খ্রিস্টাব্দে শ্রীরামপুর মিশন থেকে প্রকাশিত বাংলার প্রথম সাপ্তাহিক সংবাদপত্রটি কোনটি?",o:["সোমপ্রকাশ","বঙ্গদর্শন","সমাচার দর্পণ","সংবাদ প্রভাকর"],a:2},
+{q:"কোনো ঐতিহাসিক ঘটনাকে হুবহু না মেনে লেখকের নিজস্ব বিশ্বাস ও আবেগের প্রভাব পড়ার সম্ভাবনা সবচেয়ে বেশি কোন উপাদানে?",o:["সরকারি নথিপত্রে","আত্মজীবনী বা স্মৃতিকথায়","ফোটোগ্রাফিতে","প্রত্নতাত্ত্বিক নিদর্শনে"],a:1},
+{q:"স্বদেশি আন্দোলনের যুগে বাংলার নারীসমাজ ও জাতীয়তাবাদী কার্যকলাপের প্রত্যক্ষ বিবরণ পাওয়া যায় কোন স্মৃতিকথা থেকে?",o:["জীবনস্মৃতি","জীবনের ঝরাপাতা","সত্তর বৎসর","নীলদর্পণ"],a:1},
+{q:"বিংশ শতকের প্রথম দিকের ছাত্র আন্দোলন ও বিপিনচন্দ্র পালের ব্যক্তিগত জীবনের বিকাশ জানতে কোন গ্রন্থটি অপরিহার্য?",o:["জীবনের ঝরাপাতা","সত্তর বৎসর","দ্য স্টোরি অব মাই এক্সপেরিমেন্ট উইথ ট্রুথ","নদীয়া কাহিনী"],a:1},
+{q:"জওহরলাল নেহরু তাঁর কন্যা ইন্দিরাকে লেখা চিঠিগুলির মাধ্যমে মূলত কোন বিষয়টি বোঝাতে চেয়েছিলেন?",o:["কেবল পারিবারিক সম্পত্তির হিসাব","পৃথিবীর সৃষ্টি, মানবসভ্যতার বিবর্তন ও ইতিহাসের ধারা","গণিতের সূত্রাবলি","রান্নার প্রণালী"],a:1},
+{q:"দীনবন্ধু মিত্রের 'নীলদর্পণ' (১৮৬০) নাটকটিকে উনিশ শতকের বাংলার ইতিহাসের এক গুরুত্বপূর্ণ দলিল বলা হয় কেন?",o:["এটি একটি হাসির নাটক","এতে নীলকর সাহেবদের অত্যাচার ও নীলচাষিদের দুর্দশার বাস্তব চিত্র ফুটে উঠেছে","এটি সংস্কৃত ভাষায় রচিত","এতে ব্রিটিশ শাসনের প্রশংসা করা হয়েছে"],a:1},
+{q:"'অ্যানালস অব রুর‍্যাল বেঙ্গল' গ্রন্থের লেখক ডব্লু ডব্লু হান্টার মূলত কোন বিষয়টি তুলে ধরেছিলেন?",o:["কলকাতার রাজপ্রাসাদ","গ্রামীণ বাংলার আর্থসামাজিক ও প্রশাসনিক ইতিহাস","মারাঠাদের নৌ-বাহিনী","ভারতীয় চিত্রকলা"],a:1},
+{q:"নিচের কোনটি 'দৃশ্যশিল্প' (Visual Art)-এর আওতাভুক্ত নয়?",o:["চিত্রকলা","ফোটোগ্রাফি","চলচ্চিত্র","লোকসংগীত"],a:3}
+];
+let index=0,score=0,answered=false;
+const letters=["ক","খ","গ","ঘ"];
+const $=id=>document.getElementById(id);
+function render(){
+ answered=false;
+ const item=questions[index];
+ $("qNumber").textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+ $("liveScore").textContent=score;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("question").textContent=`${index+1}. ${item.q}`;
+ $("options").innerHTML="";
+ item.o.forEach((opt,i)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.type="button";
+   btn.innerHTML=`<span class="letter">${letters[i]}</span><span></span>`;
+   btn.querySelector("span:last-child").textContent=opt;
+   btn.addEventListener("click",()=>choose(i));
+   $("options").appendChild(btn);
+ });
+ $("feedback").className="feedback";
+ $("feedback").textContent="";
+ $("next").disabled=true;
+ $("next").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরের প্রশ্ন →";
+}
+function choose(choice){
+ if(answered)return;
+ answered=true;
+ const item=questions[index],buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{
+   b.disabled=true;
+   if(i===item.a)b.classList.add("correct");
+   if(i===choice&&choice!==item.a)b.classList.add("wrong");
+ });
+ const fb=$("feedback");
+ if(choice===item.a){score++;fb.className="feedback show good";fb.textContent="✓ সঠিক উত্তর!";}
+ else{fb.className="feedback show bad";fb.textContent=`✕ ভুল উত্তর। সঠিক উত্তর: (${letters[item.a]}) ${item.o[item.a]}`;}
+ $("liveScore").textContent=score;
+ $("next").disabled=false;
+}
+$("next").addEventListener("click",()=>{
+ if(!answered)return;
+ index++;
+ if(index<questions.length)render();else finish();
+});
+function finish(){
+ $("quiz").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ const attempts=Number(localStorage.getItem("sca_history_attempts")||0)+1;
+ localStorage.setItem("sca_history_attempts",String(attempts));
+ $("finalScore").textContent=score;
+ $("attemptCount").textContent=attempts;
+ $("correctCount").textContent=score;
+ $("wrongCount").textContent=questions.length-score;
+ const pct=score/questions.length*100;
+ $("remark").textContent=pct>=90?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":pct>=70?"খুব ভালো! আরও একটু অনুশীলন করো।":pct>=50?"ভালো চেষ্টা! ভুল প্রশ্নগুলো আবার দেখে নাও।":"হাল ছাড়বে না—আবার অনুশীলন করো।";
+}
+$("restart").addEventListener("click",()=>{
+ index=0;score=0;
+ $("result").classList.add("hidden");
+ $("quiz").classList.remove("hidden");
+ render();
+});
+render();
+</script>
+</body>
+</html>

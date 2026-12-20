@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক ভূগোল প্রস্তুতি 2027 | Student Care Academy</title>
+<style>
+:root{--navy:#101b4d;--blue:#2449a5;--gold:#ffc83d;--bg:#f2f5fc;--ink:#17213b;--green:#16834a;--red:#c73535}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#e9efff,#f8faff);font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;color:var(--ink);min-height:100vh;padding:18px}
+.wrap{max-width:850px;margin:auto}
+header{background:linear-gradient(120deg,#111b50,#273f91);color:#fff;text-align:center;padding:22px 14px;border-radius:20px;box-shadow:0 10px 28px #16275a33;overflow:hidden}
+.brand{font-size:clamp(20px,4vw,30px);font-weight:900;animation:glow 2s ease-in-out infinite alternate;letter-spacing:.3px}
+.teacher{font-size:17px;margin-top:7px;font-weight:700;color:#ffe28a}
+@keyframes glow{from{text-shadow:0 0 4px #fff,0 0 8px #9bbcff}to{text-shadow:0 0 8px #fff,0 0 20px #ffc83d,0 0 28px #ffc83d}}
+h1{font-size:clamp(20px,4vw,27px);margin:18px 0 12px;text-align:center;color:#17275e}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
+.stat{background:#fff;border:1px solid #dce4f7;border-radius:12px;padding:9px 16px;font-weight:800;box-shadow:0 3px 10px #17275e0c}
+.card{background:#fff;border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 28px #14275c14;border:1px solid #e0e7f6}
+.chapter{display:inline-block;background:#fff2c8;color:#704b00;border:1px solid #f3d77d;padding:6px 12px;border-radius:30px;font-size:14px;font-weight:800;margin-bottom:15px}
+.qno{color:#3155a6;font-weight:900;font-size:16px;margin-bottom:8px}
+.question{font-size:clamp(18px,3.5vw,22px);font-weight:800;line-height:1.65;margin:0 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:2px solid #dbe3f4;background:#f9fbff;border-radius:12px;padding:13px 15px;text-align:left;font-size:16px;font-family:inherit;color:#1d2b50;cursor:pointer;transition:.18s;line-height:1.5}
+.option:hover:not(:disabled){border-color:#3158b5;background:#eef3ff;transform:translateY(-1px)}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#e8f8ef;color:#075d31;font-weight:800}
+.option.wrong{border-color:var(--red);background:#fff0f0;color:#9e2020;font-weight:800}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:11px;font-weight:800;line-height:1.5}
+.feedback.show{display:block}.feedback.good{background:#e8f8ef;color:#075d31}.feedback.bad{background:#fff0f0;color:#9e2020}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{background:linear-gradient(120deg,#173477,#315ac0);color:white;border:0;border-radius:11px;padding:12px 25px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 5px 14px #18377833}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#e4eafa;border-radius:20px;overflow:hidden;margin:0 0 18px}
+.bar{height:100%;background:linear-gradient(90deg,#ffc83d,#ef9c24);width:0%;transition:width .25s}
+.result{text-align:center}
+.result .big{font-size:54px;font-weight:900;color:#2149a2;margin:10px}
+.result p{font-size:18px;line-height:1.7}
+.review{margin-top:18px;text-align:left}
+.review details{border:1px solid #e0e7f6;border-radius:10px;padding:10px 13px;margin:9px 0;background:#fafcff}
+.review summary{cursor:pointer;font-weight:800;line-height:1.5}
+.review p{font-size:15px;margin:8px 0 0}
+.hidden{display:none}
+@media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.option{padding:12px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="teacher">Teacher:-Tapan Mandal</div>
+</header>
+<h1>🔴 মাধ্যমিক ভূগোল প্রস্তুতি 2027 🔴</h1>
+<div class="stats">
+  <div class="stat">প্রশ্ন: <span id="current">1</span>/35</div>
+  <div class="stat">Score: <span id="score">0</span>/35 <span style="color:#9aa5bd">|</span> <span id="attempt">1</span></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="card" id="quiz">
+  <div class="chapter" id="chapter"></div>
+  <div class="qno" id="qno"></div>
+  <p class="question" id="question"></p>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="next" disabled>পরের প্রশ্ন →</button></div>
+</section>
+<section class="card result hidden" id="result">
+  <h2>পরীক্ষা সম্পূর্ণ!</h2>
+  <div class="big" id="finalScore">0/35</div>
+  <p id="resultText"></p>
+  <button class="primary" id="restart">আবার পরীক্ষা দিন ↻</button>
+  <div class="review" id="review"></div>
+</section>
+</div>
+<script>
+const questions = [
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"যে প্রক্রিয়ায় বিভিন্ন প্রাকৃতিক শক্তির দ্বারা ভূপৃষ্ঠের উচ্চতা বৃদ্ধি পায়, তাকে কী বলে?",o:["অবরোহণ","আরোহণ","আবহবিকার","পুঞ্জিত ক্ষয়"],a:1},
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"নদীগর্ভে অবঘর্ষ প্রক্রিয়ায় সৃষ্ট গর্তগুলিকে কী বলে?",o:["মন্থকূপ","জলপ্রপাত","ক্যানিয়ন","খাঁড়ি"],a:0},
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"পাখির পায়ের মতো আকৃতির বদ্বীপ দেখা যায় কোন নদীর মোহনায়?",o:["গঙ্গা","নীলনদ","মিসিসিপি-মিসৌরি","আমাজন"],a:2},
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"পৃথিবীর বৃহত্তম পার্বত্য হিমবাহ কোনটি?",o:["ল্যাম্বার্ট","হুবার্ড","সিয়াচেন","গঙ্গোত্রী"],a:1},
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"হিমবাহ ও পর্বতগাত্রের মধ্যে সৃষ্ট গভীর ফাটলকে কী বলে?",o:["ক্রেভাস","বার্গস্রুন্ড","সার্ক","এরিটি"],a:1},
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"মরুভূমিতে বায়ুর ক্ষয়কার্যের ফলে গঠিত ব্যাঙের ছাতার মতো ভূমিরূপকে কী বলে?",o:["ইয়ার্দাং","জিউগেন","গোর বা ইনসেলবার্জ","ইনসেলবার্জ"],a:2},
+{c:"১. বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ",q:"দুটি করির (সার্ক) মধ্যবর্তী খাড়া দেয়ালের মতো শৈলশিরাকে কী বলে?",o:["পিরামিড চূড়া","এরিটি","ঝুলন্ত উপত্যকা","রসে মতানে"],a:1},
+{c:"২. বায়ুমণ্ডল",q:"বায়ুমণ্ডলের কোন স্তরে ঝড়-বৃষ্টি, মেঘ ইত্যাদি প্রাকৃতিক ঘটনাগুলি ঘটে?",o:["স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","ট্রপোস্ফিয়ার","থার্মোস্ফিয়ার"],a:2},
+{c:"২. বায়ুমণ্ডল",q:"ওজোন গহ্বর (Ozone Hole) প্রথম কোথায় আবিষ্কৃত হয়?",o:["সুমেরু অঞ্চলে","কুমেরু অঞ্চলে","নিরক্ষীয় অঞ্চলে","মরু অঞ্চলে"],a:1},
+{c:"২. বায়ুমণ্ডল",q:"স্বাভাবিক উষ্ণতা হ্রাসের হার (Lapse Rate) প্রতি কিমিতে কত?",o:["৩.৫° সে.","৬.৪° সে.","৯.৮° সে.","১২.০° সে."],a:1},
+{c:"২. বায়ুমণ্ডল",q:"বায়ুচাপ মাপার যন্ত্রের নাম কী?",o:["হাইগ্রোমিটার","অ্যানিমোমিটার","ব্যারোমিটার","থার্মোমিটার"],a:2},
+{c:"২. বায়ুমণ্ডল",q:"'গর্জনশীল চল্লিশা' (Roaring Forties) কোন বায়ুর অপর নাম?",o:["আয়ন বায়ু","পশ্চিমা বায়ু","মেরু বায়ু","মৌসুমী বায়ু"],a:1},
+{c:"২. বায়ুমণ্ডল",q:"দিনের বেলায় সমুদ্র থেকে স্থলভাগের দিকে প্রবাহিত বায়ুকে কী বলে?",o:["স্থলবায়ু","সমুদ্রবায়ু","অ্যানাবেটিক বায়ু","ক্যাটাবেটিক বায়ু"],a:1},
+{c:"২. বায়ুমণ্ডল",q:"আপেক্ষিক আর্দ্রতা মাপার একক কী?",o:["গ্রাম/ঘনমিটার","শতাংশ (%)","মিলিবার","সেন্টিমিটার"],a:1},
+{c:"৩. বারিমণ্ডল",q:"উষ্ণ উপসাগরীয় স্রোত ও শীতল ল্যাব্রাডর স্রোতের মিলনস্থলে যে ঘন কুয়াশা সৃষ্টি হয়, তা কোথায় দেখা যায়?",o:["জাপান উপকূলে","নিউফাউন্ডল্যান্ড উপকূলে","আফ্রিকা উপকূলে","অস্ট্রেলিয়া উপকূলে"],a:1},
+{c:"৩. বারিমণ্ডল",q:"সমুদ্রস্রোত সৃষ্টির প্রধান কারণ কী?",o:["নিয়ত বায়ুপ্রবাহ","পৃথিবীর আবর্তন","লবণাক্ততা","উষ্ণতার পার্থক্য"],a:0},
+{c:"৩. বারিমণ্ডল",q:"একটি মুখ্য জোয়ার ও একটি গৌণ জোয়ারের মধ্যে সময়ের ব্যবধান কত?",o:["৬ ঘণ্টা ১৩ মিনিট","১২ ঘণ্টা ২৬ মিনিট","২৪ ঘণ্টা ৫২ মিনিট","১২ ঘণ্টা"],a:1},
+{c:"৩. বারিমণ্ডল",q:"মরা কোটাল (Neap Tide) কোন তিথিতে হয়?",o:["অমাবস্যা","পূর্ণিমা","অষ্টমী","একাদশী"],a:2},
+{c:"৩. বারিমণ্ডল",q:"পৃথিবী ও চাঁদের মধ্যে সর্বনিম্ন দূরত্বের অবস্থানকে কী বলে?",o:["অ্যাপোজি","পেরিজি","অপসূর","অনুসূর"],a:1},
+{c:"৪. বর্জ্য ব্যবস্থাপনা",q:"নিচের কোনটি জৈবভঙ্গুর (Biodegradable) বর্জ্য?",o:["প্লাস্টিক","কাঁচ","আনাজের খোসা","পলিথিন"],a:2},
+{c:"৪. বর্জ্য ব্যবস্থাপনা",q:"'ই-বর্জ্য' (E-waste) বা বৈদ্যুতিক বর্জ্যের একটি উদাহরণ হলো—",o:["ছেঁড়া কাগজ","ভাঙা মোবাইল ফোন","খাবারের অবশিষ্টাংশ","রাসায়নিক সার"],a:1},
+{c:"৪. বর্জ্য ব্যবস্থাপনা",q:"স্ক্রাবার (Scrubber) যন্ত্রটি কোন ধরনের বর্জ্য নিয়ন্ত্রণে ব্যবহৃত হয়?",o:["কঠিন বর্জ্য","তরল বর্জ্য","গ্যাসীয় বর্জ্য","তেজস্ক্রিয় বর্জ্য"],a:2},
+{c:"৪. বর্জ্য ব্যবস্থাপনা",q:"জৈব বর্জ্যকে পচিয়ে সার তৈরি করার পদ্ধতিকে কী বলে?",o:["ল্যান্ডফিল","কম্পোস্টিং","পুনর্ব্যবহার","ভস্মীকরণ"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের নবীনতম রাজ্য কোনটি?",o:["ঝাড়খণ্ড","উত্তরাখণ্ড","তেলেঙ্গানা","ছত্তিশগড়"],a:2},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"দক্ষিণ ভারতের সর্বোচ্চ শৃঙ্গের নাম কী?",o:["দোদাবেতা","আনাইমুদি","মহেন্দ্রগিরি","ধূপগড়"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের একটি অন্তর্বাহিনী নদীর নাম কী?",o:["নর্মদা","তাপ্তি","লুনি","গোদাবরী"],a:2},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের দীর্ঘতম হিমবাহ কোনটি?",o:["গঙ্গোত্রী","জেমু","সিয়াচেন","যমুনোত্রী"],a:2},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"আম্রবৃষ্টি (Mango Shower) কোন রাজ্যে দেখা যায়?",o:["পশ্চিমবঙ্গ","কেরালা","পাঞ্জাব","রাজস্থান"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"কৃষ্ণ মৃত্তিকার (Black Soil) অপর নাম কী?",o:["ল্যাটেরাইট","রেগুর","খাদার","ভাঙ্গর"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের ম্যানচেস্টার কাকে বলা হয়?",o:["মুম্বাই","আমেদাবাদ","কোয়েম্বাটোর","কানপুর"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের বৃহত্তম পেট্রোরসায়ন শিল্পকেন্দ্র কোনটি?",o:["হলদিয়া","জামনগর","ট্রম্বে","বরোদা"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের 'সিলিকন ভ্যালি' কাকে বলা হয়?",o:["হায়দ্রাবাদ","বেঙ্গালুরু","চেন্নাই","পুনে"],a:1},
+{c:"৫. ভারত (প্রাকৃতিক ও অর্থনৈতিক পরিবেশ)",q:"ভারতের জনগণনা কত বছর অন্তর হয়?",o:["৫ বছর","১০ বছর","১২ বছর","১৫ বছর"],a:1},
+{c:"৬. উপগ্রহ চিত্র ও ভূ-বৈচিত্র্যসূচক মানচিত্র",q:"ভারতে ভূ-বৈচিত্র্যসূচক মানচিত্র (Topographical Map) কে প্রকাশ করে?",o:["ISRO","NRSC","Survey of India (SOI)","NASA"],a:2},
+{c:"৬. উপগ্রহ চিত্র ও ভূ-বৈচিত্র্যসূচক মানচিত্র",q:"ভারতের প্রথম কৃত্রিম উপগ্রহের নাম কী?",o:["রোহিণী","আর্যভট্ট","ইনস্যাট-১এ","কার্টোস্যাট"],a:1}
+];
+const letters=["ক","খ","গ","ঘ"];
+let index=0,score=0,answers=[];
+const $=id=>document.getElementById(id);
+let attempt=Number(localStorage.getItem("scaGeoAttempts2027")||0)+1;
+$("attempt").textContent=attempt;
+function render(){
+ const item=questions[index];
+ $("current").textContent=index+1;$("score").textContent=score;
+ $("bar").style.width=(index/questions.length*100)+"%";
+ $("chapter").textContent=item.c;$("qno").textContent="প্রশ্ন "+(index+1);
+ $("question").textContent=item.q;$("feedback").className="feedback";$("feedback").textContent="";
+ $("next").disabled=true;$("next").textContent=index===questions.length-1?"ফলাফল দেখুন →":"পরের প্রশ্ন →";
+ $("options").innerHTML="";
+ item.o.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.textContent=letters[i]+") "+opt;b.onclick=()=>choose(i);$("options").appendChild(b);
+ });
+}
+function choose(chosen){
+ const item=questions[index],buttons=[...$("options").children],correct=chosen===item.a;
+ if(correct)score++;
+ answers.push({chosen,correct});
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===chosen&&!correct)b.classList.add("wrong")});
+ $("feedback").textContent=correct?"✓ সঠিক উত্তর!":"✗ ভুল উত্তর। সঠিক উত্তর: "+letters[item.a]+") "+item.o[item.a];
+ $("feedback").className="feedback show "+(correct?"good":"bad");
+ $("score").textContent=score;$("next").disabled=false;
+}
+$("next").onclick=()=>{
+ if(index<questions.length-1){index++;render()}else finish();
+};
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("bar").style.width="100%";$("finalScore").textContent=score+"/35";
+ $("resultText").textContent="আপনার প্রাপ্ত নম্বর "+score+"। "+(score>=30?"অসাধারণ প্রস্তুতি! এভাবেই অনুশীলন চালিয়ে যান।":score>=20?"ভালো চেষ্টা! ভুল হওয়া প্রশ্নগুলো আবার দেখে নিন।":"আরও অনুশীলন করুন—আপনি পারবেন!");
+ localStorage.setItem("scaGeoAttempts2027",String(attempt));
+ $("review").innerHTML="<h3>উত্তর পর্যালোচনা</h3>";
+ questions.forEach((q,i)=>{
+  const d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");
+  s.textContent=(i+1)+". "+q.q+" — "+(answers[i].correct?"সঠিক":"ভুল");
+  p.textContent="সঠিক উত্তর: "+letters[q.a]+") "+q.o[q.a];
+  d.append(s,p);$("review").appendChild(d);
+ });
+}
+$("restart").onclick=()=>{index=0;score=0;answers=[];attempt++;$("attempt").textContent=attempt;$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render()};
+render();
+</script>
+</body>
+</html>

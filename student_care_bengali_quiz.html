@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | বাংলা ব্যাকরণ কুইজ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--navy:#071b46;--blue:#123c8c;--gold:#ffc94a;--ink:#17223b;--muted:#64748b;--bg:#f2f5fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#244c91 0,#071b46 48%,#040d25 100%);font-family:'Hind Siliguri',sans-serif;color:white;min-height:100vh;padding:20px 12px 40px}
+.wrap{max-width:760px;margin:auto}.brand{text-align:center;padding:15px 8px 20px}.brand h1{font-size:clamp(24px,5vw,38px);margin:0;color:#fff;text-shadow:0 0 12px #72baff,0 0 25px #1d75ff;animation:glow 2s ease-in-out infinite alternate}.brand p{margin:5px 0 0;color:#ffdb78;font-size:18px;font-weight:600;animation:rise 1.2s ease both}@keyframes glow{from{transform:scale(1);text-shadow:0 0 7px #72baff}to{transform:scale(1.025);text-shadow:0 0 8px #fff,0 0 24px #48a4ff,0 0 35px #1264ff}}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,#fff,#edf3ff);color:var(--ink);border:3px solid var(--gold);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 18px 45px #0007}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.pill{background:#e5edff;color:#123c8c;border-radius:30px;padding:7px 14px;font-weight:700}.progress{height:9px;background:#dbe4f4;border-radius:20px;overflow:hidden;margin:0 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#1d66d5,#f3b72e);transition:width .3s}.category{color:#2455a0;font-weight:700;font-size:15px;margin-bottom:7px}.question{font-size:clamp(20px,4.5vw,26px);font-weight:700;line-height:1.5;margin:0 0 20px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{border:2px solid #cbd7eb;background:#fff;color:#17223b;border-radius:13px;padding:13px 14px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;cursor:pointer;min-height:58px;transition:.18s}.option:hover:not(:disabled){border-color:#2866c7;background:#edf4ff;transform:translateY(-1px)}.option:disabled{cursor:default;opacity:1}.option.correct{background:#d9f8e5;border-color:#169b55;color:#075b30}.option.wrong{background:#ffe1e1;border-color:#d93636;color:#8c1616}.option .letter{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e7edfa;color:#17448f;margin-right:8px;font-weight:700}.feedback{margin-top:16px;padding:12px 14px;border-radius:12px;background:#edf3ff;font-weight:600;display:none}.feedback.show{display:block}.next{display:block;margin:18px 0 0 auto;background:linear-gradient(90deg,#174baf,#0b2b70);border:0;border-radius:12px;padding:12px 28px;color:white;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer}.next:disabled{opacity:.45;cursor:not-allowed}.result{text-align:center}.trophy{font-size:58px}.result h2{font-size:30px;margin:5px 0}.score{font-size:clamp(36px,9vw,56px);font-weight:700;color:#174baf;margin:8px}.result p{font-size:18px}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:#eaf0fc;border-radius:14px;padding:12px 18px;min-width:130px}.stat strong{display:block;font-size:25px;color:#123c8c}.restart{background:#d99b12;color:#1b2437}.review{text-align:left;margin-top:20px}.review details{background:#f2f5fb;border-radius:10px;margin:8px 0;padding:10px 13px}.review summary{cursor:pointer;font-weight:600}.review p{font-size:15px;margin:8px 0 0}.hidden{display:none}.footer{text-align:center;color:#cbd8f3;font-size:13px;margin-top:18px}
+@media(max-width:520px){.options{grid-template-columns:1fr}.option{min-height:52px}.panel{border-radius:17px}}
+</style></head>
+<body><main class="wrap">
+<header class="brand"><h1>Student Care Academy</h1><p>Teacher:- Tapan Mandal</p></header>
+<section class="panel" id="quizPanel">
+ <div class="topline"><span class="pill" id="qCount">Question 1 / 30</span><span class="pill">বাংলা ব্যাকরণ মেগা কুইজ</span></div>
+ <div class="progress"><div class="bar" id="progressBar"></div></div>
+ <div class="category" id="category"></div><h2 class="question" id="question"></h2>
+ <div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+ <button class="next" id="nextBtn" disabled>পরবর্তী প্রশ্ন ➜</button>
+</section>
+<section class="panel result hidden" id="resultPanel">
+ <div class="trophy">🏆</div><h2>পরীক্ষা সম্পূর্ণ!</h2><div class="score" id="finalScore">0 / 30</div>
+ <div class="stats"><div class="stat">সঠিক উত্তর<strong id="correctCount">0</strong></div><div class="stat">ভুল উত্তর<strong id="wrongCount">0</strong></div><div class="stat">পরীক্ষার সংখ্যা<strong id="attemptCount">1</strong></div></div>
+ <p id="resultMessage"></p><button class="next restart" id="restartBtn">আবার পরীক্ষা দাও ↻</button>
+ <div class="review"><h3>উত্তর পর্যালোচনা</h3><div id="reviewList"></div></div>
+</section><div class="footer">© Student Care Academy | বাংলা ব্যাকরণ প্রস্তুতি</div>
+</main>
+<script>
+const questions = [
+{c:'কারক ও অকারক সম্পর্ক',q:'ক্রিয়াপদের সঙ্গে নামপদের সম্পর্ককে কী বলে?',o:['সমাস','কারক','বাচ্য','বিভক্তি'],a:1,e:'ক্রিয়াপদের সঙ্গে নামপদের সম্পর্ককে কারক বলে।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'তিলে তৈল হয়'— রেখাঙ্কিত পদটি ('তিলে') কোন কারকের উদাহরণ?",o:['অধিকরণ কারক','করণ কারক','অপাদান কারক','কর্ম কারক'],a:2,e:'কোনো কিছু থেকে উৎপন্ন হওয়া বোঝালে অপাদান কারক হয়।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'বুলবুলিতে ধান খেয়েছে'— রেখাঙ্কিত পদটি ('বুলবুলিতে') কোন কারক?",o:['অধিকরণ কারক','কর্তৃকারক','করণ কারক','কর্ম কারক'],a:1,e:'বুলবুলি কাজটি করছে, তাই এটি কর্তৃকারক; এখানে ‘তে’ বিভক্তি ব্যবহৃত হয়েছে।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'গুরুজনে করো নতি'— 'গুরুজনে' পদটি কোন কারক?",o:['কর্মকারক','নিমিত্ত কারক','অপাদান কারক','অধিকরণ কারক'],a:1,e:'শ্রদ্ধা, ভক্তি বা প্রণাম বোঝালে নিমিত্ত কারক হয়।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'নদীতে জল আছে'— 'নদীতে' পদটি কোন কারক?",o:['কর্তৃকারক','করণ কারক','অপাদান কারক','অধিকরণ কারক'],a:3,e:'এখানে ‘নদীতে’ স্থান বোঝাচ্ছে, তাই অধিকরণ কারক।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'ডাক্তার ডাকো'— 'ডাক্তার' পদটি কোন কারকে কোন বিভক্তি?",o:['কর্মে শূন্য','কর্তায় শূন্য','করণে শূন্য','অপাদানে শূন্য'],a:0,e:'‘ডাক্তার’ পদটি কর্মকারকে শূন্য বিভক্তি।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'বাঁশি বাজে'— এখানে 'বাঁশি' কোন ধরনের কর্তা?",o:['প্রযোজক কর্তা','প্রযোজ্য কর্তা','কর্মকর্তৃবাচ্যের কর্তা','নিরপেক্ষ কর্তা'],a:2,e:'এখানে কর্মই কর্তার মতো কাজ করছে; তাই কর্মকর্তৃবাচ্যের কর্তা।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'মা শিশুকে চাঁদ দেখাচ্ছেন'— এই বাক্যে 'মা' কোন কর্তা?",o:['প্রযোজ্য কর্তা','প্রযোজক কর্তা','ব্যতিহার কর্তা','সহযোগী কর্তা'],a:1,e:'যিনি অন্যকে দিয়ে কাজ করান, তিনি প্রযোজক কর্তা।'},
+{c:'কারক ও অকারক সম্পর্ক',q:"'রাজার হুকুম'— 'রাজার' কোন ধরনের অকারক পদ?",o:['সম্বোধন পদ','সম্বন্ধ পদ','কর্তৃকারক','অপাদান কারক'],a:1,e:'‘রাজার’ পদটি পরের পদের সঙ্গে সম্বন্ধ তৈরি করেছে; এটি সম্বন্ধ পদ।'},
+{c:'কারক ও অকারক সম্পর্ক',q:'নিচের কোনটি একটি তির্যক বিভক্তির উদাহরণ?',o:['শূন্য','এ','কে','রে'],a:1,e:'‘এ’ একাধিক কারকে ব্যবহৃত হতে পারে; এটি তির্যক বিভক্তির উদাহরণ।'},
+{c:'সমাস',q:'সমাস শব্দের অর্থ কী?',o:['বিশ্লেষণ','সংক্ষেপ','বিস্তার','বিচ্ছেদ'],a:1,e:'সমাস শব্দের অর্থ সংক্ষেপ।'},
+{c:'সমাস',q:"'হাতাহাতি'— এটি কোন সমাসের উদাহরণ?",o:['দ্বন্দ্ব সমাস','ব্যতিহার বহুব্রীহি','কর্মধারয় সমাস','তৎপুরুষ সমাস'],a:1,e:'ব্যাসবাক্য: হাতে হাতে যে যুদ্ধ— ব্যতিহার বহুব্রীহি সমাস।'},
+{c:'সমাস',q:"'মুখচন্দ্র'— কোন কর্মধারয় সমাসের উদাহরণ?",o:['উপমান কর্মধারয়','উপমিত কর্মধারয়','রূপক কর্মধারয়','মধ্যপদলোপী কর্মধারয়'],a:1,e:'ব্যাসবাক্য: মুখ চন্দ্রের ন্যায়; সাধারণ ধর্ম উহ্য থাকে।'},
+{c:'সমাস',q:"'কাজলকালো'— এটি কোন সমাসের উদাহরণ?",o:['উপমান কর্মধারয়','উপমিত কর্মধারয়','রূপক কর্মধারয়','দ্বিগু সমাস'],a:0,e:'ব্যাসবাক্য: কাজলের ন্যায় কালো; সাধারণ ধর্ম ‘কালো’ উল্লেখ থাকে।'},
+{c:'সমাস',q:"'মনমাঝি'— এটি কোন সমাস?",o:['উপমান কর্মধারয়','উপমিত কর্মধারয়','রূপক কর্মধারয়','তৎপুরুষ সমাস'],a:2,e:'ব্যাসবাক্য: মন রূপ মাঝি— রূপক কর্মধারয় সমাস।'},
+{c:'সমাস',q:"'তেমাথা'— এটি কোন সমাসের উদাহরণ?",o:['দ্বিগু সমাস','বহুব্রীহি সমাস','দ্বন্দ্ব সমাস','অব্যয়ীভাব সমাস'],a:0,e:'ব্যাসবাক্য: তিন মাথার সমাহার— দ্বিগু সমাস।'},
+{c:'সমাস',q:"'দশানন'— এটি কোন সমাস?",o:['দ্বিগু সমাস','সংখ্যাবাচক বহুব্রীহি','তৎপুরুষ সমাস','কর্মধারয় সমাস'],a:1,e:'ব্যাসবাক্য: দশ আনন যার = রাবণ; সংখ্যাবাচক বহুব্রীহি।'},
+{c:'সমাস',q:'যে সমাসে উভয় পদের অর্থই প্রাধান্য পায়, তাকে কী বলে?',o:['তৎপুরুষ সমাস','দ্বন্দ্ব সমাস','বহুব্রীহি সমাস','কর্মধারয় সমাস'],a:1,e:'দ্বন্দ্ব সমাসে উভয় পদের অর্থই প্রাধান্য পায়।'},
+{c:'বাক্য',q:'গঠনের দিক থেকে বাক্য কয় প্রকার?',o:['দুই প্রকার','তিন প্রকার','চার প্রকার','সাত প্রকার'],a:1,e:'সরল, জটিল ও যৌগিক— গঠনের দিক থেকে বাক্য তিন প্রকার।'},
+{c:'বাক্য',q:'অর্থগত দিক থেকে বাক্য কয় প্রকার?',o:['তিন প্রকার','পাঁচ প্রকার','সাত প্রকার','আট প্রকার'],a:2,e:'এখানে নির্দেশক, প্রশ্নবোধক, অনুজ্ঞাসূচক, প্রার্থনাসূচক, আবেগসূচক, সন্দেহবাচক ও শর্তসাপেক্ষ— মোট সাত প্রকার ধরা হয়েছে।'},
+{c:'বাক্য',q:"'যে পরিশ্রম করে, সে সুখী হয়'— এটি কোন শ্রেণির বাক্য?",o:['সরল বাক্য','জটিল বাক্য','যৌগিক বাক্য','মিশ্র বাক্য'],a:1,e:'‘যে...সে’ সাপেক্ষ সর্বনাম ব্যবহৃত হয়েছে; এটি জটিল বাক্য।'},
+{c:'বাক্য',q:"'তিনি দরিদ্র, কিন্তু সৎ'— এটি কোন ধরনের বাক্য?",o:['সরল বাক্য','জটিল বাক্য','যৌগিক বাক্য','নির্দেশক বাক্য'],a:2,e:'দুটি স্বাধীন বাক্য ‘কিন্তু’ অব্যয় দ্বারা যুক্ত হয়েছে; এটি যৌগিক বাক্য।'},
+{c:'বাক্য',q:"'তোমার মঙ্গল হোক'— অর্থগত দিক থেকে এটি কোন ধরনের বাক্য?",o:['অনুজ্ঞাসূচক','প্রার্থনাসূচক','নির্দেশক','আবেগসূচক'],a:1,e:'মঙ্গল কামনা বা প্রার্থনা প্রকাশ পেয়েছে; তাই প্রার্থনাসূচক বাক্য।'},
+{c:'বাক্য',q:"বাক্যে 'আকাঙ্ক্ষা', 'যোগ্যতা' ও 'আসত্তি'— এই তিনটি কী?",o:['বাক্যের অংশ','বাক্য গঠনের শর্ত','বাক্যের প্রকারভেদ','বাক্যের অলংকার'],a:1,e:'আকাঙ্ক্ষা, যোগ্যতা ও আসত্তি বাক্য গঠনের তিনটি শর্ত।'},
+{c:'বাক্য',q:"'পাখিরা আকাশে সাঁতার কাটে'— এই বাক্যে কোন গুণের অভাব রয়েছে?",o:['আকাঙ্ক্ষা','যোগ্যতা','আসত্তি','কোনোটিই নয়'],a:1,e:'পাখিরা আকাশে ওড়ে, সাঁতার কাটে না— অর্থের সঙ্গতি বা যোগ্যতার অভাব রয়েছে।'},
+{c:'বাচ্য',q:"'আমি ভাত খাই'— এটি কোন বাচ্যের উদাহরণ?",o:['কর্তৃবাচ্য','কর্মবাচ্য','ভাববাচ্য','কর্মকর্তৃবাচ্য'],a:0,e:'এখানে কর্তা ‘আমি’ প্রধান; তাই কর্তৃবাচ্য।'},
+{c:'বাচ্য',q:'কর্মবাচ্যে কার প্রাধান্য থাকে?',o:['কর্তার','কর্মের','ক্রিয়ার ভাবের','কারো নয়'],a:1,e:'কর্মবাচ্যে কর্মের প্রাধান্য থাকে।'},
+{c:'বাচ্য',q:"'ঘণ্টা বাজে'— এটি কোন বাচ্যের উদাহরণ?",o:['কর্তৃবাচ্য','কর্মবাচ্য','ভাববাচ্য','কর্মকর্তৃবাচ্য'],a:3,e:'কর্তা উহ্য থাকে এবং কর্মই কর্তার মতো কাজ করে; তাই কর্মকর্তৃবাচ্য।'},
+{c:'বাচ্য',q:"'আমার যাওয়া হবে না'— এটি কোন বাচ্যের উদাহরণ?",o:['কর্তৃবাচ্য','কর্মবাচ্য','ভাববাচ্য','কর্মকর্তৃবাচ্য'],a:2,e:'এখানে ক্রিয়ার ভাবই প্রধান; তাই ভাববাচ্য।'},
+{c:'বাচ্য',q:'কোন বাচ্যে কর্তৃপদটি সম্বন্ধ পদে (র/এর বিভক্তি) পরিণত হয়?',o:['কর্তৃবাচ্য','কর্মবাচ্য','ভাববাচ্য','কর্মকর্তৃবাচ্য'],a:2,e:'ভাববাচ্যে কর্তৃপদ সম্বন্ধ পদে পরিণত হয়; যেমন— আমি যাই না → আমার যাওয়া হয় না।'}
+];
+let index=0,score=0,answers=[];
+const $=id=>document.getElementById(id);
+function render(){const item=questions[index];$('qCount').textContent=`Question ${index+1} / ${questions.length}`;$('progressBar').style.width=`${index/questions.length*100}%`;$('category').textContent=item.c;$('question').textContent=`${index+1}. ${item.q}`;$('options').innerHTML='';$('feedback').className='feedback';$('feedback').textContent='';$('nextBtn').disabled=true;$('nextBtn').textContent=index===questions.length-1?'ফলাফল দেখুন ✓':'পরবর্তী প্রশ্ন ➜';item.o.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span>${opt}`;b.onclick=()=>choose(i);$('options').appendChild(b)});}
+function choose(selected){const item=questions[index],buttons=[...$('options').children];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');if(i===selected&&selected!==item.a)b.classList.add('wrong')});const ok=selected===item.a;if(ok)score++;answers.push({selected,correct:item.a});$('feedback').textContent=(ok?'✓ সঠিক উত্তর! ':'✗ সঠিক উত্তর: ')+String.fromCharCode(65+item.a)+') '+item.o[item.a]+'. '+item.e;$('feedback').className='feedback show';$('nextBtn').disabled=false;}
+$('nextBtn').onclick=()=>{if(index<questions.length-1){index++;render()}else finish()};
+function finish(){ $('quizPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');const attempts=Number(localStorage.getItem('sca_bengali_quiz_attempts')||0)+1;localStorage.setItem('sca_bengali_quiz_attempts',attempts);$('finalScore').textContent=`${score} / ${questions.length}`;$('correctCount').textContent=score;$('wrongCount').textContent=questions.length-score;$('attemptCount').textContent=attempts;$('resultMessage').textContent=score===30?'অসাধারণ! সবকটি উত্তর সঠিক হয়েছে।':score>=24?'খুব ভালো! আরও একটু অনুশীলন করো।':score>=15?'ভালো চেষ্টা! ভুল উত্তরগুলো দেখে আবার অনুশীলন করো।':'চিন্তা নেই—উত্তর পর্যালোচনা করে আবার পরীক্ষা দাও।';$('progressBar').style.width='100%';$('reviewList').innerHTML='';questions.forEach((q,i)=>{const d=document.createElement('details');const s=document.createElement('summary');s.textContent=`${i+1}. ${q.q}`;const p=document.createElement('p');p.textContent=`তোমার উত্তর: ${answers[i].selected===q.a?'সঠিক — ':q.o[answers[i].selected]+' | '}সঠিক উত্তর: ${String.fromCharCode(65+q.a)}) ${q.o[q.a]}. ${q.e}`;d.append(s,p);$('reviewList').append(d)})}
+$('restartBtn').onclick=()=>{index=0;score=0;answers=[];$('resultPanel').classList.add('hidden');$('quizPanel').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script></body></html>

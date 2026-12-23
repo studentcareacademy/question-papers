@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy | English Grammar Quiz</title>
+<style>
+:root{--navy:#071b45;--blue:#123d83;--gold:#ffd166;--white:#fff;--green:#20b879;--red:#e84a5f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0%,#2458a5 0,#102e67 38%,#061536 100%);padding:18px}
+.wrapper{max-width:850px;margin:auto}
+.brand{text-align:center;padding:18px 12px 22px}
+.brand h1{margin:0;font-size:clamp(22px,5vw,36px);font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 0 8px #72c8ff,0 0 18px #287cff;animation:glow 2s ease-in-out infinite alternate}
+.brand p{margin:9px 0 0;color:#ffe39a;font-size:clamp(14px,3vw,18px);font-weight:bold;letter-spacing:.5px;animation:slide 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #72c8ff,0 0 12px #287cff}to{text-shadow:0 0 12px #fff,0 0 25px #42a5ff,0 0 36px #287cff}}
+@keyframes slide{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.panel{background:linear-gradient(145deg,rgba(15,43,94,.98),rgba(5,20,54,.98));border:2px solid #d6a83d;border-radius:22px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 35px #0008}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:#092653;border:1px solid #e2bd61;border-radius:30px;padding:9px 15px;font-weight:bold;color:#ffe39a;font-size:14px}
+.progress{height:8px;background:#233b68;border-radius:20px;overflow:hidden;margin:0 0 24px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe08a,#f6ae2d);transition:width .35s}
+.category{color:#ffe08a;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.question{font-size:clamp(18px,3.8vw,24px);line-height:1.5;font-weight:700;margin:0 0 22px;white-space:pre-line}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;color:#fff;background:linear-gradient(110deg,#153d7c,#0b2859);border:1.5px solid #7896c8;border-radius:13px;padding:15px;min-height:62px;font-size:16px;line-height:1.4;cursor:pointer;transition:.2s}
+.option:hover:not(:disabled){border-color:#ffd166;transform:translateY(-2px);background:linear-gradient(110deg,#20539c,#12356e)}
+.option .letter{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f2c45e;color:#10264e;font-weight:900}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:#49e0a2;background:linear-gradient(110deg,#116b55,#0b493e)}
+.option.wrong{border-color:#ff7181;background:linear-gradient(110deg,#8c2940,#5d1d35)}
+.feedback{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;font-weight:bold;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#0b624b;border:1px solid #4de0a5;color:#d7fff0}
+.feedback.bad{background:#762b3b;border:1px solid #ff8998;color:#ffe5e9}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.next,button.restart{border:0;border-radius:30px;padding:13px 25px;background:linear-gradient(90deg,#ffe08a,#f4b83f);color:#13264a;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px #0005}
+button.next:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center;padding:20px 5px}
+.result h2{font-size:30px;color:#ffe08a;margin:0 0 12px}
+.score{font-size:clamp(38px,9vw,62px);font-weight:900;color:#fff;margin:12px 0}
+.result p{font-size:17px;color:#e3edff;line-height:1.6}
+.result .attempt{display:inline-block;margin:12px 0 22px;padding:10px 17px;border:1px solid #e2bd61;border-radius:30px;color:#ffe39a;font-weight:bold}
+@media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.option{min-height:56px}.panel{border-radius:17px}.topline{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:- Tapan Mandal</p>
+  </header>
+  <main class="panel">
+    <div id="quizArea">
+      <div class="topline">
+        <div class="pill" id="questionCount">Question 1 / 25</div>
+        <div class="pill">Score: <span id="liveScore">0</span></div>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="category" id="category"></div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="next" id="nextBtn" disabled>Next Question →</button></div>
+    </div>
+    <section class="result" id="result">
+      <h2>Exam Completed!</h2>
+      <p>Your Total Score</p>
+      <div class="score"><span id="finalScore">0</span> / 25</div>
+      <div class="attempt">Exam Attempt: <span id="attemptCount">1</span></div>
+      <p id="remark"></p>
+      <button class="restart" id="restartBtn">Try Again</button>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+{c:"1. Proper Form of Verbs / Tenses",q:"It _____ (rain) since morning, so the ground is wet.",o:["is raining","rained","has been raining","rains"],a:2},
+{c:"1. Proper Form of Verbs / Tenses",q:"By the time the doctor arrived, the patient _____ (die).",o:["died","had died","has died","was dying"],a:1},
+{c:"1. Proper Form of Verbs / Tenses",q:"Neither Riya nor her friends _____ (be) present at the meeting yesterday.",o:["was","were","is","are"],a:1},
+{c:"1. Proper Form of Verbs / Tenses",q:"If I _____ (be) a bird, I would fly in the sky.",o:["am","was","were","have been"],a:2},
+{c:"1. Proper Form of Verbs / Tenses",q:"The quality of the mangoes _____ (be) not good.",o:["are","were","is","have"],a:2},
+{c:"2. Articles & Prepositions",q:"He is _____ university student with a bright future.",o:["an","a","the","no article"],a:1},
+{c:"2. Articles & Prepositions",q:"The old man died _____ cholera last night.",o:["from","by","of","with"],a:2},
+{c:"2. Articles & Prepositions",q:"Please look _____ the word in the dictionary.",o:["at","after","up","for"],a:2},
+{c:"2. Articles & Prepositions",q:"Suman is senior _____ me by two years.",o:["than","to","from","with"],a:1},
+{c:"2. Articles & Prepositions",q:"_____ Ganges is considered a sacred river in India.",o:["A","An","The","No article"],a:2},
+{c:"3. Phrasal Verbs (Group Verbs)",q:"The teacher asked the students to extinguish the lamp. (Choose the correct phrasal verb)",o:["put on","put off","put out","put up"],a:2},
+{c:"3. Phrasal Verbs (Group Verbs)",q:"The match was postponed due to heavy rain.",o:["called off","put off","turned down","broken down"],a:1},
+{c:"3. Phrasal Verbs (Group Verbs)",q:"I cannot tolerate such rude behaviour.",o:["put up with","do away with","make out","look down upon"],a:0},
+{c:"3. Phrasal Verbs (Group Verbs)",q:"The boy resembles his father.",o:["takes off","takes after","looks after","brings up"],a:1},
+{c:"3. Phrasal Verbs (Group Verbs)",q:"He rejected my proposal politely.",o:["turned up","turned down","gave up","set in"],a:1},
+{c:"4. Voice Change & Narration Change",q:"Choose the correct passive voice of: “Please open the door.”",o:["The door is opened by you.","Let the door be opened.","You are requested to open the door.","The door should be opened."],a:2},
+{c:"4. Voice Change & Narration Change",q:"Choose the correct passive voice of: “Who taught you English?”",o:["By whom were you taught English?","Who was taught English by you?","By whom you were taught English?","Whom were you taught English by?"],a:0},
+{c:"4. Voice Change & Narration Change",q:"Change into indirect speech: He said, “Honesty is the best policy.”",o:["He said that honesty was the best policy.","He said that honesty is the best policy.","He told that honesty is the best policy.","He says that honesty was the best policy."],a:1},
+{c:"4. Voice Change & Narration Change",q:"Change into indirect speech: She said to me, “Are you coming today?”",o:["She asked me if I am coming that day.","She asked me if I was coming that day.","She told me whether I was coming today.","She asked me that I was coming that day."],a:1},
+{c:"4. Voice Change & Narration Change",q:"Choose the correct passive voice of: “I know the man.”",o:["The man is known by me.","The man is known to me.","The man was known to me.","The man has been known by me."],a:1},
+{c:"5. Transformation of Sentences & Clauses",q:"“He is too weak to walk.” (Turn into a complex sentence using ‘so...that’)",o:["He is so weak that he could not walk.","He is so weak that he cannot walk.","He is very weak that he cannot walk.","He is weak so he cannot walk."],a:1},
+{c:"5. Transformation of Sentences & Clauses",q:"Identify the underlined clause: “I know where he lives.”",o:["Adjective clause","Adverbial clause","Noun clause","Main clause"],a:2},
+{c:"5. Transformation of Sentences & Clauses",q:"“None but the brave deserves the fair.” (Make it affirmative)",o:["Only the brave deserves the fair.","Everyone deserves the fair.","The brave does not deserve the fair.","All the brave deserve the fair."],a:0},
+{c:"5. Transformation of Sentences & Clauses",q:"“Run fast, or you will miss the train.” (Make it a complex sentence)",o:["Running fast, you will not miss the train.","Unless you run fast, you will miss the train.","If you run fast, you will miss the train.","Because you run fast, you will miss the train."],a:1},
+{c:"5. Transformation of Sentences & Clauses",q:"Choose the correct degree change (Positive) of: “Rahul is the tallest boy in the class.”",o:["Rahul is taller than most other boys in the class.","No other boy in the class is as tall as Rahul.","Very few boys in the class are as tall as Rahul.","Rahul is taller than all boys in the class."],a:1}
+];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ answered=false;
+ const item=questions[index];
+ $("questionCount").textContent=`Question ${index+1} / ${questions.length}`;
+ $("liveScore").textContent=score;
+ $("progressBar").style.width=`${index/questions.length*100}%`;
+ $("category").textContent=item.c;
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+   const b=document.createElement("button");b.className="option";
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+   const label=document.createElement("span");label.textContent=option;
+   b.append(letter,label);b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+ });
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===questions.length-1?"View Result":"Next Question →";
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const item=questions[index],buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===choice&&choice!==item.a)b.classList.add("wrong")});
+ const feedback=$("feedback");
+ if(choice===item.a){score++;feedback.textContent="✓ Correct Answer!";feedback.className="feedback show good"}
+ else{feedback.textContent=`✗ Incorrect. Correct Answer: (${String.fromCharCode(65+item.a)}) ${item.o[item.a]}`;feedback.className="feedback show bad"}
+ $("liveScore").textContent=score;$("nextBtn").disabled=false;
+}
+function finish(){
+ $("quizArea").style.display="none";$("result").style.display="block";
+ $("finalScore").textContent=score;
+ let attempts=Number(localStorage.getItem("scaEnglishQuizAttempts")||0)+1;
+ localStorage.setItem("scaEnglishQuizAttempts",String(attempts));
+ $("attemptCount").textContent=attempts;
+ $("progressBar").style.width="100%";
+ $("remark").textContent=score===25?"Excellent! All answers are correct.":score>=20?"Great performance! Keep practising.":score>=13?"Good effort! Revise and try again.":"Keep practising. You can improve with every attempt.";
+}
+$("nextBtn").addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;render()}else finish()});
+$("restartBtn").addEventListener("click",()=>{index=0;score=0;$("result").style.display="none";$("quizArea").style.display="block";render()});
+render();
+</script>
+</body>
+</html>

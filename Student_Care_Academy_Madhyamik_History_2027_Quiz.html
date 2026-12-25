@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক ইতিহাস 2027 | Student Care Academy</title>
+<style>
+:root{--gold:#f6c453;--navy:#07152f;--blue:#102c59;--cyan:#20c7d9;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:radial-gradient(circle at top,#173c70 0,#08152f 52%,#030916 100%);color:#fff;padding:16px}
+.wrap{max-width:760px;margin:auto}
+.brand{position:relative;text-align:center;padding:18px 12px 16px;margin-bottom:14px;border:1px solid #d6ae4d;border-radius:16px;background:linear-gradient(120deg,#07152f,#173d70,#07152f);box-shadow:0 0 22px #f6c45333;overflow:hidden}
+.brand:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff22 48%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.brand h1{position:relative;margin:0;color:#ffe08a;font-size:clamp(22px,5vw,34px);letter-spacing:.5px;text-shadow:0 0 12px #ffbf3f88;animation:pulse 2s ease-in-out infinite alternate}
+.brand p{position:relative;margin:7px 0 0;font-size:clamp(14px,3.5vw,19px);font-weight:700;color:#fff}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.025)}}
+.exam-title{text-align:center;color:#ffe08a;font-size:22px;font-weight:900;margin:14px 0}
+.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{flex:1;min-width:130px;text-align:center;padding:11px;border:1px solid #d4ad52;border-radius:12px;background:#10274a}
+.stat small{display:block;color:#bcd5f5;font-size:13px}.stat strong{font-size:22px;color:#ffdc79}
+.panel{border:1px solid #e5bd5c;border-radius:18px;padding:clamp(16px,4vw,26px);background:linear-gradient(145deg,#102b55,#08172f);box-shadow:0 12px 32px #0007}
+.progress-row{display:flex;justify-content:space-between;color:#c8ddf8;font-size:14px;margin-bottom:9px}
+.track{height:8px;background:#263d5c;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#13c5d6,#f6c453);transition:width .3s}
+.qno{color:#ffdc79;font-weight:800;font-size:15px;margin-bottom:10px}
+.question{font-size:clamp(18px,4vw,23px);line-height:1.65;font-weight:800;margin:0 0 18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:13px 14px;border:1px solid #6684ad;border-radius:12px;background:#10264a;color:#fff;font:600 16px/1.5 inherit;cursor:pointer;transition:.2s}
+.option:hover:not(:disabled){border-color:#ffd36b;background:#183966;transform:translateY(-1px)}
+.option .letter{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#244a79;color:#ffe08a;font-weight:900}
+.option.correct{background:#0b593e;border-color:#3ee59b}.option.wrong{background:#6b2028;border-color:#ff7b85}
+.option:disabled{cursor:default}
+.feedback{min-height:30px;margin:16px 0 4px;font-weight:800;font-size:16px}
+.feedback.good{color:#65f0ad}.feedback.bad{color:#ff929b}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+button.primary{border:0;border-radius:12px;padding:12px 24px;background:linear-gradient(120deg,#f8d36e,#e7a92e);color:#17213a;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px #0004}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center;display:none}
+.result h2{color:#ffdc79;font-size:28px;margin:4px 0 12px}
+.score-big{font-size:clamp(40px,10vw,62px);font-weight:1000;color:#fff;text-shadow:0 0 18px #f6c45366}
+.result p{font-size:18px;line-height:1.7}
+.result .summary{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pill{background:#10274a;border:1px solid #d4ad52;border-radius:12px;padding:12px 18px;min-width:120px}
+.pill strong{display:block;color:#ffdc79;font-size:24px}
+.note{text-align:center;color:#a9c0df;font-size:12px;margin:16px 0}
+@media(max-width:520px){.options{grid-template-columns:1fr}.option{font-size:15px}.brand{padding:15px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:-Tapan Mandal</p>
+  </header>
+  <div class="exam-title">🔴 মাধ্যমিক ইতিহাস 2027 🔴</div>
+  <div class="stats">
+    <div class="stat"><small>প্রাপ্ত নম্বর</small><strong id="liveScore">0 / 30</strong></div>
+    <div class="stat"><small>পরীক্ষার সংখ্যা</small><strong id="attempts">1</strong></div>
+    <div class="stat"><small>প্রশ্ন</small><strong id="questionCount">1 / 30</strong></div>
+  </div>
+  <main class="panel" id="quizPanel">
+    <div class="progress-row"><span>পরীক্ষার অগ্রগতি</span><span id="progressText">1 / 30</span></div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <div class="qno" id="qno">প্রশ্ন 1</div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><button class="primary" id="nextBtn" disabled>পরবর্তী প্রশ্ন →</button></div>
+  </main>
+  <section class="panel result" id="resultPanel">
+    <h2>পরীক্ষা সম্পূর্ণ!</h2>
+    <div class="score-big" id="finalScore">0 / 30</div>
+    <p id="resultMessage"></p>
+    <div class="summary">
+      <div class="pill">সঠিক উত্তর<strong id="correctCount">0</strong></div>
+      <div class="pill">ভুল উত্তর<strong id="wrongCount">0</strong></div>
+      <div class="pill">পরীক্ষার সংখ্যা<strong id="finalAttempts">1</strong></div>
+    </div>
+    <button class="primary" id="restartBtn">আবার পরীক্ষা দিন ↻</button>
+  </section>
+  <div class="note">প্রতিটি সঠিক উত্তরের জন্য 1 নম্বর। কোনো টাইমার নেই।</div>
+</div>
+<script>
+const questions = [
+{q:"ভারতের প্রথম ইতিহাস গ্রন্থ ‘হিস্ট্রি অফ ব্রিটিশ ইন্ডিয়া’-র রচয়িতা কে?",o:["উইলিয়াম জোন্স","জেমস মিল","ভিনসেন্ট স্মিথ","জি. এম. ট্রেভেলিয়ান"],a:1},
+{q:"ইতিহাস চর্চাকে কে ‘অন্যান্য বিদ্যা চর্চার জননী’ বলে অভিহিত করেছেন?",o:["ই. এইচ. কার","মার্ক ব্লখ","জি. এম. ট্রেভেলিয়ান","অ্যারিস্টটল"],a:2},
+{q:"‘ইন্ডিয়া টুডে’ গ্রন্থটির লেখক কে?",o:["মিশেল ফুকো","রজনীপাম দত্ত","রমেশচন্দ্র মজুমদার","ইরফান হাবিব"],a:1},
+{q:"নতুন সামাজিক ইতিহাস চর্চার সূচনা হয় কবে?",o:["1950-এর দশকে","1960-এর দশকে","1970-এর দশকে","1980-এর দশকে"],a:1},
+{q:"কোন দেশকে ‘কেকের দেশ’ বলা হয়?",o:["ইংল্যান্ড","ফ্রান্স","স্কটল্যান্ড","আয়ারল্যান্ড"],a:2},
+{q:"‘মোহিনীঅট্টম’ কোন রাজ্যের একটি বিখ্যাত নৃত্যশৈলী?",o:["তামিলনাড়ু","ওড়িশা","কেরালা","কর্ণাটক"],a:2},
+{q:"কাকে ‘ভারতীয় চলচ্চিত্রের জনক’ বলা হয়?",o:["সত্যজিৎ রায়","হীরালাল সেন","দাদাসাহেব ফালকে","মৃণাল সেন"],a:2},
+{q:"সত্যজিৎ রায় পরিচালিত প্রথম চলচ্চিত্র ‘পথের পাঁচালী’ কত সালে মুক্তি পায়?",o:["1950 সালে","1955 সালে","1960 সালে","1962 সালে"],a:1},
+{q:"‘ব্রাহ্মিকা শাড়ি’ পরার পদ্ধতি কে প্রবর্তন করেন?",o:["স্বর্ণকুমারী দেবী","সরলাদেবী চৌধুরানী","জ্ঞানদানন্দিনী দেবী","কাদম্বিনী গঙ্গোপাধ্যায়"],a:2},
+{q:"রাইট ভ্রাতৃদ্বয় কত খ্রিস্টাব্দে উড়োজাহাজ আবিষ্কার করেন?",o:["1901 খ্রিস্টাব্দে","1903 খ্রিস্টাব্দে","1905 খ্রিস্টাব্দে","1910 খ্রিস্টাব্দে"],a:1},
+{q:"‘নব্যবঙ্গ চিত্রকলা’-র প্রধান রূপকার কে ছিলেন?",o:["অবনীন্দ্রনাথ ঠাকুর","নন্দলাল বসু","যামিনী রায়","গগনেন্দ্রনাথ ঠাকুর"],a:0},
+{q:"ভোপালের ‘ভারত ভবন’ ও আহমেদাবাদের ‘গান্ধী স্মারক সংগ্রহশালা’-র স্থপতি কে?",o:["বিদ্যাধর ভট্টাচার্য","চার্লস কোরিয়া","লা কুরবুসিয়ে","অ্যাডউইন লুটিয়েন্স"],a:1},
+{q:"1973 খ্রিস্টাব্দে ‘চিপকো আন্দোলন’ কোথায় শুরু হয়েছিল?",o:["গুজরাটে","উত্তরাখণ্ডের গাড়োয়াল হিমালয় অঞ্চলে","কেরালায়","পশ্চিমবঙ্গে"],a:1},
+{q:"‘নর্মদা বাঁচাও আন্দোলন’-এর প্রধান নেত্রী কে ছিলেন?",o:["গৌরা দেবী","মেধা পাটেকর","মহাশ্বেতা দেবী","অরুন্ধতী রায়"],a:1},
+{q:"কালাজ্বরের প্রতিষেধক ‘ইউরিয়া স্টিবামাইন’ কে আবিষ্কার করেন?",o:["ড. রোনাল্ড রস","ড. মহেন্দ্রলাল সরকার","স্যার উপেন্দ্রনাথ ব্রহ্মচারী","আচার্য প্রফুল্লচন্দ্র রায়"],a:2},
+{q:"‘আন্তর্জাতিক নারী দিবস’ প্রতি বছর কবে পালিত হয়?",o:["8 ফেব্রুয়ারি","8 মার্চ","5 জুন","15 আগস্ট"],a:1},
+{q:"‘বঙ্গদর্শন’ পত্রিকা কত খ্রিস্টাব্দে প্রথম প্রকাশিত হয়?",o:["1863 খ্রিস্টাব্দে","1872 খ্রিস্টাব্দে","1878 খ্রিস্টাব্দে","1882 খ্রিস্টাব্দে"],a:1},
+{q:"1878 খ্রিস্টাব্দে ‘দেশীয় ভাষায় সংবাদপত্র আইন’ কে পাস করেন?",o:["লর্ড নর্থব্রুক","লর্ড লিটন","লর্ড রিপন","লর্ড কার্জন"],a:1},
+{q:"‘নাট্যাভিনয় নিয়ন্ত্রণ আইন’ কত খ্রিস্টাব্দে পাস হয়?",o:["1872 খ্রিস্টাব্দে","1876 খ্রিস্টাব্দে","1878 খ্রিস্টাব্দে","1880 খ্রিস্টাব্দে"],a:1},
+{q:"1880 খ্রিস্টাব্দে ‘নববিধান ব্রাহ্মসমাজ’ কে প্রতিষ্ঠা করেন?",o:["রাজা রামমোহন রায়","দেবেন্দ্রনাথ ঠাকুর","কেশবচন্দ্র সেন","শিবনাথ শাস্ত্রী"],a:2},
+{q:"ভারতে শিক্ষাবিস্তারে ‘চুঁইয়ে পড়া নীতি’ কে প্রচার করেন?",o:["চার্লস উড","টমাস ব্যাবিংটন মেকলে","ডেভিড হেয়ার","লর্ড উইলিয়াম বেন্টিঙ্ক"],a:1},
+{q:"‘বামাবোধিনী পত্রিকা’র প্রতিষ্ঠাতা সম্পাদক কে ছিলেন?",o:["কালীপ্রসন্ন সিংহ","উমেশচন্দ্র দত্ত","হরিশচন্দ্র মুখোপাধ্যায়","কাঙাল হরিনাথ"],a:1},
+{q:"ভারতের প্রথম ইংরেজি সংবাদপত্র ‘বেঙ্গল গেজেট’ কে প্রকাশ করেন?",o:["উইলিয়াম কেরি","জেমস অগাস্টাস হিকি","জেমস লং","ডেভিড হেয়ার"],a:1},
+{q:"‘হিন্দু প্যাট্রিয়ট’ পত্রিকার অন্যতম সম্পাদক কে ছিলেন?",o:["দীনবন্ধু মিত্র","হরিশচন্দ্র মুখোপাধ্যায়","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","অক্ষয়কুমার দত্ত"],a:1},
+{q:"‘গ্রামবার্তা প্রকাশিকা’ পত্রিকাটি কে প্রকাশ করেন?",o:["কাঙাল হরিনাথ","কালীপ্রসন্ন সিংহ","গিরিশচন্দ্র ঘোষ","শিশিরকুমার ঘোষ"],a:0},
+{q:"‘হুতোম প্যাঁচা’ কার ছদ্মনাম?",o:["প্যারীচাঁদ মিত্র","কালীপ্রসন্ন সিংহ","মাইকেল মধুসূদন দত্ত","দীনবন্ধু মিত্র"],a:1},
+{q:"‘নীলদর্পণ’ নাটকটি কে রচনা করেন?",o:["মাইকেল মধুসূদন দত্ত","দীনবন্ধু মিত্র","গিরিশচন্দ্র ঘোষ","জেমস লং"],a:1},
+{q:"কাকে ‘ভারতে ইংরেজি শিক্ষার ম্যাগনাকার্টা’ বলা হয়?",o:["মেকলে মিনিটকে","উডের ডেসপ্যাচকে","হান্টার কমিশনকে","স্যাডলার কমিশনকে"],a:1},
+{q:"কলকাতা বিশ্ববিদ্যালয় কত খ্রিস্টাব্দে প্রতিষ্ঠিত হয়?",o:["1854 খ্রিস্টাব্দে","1855 খ্রিস্টাব্দে","1857 খ্রিস্টাব্দে","1860 খ্রিস্টাব্দে"],a:2},
+{q:"ঈশ্বরচন্দ্র বিদ্যাসাগর প্রতিষ্ঠিত ‘মেট্রোপলিটন ইনস্টিটিউশন’ বর্তমানে কী নামে পরিচিত?",o:["স্কটিশ চার্চ কলেজ","বিদ্যাসাগর কলেজ","হেয়ার স্কুল","সিটি কলেজ"],a:1}
+];
+let current=0,score=0,answered=false,attempts=1;
+const $=id=>document.getElementById(id);
+const letters=["ক","খ","গ","ঘ"];
+function render(){
+ answered=false;
+ const item=questions[current];
+ $("qno").textContent=`প্রশ্ন ${current+1}`;
+ $("questionCount").textContent=`${current+1} / ${questions.length}`;
+ $("progressText").textContent=`${current+1} / ${questions.length}`;
+ $("progressFill").style.width=`${current/questions.length*100}%`;
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ $("feedback").textContent="";
+ $("feedback").className="feedback";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=current===questions.length-1?"ফলাফল দেখুন":"পরবর্তী প্রশ্ন →";
+ item.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=letters[index];
+  const txt=document.createElement("span");txt.textContent=option;
+  btn.append(letter,txt);
+  btn.addEventListener("click",()=>choose(index));
+  $("options").appendChild(btn);
+ });
+ $("liveScore").textContent=`${score} / ${questions.length}`;
+}
+function choose(index){
+ if(answered)return;
+ answered=true;
+ const correct=questions[current].a;
+ const buttons=[...$("options").children];
+ buttons.forEach((btn,i)=>{btn.disabled=true;if(i===correct)btn.classList.add("correct");else if(i===index)btn.classList.add("wrong");});
+ if(index===correct){score++;$("feedback").textContent="✓ সঠিক উত্তর!";$("feedback").classList.add("good");}
+ else{$("feedback").textContent=`✗ ভুল উত্তর। সঠিক উত্তর: (${letters[correct]}) ${questions[current].o[correct]}`;$("feedback").classList.add("bad");}
+ $("liveScore").textContent=`${score} / ${questions.length}`;
+ $("nextBtn").disabled=false;
+}
+$("nextBtn").addEventListener("click",()=>{
+ if(!answered)return;
+ if(current<questions.length-1){current++;render();}
+ else showResult();
+});
+function showResult(){
+ $("quizPanel").style.display="none";$("resultPanel").style.display="block";
+ $("progressFill").style.width="100%";
+ $("finalScore").textContent=`${score} / ${questions.length}`;
+ $("correctCount").textContent=score;
+ $("wrongCount").textContent=questions.length-score;
+ $("finalAttempts").textContent=attempts;
+ const percent=score/questions.length*100;
+ $("resultMessage").textContent=percent>=80?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":percent>=50?"ভালো চেষ্টা! আরও একবার অনুশীলন করো।":"নিয়মিত অনুশীলন করো, নিশ্চয়ই উন্নতি হবে।";
+}
+$("restartBtn").addEventListener("click",()=>{
+ attempts++;current=0;score=0;
+ $("attempts").textContent=attempts;
+ $("quizPanel").style.display="block";$("resultPanel").style.display="none";
+ render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক ভূগোল 2027 | Student Care Academy Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b45;--blue:#183b8c;--gold:#ffca28;--bg:#edf2fb;--green:#138a50;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#e1eaff,#f6f8fc 55%,#e8eef9);font-family:'Hind Siliguri',sans-serif;color:#17213c;min-height:100vh;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+.header{background:linear-gradient(120deg,#101b45,#204caa);color:#fff;border:3px solid var(--gold);border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 8px 24px #10265b30;overflow:hidden}
+.brand{font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:.3px;animation:glow 2s ease-in-out infinite alternate}
+.teacher{font-size:17px;font-weight:600;color:#ffe58a;margin-top:3px;animation:rise 2.5s ease-in-out infinite}
+.subtitle{display:inline-block;margin-top:12px;background:#fff;color:#17377e;padding:6px 18px;border-radius:30px;font-size:18px;font-weight:800}
+@keyframes glow{from{text-shadow:0 0 4px #fff,0 0 8px #ffca28}to{text-shadow:0 0 12px #fff,0 0 20px #ffca28}}
+@keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.panel{background:#fff;border-radius:18px;margin-top:16px;padding:18px;box-shadow:0 5px 20px #142b5815}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:#eef3ff;color:#183b8c;border:1px solid #d6e1ff;border-radius:30px;padding:7px 13px;font-weight:700}
+.score{background:#fff7df;color:#815900;border-color:#ffe09a}
+.progress{height:9px;background:#e7ebf3;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ffb300,#ffda55);transition:width .3s}
+.qnum{color:#d18b00;font-weight:800;font-size:15px}
+.question{font-size:21px;line-height:1.55;font-weight:700;margin:8px 0 18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{border:2px solid #dce3f0;background:#f8faff;border-radius:13px;padding:12px 13px;text-align:left;font:600 17px 'Hind Siliguri',sans-serif;color:#17213c;cursor:pointer;min-height:58px;transition:.18s}
+.option:hover:not(:disabled){border-color:#4169c8;background:#eef3ff;transform:translateY(-1px)}
+.option:disabled{cursor:default}
+.option.correct{border-color:#15965a;background:#e7f7ee;color:#08683b}
+.option.wrong{border-color:#d33;background:#fff0f0;color:#a01818}
+.option .letter{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:#e5ebfa;color:#183b8c;margin-right:7px;font-weight:800}
+.feedback{display:none;padding:12px 14px;border-radius:12px;margin-top:14px;font-size:17px;font-weight:700}
+.feedback.show{display:block}
+.feedback.good{background:#e7f7ee;color:#08683b}
+.feedback.bad{background:#fff0f0;color:#a01818}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:17px}
+button.primary{border:0;background:linear-gradient(120deg,#183b8c,#2860c8);color:#fff;border-radius:30px;padding:11px 27px;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 4px 12px #183b8c35}
+button.primary:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center}
+.result h2{font-size:27px;color:#183b8c;margin:4px}
+.bigscore{font-size:48px;font-weight:800;color:#d18b00;margin:8px}
+.result p{font-size:18px}
+.review{margin-top:18px;text-align:left}
+.review-item{border:1px solid #e1e6f0;border-radius:12px;padding:12px;margin:10px 0;background:#fbfcff}
+.review-item strong{display:block;margin-bottom:5px}
+.review-item .ans{color:#138a50;font-weight:700}
+.review-item .your{color:#b32626;font-weight:600}
+.hidden{display:none}
+@media(max-width:560px){body{padding:10px}.panel{padding:14px}.options{grid-template-columns:1fr}.question{font-size:19px}.option{min-height:52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand">Student Care Academy</div>
+    <div class="teacher">Teacher:- Tapan Mandal</div>
+    <div class="subtitle">মাধ্যমিক ভূগোল 2027 • MCQ পরীক্ষা</div>
+  </header>
+
+  <main class="panel" id="quizPanel">
+    <div class="topline">
+      <span class="pill" id="questionCount">প্রশ্ন 1 / 30</span>
+      <span class="pill score">Score: <span id="score">0</span> &nbsp; <span id="attempt">1</span></span>
+    </div>
+    <div class="progress"><div class="bar" id="progress"></div></div>
+    <div class="qnum" id="qLabel">QUESTION 01</div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <button class="primary" id="nextBtn" disabled>পরবর্তী প্রশ্ন →</button>
+    </div>
+  </main>
+
+  <section class="panel result hidden" id="resultPanel">
+    <h2>পরীক্ষা সম্পূর্ণ!</h2>
+    <div class="bigscore" id="finalScore">0 / 30</div>
+    <p id="resultMessage"></p>
+    <div class="actions" style="justify-content:center">
+      <button class="primary" id="restartBtn">আবার পরীক্ষা দিন</button>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</div>
+<script>
+const questions = [
+{q:"যে প্রক্রিয়ায় বিভিন্ন প্রাকৃতিক শক্তি ভূপৃষ্ঠের ওপর কাজ করে ভূমিরূপের পরিবর্তন ঘটায়, তাকে বলে—",o:["অন্তর্জাত প্রক্রিয়া","বহির্জাত প্রক্রিয়া","গিরিজনি আলোড়ন","মহীভাবক আলোড়ন"],a:1},
+{q:"ভূমিরূপ প্রক্রিয়ায় 'গ্রেড' (Grade) কথাটির প্রবক্তা কে?",o:["পাওয়েল","ডেভিস","গিলবার্ট","উইলসন"],a:2},
+{q:"যে প্রক্রিয়ায় সঞ্চয়কার্যের ফলে ভূমিরূপের উচ্চতা বৃদ্ধি পায়, তা হলো—",o:["অবরোহণ","আরোহণ","অবঘর্ষ","পর্যায়ন"],a:1},
+{q:"যে প্রক্রিয়ায় ক্ষয়কার্যের ফলে ভূমিরূপের উচ্চতা হ্রাস পায়, তাকে বলে—",o:["আরোহণ","পর্যায়ন","অবরোহণ","আবহবিকার"],a:2},
+{q:"আরোহণ ও অবরোহণ প্রক্রিয়ার সম্মিলিত ফলকে কী বলে?",o:["পর্যায়ন","ক্ষয়ীভবন","পুঞ্জিত ক্ষয়","নগ্নীভবন"],a:0},
+{q:"প্রধান নদী, উপনদী ও শাখানদী-বিধৌত সমগ্র অঞ্চলকে বলে—",o:["ধারণ অববাহিকা","নদী উপত্যকা","নদী অববাহিকা","হিমবাহ উপত্যকা"],a:2},
+{q:"দুটি নদীর মধ্যবর্তী স্থান বা ভূমিকে কী বলে?",o:["অববাহিকা","দোয়াব","জলবিভাজিকা","উপত্যকা"],a:1},
+{q:"একটি নদী অববাহিকা অন্য একটি নদী অববাহিকা থেকে যে উচ্চভূমি দ্বারা বিচ্ছিন্ন হয়, তাকে বলে—",o:["দোয়াব","নদী উপত্যকা","ধারণ অববাহিকা","জলবিভাজিকা"],a:3},
+{q:"পৃথিবীর বৃহত্তম নদী অববাহিকা কোনটি?",o:["গঙ্গা","নীলনদ","আমাজন","ব্রহ্মপুত্র"],a:2},
+{q:"পার্বত্য বা উচ্চগতিতে নদীর প্রধান কাজ কী?",o:["বহন","ক্ষয়","সঞ্চয়","বহন ও সঞ্চয়"],a:1},
+{q:"নদীর গতিবেগ দ্বিগুণ হলে তার বহন ক্ষমতা কত গুণ বৃদ্ধি পায়?",o:["2³ গুণ","2⁴ গুণ","2⁵ গুণ","2⁶ গুণ"],a:3},
+{q:"নদীর গতিবেগ দ্বিগুণ হলে বহন ক্ষমতা ৬৪ গুণ বাড়ে—এই সূত্রটিকে কী বলে?",o:["ষষ্ঠঘাতের সূত্র","চতুর্থঘাতের সূত্র","মাধ্যাকর্ষণ সূত্র","হিমবাহ সূত্র"],a:0},
+{q:"পৃথিবীর দীর্ঘতম ও গভীরতম ক্যানিয়ন কোনটি?",o:["ইচাং","ব্ল্যাক ক্যানিয়ন","গ্র্যান্ড ক্যানিয়ন","এল ক্যানন দ্য কল্কা"],a:2},
+{q:"কলোরাডো নদীর ওপর অবস্থিত বিখ্যাত ক্যানিয়নটির নাম কী?",o:["ইচাং","গ্র্যান্ড ক্যানিয়ন","ব্ল্যাক ক্যানিয়ন","কল্কা"],a:1},
+{q:"পৃথিবীর প্রশস্ততম জলপ্রপাতটি কোন নদীর ওপর অবস্থিত?",o:["আমাজন","নীল","মেকং","নায়াগ্রা"],a:2},
+{q:"মেকং নদীর ওপর অবস্থিত পৃথিবীর প্রশস্ততম জলপ্রপাতটির নাম কী?",o:["বোয়ামা","খোন","নায়াগ্রা","ভিক্টোরিয়া"],a:1},
+{q:"পৃথিবীর উচ্চতম জলপ্রপাত কোনটি?",o:["যোগ","নায়াগ্রা","শিবসমুদ্রম","সাল্টো অ্যাঞ্জেল"],a:3},
+{q:"কোন প্রাকৃতিক শক্তির ক্ষয়কার্যের ফলে মন্থকূপ বা পটহোল (Pothole) সৃষ্টি হয়?",o:["বায়ু","হিমবাহ","নদী","সমুদ্রতরঙ্গ"],a:2},
+{q:"ভারতের বৃহত্তম নদীমধ্যস্থ দ্বীপ বা চর কোনটি?",o:["পূর্বাশা দ্বীপ","পাম্বান দ্বীপ","মাজুলি দ্বীপ","কামচাটকা দ্বীপ"],a:2},
+{q:"মাজুলি দ্বীপ ভারতের কোন নদীর ওপর অবস্থিত?",o:["গঙ্গা","ব্রহ্মপুত্র","সিন্ধু","গোদাবরী"],a:1},
+{q:"পৃথিবীর বৃহত্তম নদীদ্বীপ কোনটি?",o:["মাজুলি","নয়াচর","ইলহা-দ্য-মারাজো","সাগরদ্বীপ"],a:2},
+{q:"ইলহা-দ্য-মারাজো দ্বীপটি কোন নদীর মোহনায় অবস্থিত?",o:["আমাজন","গঙ্গা","মিসিসিপি","নীলনদ"],a:0},
+{q:"পাখির পায়ের মতো আকৃতিবিশিষ্ট বদ্বীপ কোথায় গঠিত হয়েছে?",o:["নীলনদের মোহনায়","হোয়াংহোর মোহনায়","মিসিসিপি-মিসৌরির মোহনায়","সিন্ধুনদের মোহনায়"],a:2},
+{q:"পৃথিবীর বৃহত্তম বদ্বীপ কোনটি?",o:["মিসিসিপি নদীর বদ্বীপ","গঙ্গা-ব্রহ্মপুত্র নদীর মিলিত বদ্বীপ","কাবেরী নদীর বদ্বীপ","হোয়াংহো নদীর বদ্বীপ"],a:1},
+{q:"পৃথিবীর বৃহত্তম সুপেয় বা মিষ্টি জলের ভাণ্ডার কোনটি?",o:["নদী","সমুদ্র","হিমবাহ","হ্রদ"],a:2},
+{q:"পৃথিবীর ধীরতম হিমবাহ কোনটি?",o:["অ্যান্টার্কটিকার মেসার্ভ","আলাস্কার হুবার্ড","অ্যান্টার্কটিকার ল্যাম্বার্ট","আলাস্কার মালাসপিনা"],a:0},
+{q:"পৃথিবীর বৃহত্তম ও দীর্ঘতম মহাদেশীয় হিমবাহ কোনটি?",o:["মেসার্ভ","ল্যাম্বার্ট","হুবার্ড","সিয়াচেন"],a:1},
+{q:"পৃথিবীর দ্রুততম হিমবাহ কোনটি?",o:["মেসার্ভ","জেকবশ্যাভন","ল্যাম্বার্ট","মালাসপিনা"],a:1},
+{q:"ভারতের দীর্ঘতম হিমবাহের নাম কী?",o:["গঙ্গোত্রী","জেমু","সিয়াচেন","যমুনোত্রী"],a:2},
+{q:"নদীর যে স্থানে জলপ্রপাত সৃষ্টি হয়, সেখানে নিচের দিকে তৈরি হওয়া হাঁড়ির মতো গর্তকে কী বলে?",o:["মন্থকূপ","প্রপাতকূপ","গিরিখাত","ক্যানিয়ন"],a:1}
+];
+const letters=["ক","খ","গ","ঘ"];
+let index=0,score=0,selected=false,answers=[];
+const $=id=>document.getElementById(id);
+let attemptNo=1;
+try{attemptNo=Number(localStorage.getItem("scaGeoAttempt")||0)+1;localStorage.setItem("scaGeoAttempt",String(attemptNo));}catch(e){}
+$("attempt").textContent=attemptNo;
+function render(){
+ const item=questions[index]; selected=false;
+ $("questionCount").textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+ $("qLabel").textContent=`QUESTION ${String(index+1).padStart(2,"0")}`;
+ $("question").textContent=item.q;
+ $("score").textContent=score;
+ $("progress").style.width=`${index/questions.length*100}%`;
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরবর্তী প্রশ্ন →";
+ $("options").innerHTML="";
+ item.o.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.innerHTML=`<span class="letter">${letters[i]}</span>${opt}`;
+  b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+ });
+}
+function choose(choice){
+ if(selected)return;selected=true;
+ const item=questions[index],buttons=[...$("options").children],correct=choice===item.a;
+ answers.push({choice,correct});
+ if(correct)score++;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});
+ $("score").textContent=score;
+ const f=$("feedback");f.className="feedback show "+(correct?"good":"bad");
+ f.textContent=correct?"✓ সঠিক উত্তর!":`✗ ভুল উত্তর। সঠিক উত্তর: (${letters[item.a]}) ${item.o[item.a]}`;
+ $("nextBtn").disabled=false;
+}
+$("nextBtn").addEventListener("click",()=>{
+ if(!selected)return;
+ index++;
+ if(index<questions.length)render();else showResult();
+});
+function showResult(){
+ $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+ $("finalScore").textContent=`${score} / ${questions.length}`;
+ const pct=score/questions.length*100;
+ $("resultMessage").textContent=pct>=80?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":pct>=50?"ভালো চেষ্টা! আরও একবার অনুশীলন করো।":"আরও অনুশীলন প্রয়োজন। আবার পরীক্ষা দিয়ে নিজের স্কোর বাড়াও।";
+ $("progress").style.width="100%";
+ $("review").innerHTML="<h3>উত্তর পর্যালোচনা</h3>";
+ questions.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="review-item";
+  const chosen=answers[i].choice;
+  d.innerHTML=`<strong>${i+1}. ${q.q}</strong><div class="ans">সঠিক উত্তর: (${letters[q.a]}) ${q.o[q.a]}</div>${chosen!==q.a?`<div class="your">তোমার উত্তর: (${letters[chosen]}) ${q.o[chosen]}</div>`:'<div class="your" style="color:#138a50">তোমার উত্তর: সঠিক</div>'}`;
+  $("review").appendChild(d);
+ });
+}
+$("restartBtn").addEventListener("click",()=>{
+ index=0;score=0;answers=[];$("resultPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");
+ try{attemptNo=Number(localStorage.getItem("scaGeoAttempt")||attemptNo)+1;localStorage.setItem("scaGeoAttempt",String(attemptNo));}catch(e){attemptNo++;}
+ $("attempt").textContent=attemptNo;render();window.scrollTo({top:0,behavior:"smooth"});
+});
+render();
+</script>
+</body>
+</html>

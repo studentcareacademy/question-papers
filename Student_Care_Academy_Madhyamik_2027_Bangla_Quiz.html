@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক 2027 বাংলা মক টেস্ট | Student Care Academy</title>
+<style>
+:root{--navy:#10234b;--blue:#174ea6;--gold:#ffca28;--paper:#f4f7ff;--green:#16834a;--red:#d32f2f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:linear-gradient(135deg,#071b43,#173d7a 55%,#071b43);color:#17233c;min-height:100vh;padding:16px}
+.wrap{max-width:780px;margin:0 auto}
+header{background:linear-gradient(110deg,#101f4e,#1455a0,#101f4e);color:#fff;text-align:center;padding:22px 14px;border:2px solid var(--gold);border-radius:18px;box-shadow:0 8px 25px #0005;overflow:hidden}
+.brand{font-size:clamp(21px,5vw,32px);font-weight:900;letter-spacing:.3px;animation:glow 2s ease-in-out infinite alternate}
+.teacher{font-size:17px;margin-top:8px;color:#ffe082;font-weight:700;animation:slide 3s ease-in-out infinite}
+@keyframes glow{from{text-shadow:0 0 4px #fff,0 0 9px #65cfff;transform:scale(1)}to{text-shadow:0 0 9px #fff,0 0 22px #ffcf40;transform:scale(1.025)}}
+@keyframes slide{0%,100%{opacity:.65;letter-spacing:0}50%{opacity:1;letter-spacing:1px}}
+.sub{color:#fff;text-align:center;font-size:18px;font-weight:800;margin:17px 0}
+.panel{background:#fff;border-radius:18px;padding:clamp(17px,4vw,28px);margin:14px 0;box-shadow:0 8px 24px #0003}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#17366f;font-weight:800}
+.progress{height:9px;background:#e5eaf4;border-radius:20px;overflow:hidden;margin:14px 0 20px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ffb300,#16834a);transition:width .3s}
+.qtag{color:#c27800;font-size:14px;font-weight:900}
+.question{font-size:clamp(19px,4vw,23px);font-weight:800;line-height:1.65;margin:9px 0 20px;color:#10234b}
+.options{display:grid;gap:11px}
+.option{width:100%;text-align:left;border:2px solid #dce4f2;background:#f8faff;padding:13px 15px;border-radius:12px;font-size:17px;line-height:1.5;color:#182b50;cursor:pointer;transition:.18s;font-family:inherit}
+.option:hover:not(:disabled){border-color:#3677d5;background:#edf4ff;transform:translateY(-1px)}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#e5f7ec;border-color:var(--green);color:#075d30;font-weight:800}
+.option.wrong{background:#ffebeb;border-color:var(--red);color:#a31313;font-weight:800}
+.feedback{margin-top:16px;padding:13px;border-radius:11px;font-weight:800;display:none;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#e5f7ec;color:#075d30}
+.feedback.bad{background:#fff0e8;color:#9b3d00}
+.controls{display:flex;justify-content:flex-end;margin-top:18px}
+button.primary{border:0;border-radius:12px;background:linear-gradient(100deg,#174ea6,#0b2d68);color:#fff;font-size:17px;font-weight:800;padding:13px 24px;cursor:pointer;font-family:inherit}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.result{text-align:center}
+.score{font-size:clamp(35px,9vw,54px);font-weight:900;color:#0c397d;margin:10px 0}
+.resultline{font-size:18px;font-weight:800;margin:12px 0;color:#19345f}
+.resultgrid{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pill{background:#eef3ff;border:1px solid #d6e2fb;border-radius:12px;padding:12px 18px;min-width:125px;font-weight:800}
+.pill strong{display:block;font-size:24px;color:#174ea6}
+.note{font-size:13px;color:#62718b;margin-top:14px}
+footer{text-align:center;color:#dce7ff;font-size:13px;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="teacher">Teacher:- Tapan Mandal</div>
+</header>
+<div class="sub">🔴 মাধ্যমিক 2027 বাংলা মক টেস্ট 🔴</div>
+
+<section id="quiz" class="panel">
+  <div class="topline"><span id="counter">প্রশ্ন 1 / 30</span><span id="answered">উত্তর দেওয়া হয়েছে: 0</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="qtag" id="category"></div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+  <div class="controls"><button class="primary" id="next" disabled>পরের প্রশ্ন →</button></div>
+</section>
+
+<section id="result" class="panel result hidden">
+  <div style="font-size:25px;font-weight:900;color:#174ea6">🎉 পরীক্ষা সম্পূর্ণ হয়েছে!</div>
+  <div class="score" id="score">0 / 30</div>
+  <div class="resultline" id="examNo">পরীক্ষা দিয়েছেন: 1</div>
+  <div class="resultgrid">
+    <div class="pill">সঠিক উত্তর<strong id="correctCount">0</strong></div>
+    <div class="pill">ভুল উত্তর<strong id="wrongCount">0</strong></div>
+    <div class="pill">প্রাপ্ত নম্বর<strong id="percent">0%</strong></div>
+  </div>
+  <p id="message" style="font-size:18px;font-weight:800"></p>
+  <button class="primary" onclick="restart()">আবার পরীক্ষা দিন ↻</button>
+  <div class="note">প্রতিটি সঠিক উত্তরের জন্য 1 নম্বর। কোনো সময়সীমা নেই।</div>
+</section>
+<footer>STUDENT CARE ACADEMY • মাধ্যমিক 2027</footer>
+</div>
+<script>
+const questions = [
+{c:"গল্প — জ্ঞানচক্ষু",q:"\"পৃথিবীতে এমন অলৌকিক ঘটনাও ঘটে!\" — অলৌকিক ঘটনাটি কী?",o:["তপনের গল্প ছাপা হওয়া","মেসোমশাইয়ের লেখক হওয়া","ছোটোমাসির তপনের গল্প পড়া","তপনের নিজে গল্প লেখা"],a:0},
+{c:"গল্প — জ্ঞানচক্ষু",q:"তপন তার লেখা প্রথম গল্পটি কাকে দেখিয়েছিল?",o:["বাবাকে","ছোটোমাসিকে","নতুন মেসোকে","দাদাকে"],a:1},
+{c:"গল্প — বহুরূপী",q:"হরিদা বিরাগী সেজে কার বাড়িতে গিয়েছিলেন?",o:["ভবতোষের বাড়ি","জগদীশবাবুর বাড়ি","অনাদির বাড়ি","কাশীনাথের বাড়ি"],a:1},
+{c:"গল্প — বহুরূপী",q:"হরিদা বাইজির ছদ্মবেশে রোজগার করেছিলেন—",o:["আট টাকা দশ আনা","দশ টাকা আট আনা","আট টাকা আট আনা","দশ টাকা দশ আনা"],a:0},
+{c:"গল্প — পথের দাবী",q:"গিরীশ মহাপাত্রের ট্যাঁক থেকে কী পাওয়া গিয়েছিল?",o:["একটি ছুরি ও কলম","একটি টাকা ও গণ্ডা ছয়েক পয়সা","একটি ঘড়ি ও চাবি","একটি গাঁজার কলকে ও রুমাল"],a:1},
+{c:"গল্প — পথের দাবী",q:"অপূর্ব কোন স্টেশনে পুলিশের হাতে হেনস্তা হয়েছিল?",o:["বর্মা","রেঙ্গুন","ফোয়াং","থারাওড্ডি"],a:2},
+{c:"গল্প — অদল-বদল",q:"ইসাব ও অমৃতের মধ্যে কীসের বিনিময় হয়েছিল?",o:["বইয়ের","জামার","খেলার","টাকার"],a:1},
+{c:"গল্প — নদীর বিদ্রোহ",q:"নদেরচাঁদ কোন পেশার সাথে যুক্ত ছিল?",o:["স্কুল শিক্ষক","স্টেশন মাস্টার","পোস্টমাস্টার","রেলের কেরানি"],a:1},
+{c:"কবিতা — অসুখী একজন",q:"'অসুখী একজন' কবিতায় কে অপেক্ষায় দাঁড়িয়েছিল?",o:["কবি","মেয়েটি","শিশুটি","বুড়ো মানুষটি"],a:1},
+{c:"কবিতা — আয় আরো বেঁধে বেঁধে থাকি",q:"\"আমাদের পথ নেই কোনো\" — কবির মতে কী করতে হবে?",o:["পালিয়ে যেতে হবে","যুদ্ধ করতে হবে","আরো বেঁধে বেঁধে থাকতে হবে","চুপ করে থাকতে হবে"],a:2},
+{c:"কবিতা — আফ্রিকা",q:"'আফ্রিকা' কবিতায় কাকে 'অপরিচিতা' বলা হয়েছে?",o:["প্রকৃতিকে","আফ্রিকাকে","রুদ্র সমুদ্রকে","বনস্পতিকে"],a:1},
+{c:"কবিতা — অভিষেক",q:"\"ছিঁড়িলা কুসুমদাম রোষে মহাবলী\" — মহাবলী কে?",o:["রাবণ","রামচন্দ্র","ইন্দ্রজিৎ (মেঘনাদ)","বীরবাহু"],a:2},
+{c:"কবিতা — অভিষেক",q:"'অভিষেক' কাব্যাংশটি কোন মহাকাব্যের অন্তর্গত?",o:["বৃত্রসংহার","মেঘনাদবধ কাব্য","রামের সুমতি","পদ্মাবতী"],a:1},
+{c:"কবিতা — প্রলয়োল্লাস",q:"'প্রলয়োল্লাস' কবিতায় 'দ্বাদশ রবির বহ্নিজ্বালা' কার নয়নে?",o:["শিবের","কালভৈরবের","অসুরের","রাবণের"],a:1},
+{c:"কবিতা — সিন্ধুতীরে",q:"'সিন্ধুতীরে' কবিতাটি কোন কাব্যগ্রন্থ থেকে নেওয়া হয়েছে?",o:["সতীময়না","পদ্মাবতী","চণ্ডীমঙ্গল","অন্নদামঙ্গল"],a:1},
+{c:"কবিতা — অস্ত্রের বিরুদ্ধে গান",q:"'অস্ত্রের বিরুদ্ধে গান' কবিতায় কবি অস্ত্র কোথায় রাখতে বলেছেন?",o:["মাটিতে","জলে","গানের দুটি পায়ে","নদীর তীরে"],a:2},
+{c:"প্রবন্ধ — হারিয়ে যাওয়া কালি কলম",q:"'হারিয়ে যাওয়া কালি কলম' প্রবন্ধে লেখকের প্রথম ফাউন্টেন পেনের নাম কী ছিল?",o:["পার্কার","শেফার্ড","পাইলট","ওয়াটারম্যান"],a:2},
+{c:"প্রবন্ধ — হারিয়ে যাওয়া কালি কলম",q:"\"কালি কলম মন লেখে তিন জন\" — প্রবন্ধটির লেখক কে?",o:["রাজশেখর বসু","শ্রীপান্থ (নিখিল সরকার)","শরৎচন্দ্র চট্টোপাধ্যায়","প্রমথ চৌধুরী"],a:1},
+{c:"প্রবন্ধ — হারিয়ে যাওয়া কালি কলম",q:"ফাউন্টেন পেনের বাংলা নাম 'ঝরনা কলম' কে দিয়েছিলেন?",o:["বঙ্কিমচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","ঈশ্বরচন্দ্র বিদ্যাসাগর","সুকুমার রায়"],a:1},
+{c:"প্রবন্ধ — বাংলা ভাষায় বিজ্ঞান",q:"'বাংলা ভাষায় বিজ্ঞান' প্রবন্ধে লেখক বাংলায় বিজ্ঞান চর্চার প্রধান বাধা হিসেবে কাকে চিহ্নিত করেছেন?",o:["ভাষার দুর্বলতাকে","পারিভাষিক শব্দের অভাবকে","ইংরেজি ভাষার প্রভাবকে","শিক্ষকের অভাবকে"],a:1},
+{c:"প্রবন্ধ — বাংলা ভাষায় বিজ্ঞান",q:"'সেনসিটাইজড পেপার' এর বাংলা অনুবাদ কী?",o:["সুগ্রাহী কাগজ","সাদা কাগজ","পাতলা কাগজ","মোটা কাগজ"],a:0},
+{c:"নাটক — সিরাজদ্দৌলা",q:"সিরাজদ্দৌলার কাছে ইংরেজদের প্রতিনিধি হয়ে কে এসেছিলেন?",o:["ক্লাইভ","ওয়াটসন","ওয়াটস","ড্রেক"],a:2},
+{c:"নাটক — সিরাজদ্দৌলা",q:"\"বাংলার এই দুর্দিনে আমাকে ত্যাগ করবেন না\" — সিরাজ কাকে একথা বলেছেন?",o:["মীরজাফরকে","মোহনলালকে","জগৎ শেঠকে","ঘসেটি বেগমকে"],a:1},
+{c:"নাটক — সিরাজদ্দৌলা",q:"ঘসেটি বেগম সম্পর্কে সিরাজদ্দৌলার কে ছিলেন?",o:["দিদিমা","মাসি","পিসি","মা"],a:1},
+{c:"ব্যাকরণ — কারক",q:"'কলমে' লেখা হয় — রেখাঙ্কিত পদটি কোন কারক?",o:["কর্তৃকারক","কর্মকারক","করণ কারক","অপাদান কারক"],a:2},
+{c:"ব্যাকরণ — সমাস",q:"ব্যাসবাক্যের অপর নাম কী?",o:["সমস্যমান পদ","সমস্তপদ","বিগ্রহবাক্য","পূর্বপদ"],a:2},
+{c:"ব্যাকরণ — সমাস",q:"'রাজপথ' — এর সঠিক ব্যাসবাক্য ও সমাস কী?",o:["রাজার পথ (তৎপুরুষ)","পথের রাজা (ষষ্ঠী তৎপুরুষ)","রাজ ও পথ (দ্বন্দ্ব)","রাজা রূপ পথ (কর্মধারয়)"],a:1},
+{c:"ব্যাকরণ — সমাস",q:"'মেঘনাদবধ' কোন সমাসের উদাহরণ?",o:["দ্বন্দ্ব সমাস","তৎপুরুষ সমাস","বহুব্রীহি সমাস","অব্যয়ীভাব সমাস"],a:1},
+{c:"ব্যাকরণ — বাক্য",q:"'তুমি কি আজ স্কুলে যাবে?' — এটি অর্থগত দিক থেকে কোন শ্রেণির বাক্য?",o:["নির্দেশক বাক্য","প্রশ্নবোধক বাক্য","অনুজ্ঞাসূচক বাক্য","বিস্ময়সূচক বাক্য"],a:1},
+{c:"ব্যাকরণ — বাচ্য",q:"\"আমার দ্বারা এ কাজ হবে না।\" — এটি কোন বাচ্যের উদাহরণ?",o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:1}
+];
+let index=0, score=0, selected=false, attempt=1;
+const $=id=>document.getElementById(id);
+function render(){
+ selected=false;
+ const item=questions[index];
+ $("counter").textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+ $("answered").textContent=`উত্তর দেওয়া হয়েছে: ${index}`;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("category").textContent=item.c;
+ $("question").textContent=`${index+1}. ${item.q}`;
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+   const b=document.createElement("button");
+   b.className="option";
+   b.textContent=`${["(ক)","(খ)","(গ)","(ঘ)"][i]} ${option}`;
+   b.onclick=()=>choose(i);
+   $("options").appendChild(b);
+ });
+ $("feedback").className="feedback";
+ $("feedback").textContent="";
+ $("next").disabled=true;
+ $("next").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরের প্রশ্ন →";
+}
+function choose(choice){
+ if(selected)return;
+ selected=true;
+ const item=questions[index], buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{
+   b.disabled=true;
+   if(i===item.a)b.classList.add("correct");
+   if(i===choice && choice!==item.a)b.classList.add("wrong");
+ });
+ const fb=$("feedback");
+ if(choice===item.a){score++;fb.textContent="✓ সঠিক উত্তর!";fb.className="feedback show good";}
+ else{fb.textContent=`✗ ভুল উত্তর। সঠিক উত্তর: ${["(ক)","(খ)","(গ)","(ঘ)"][item.a]} ${item.o[item.a]}`;fb.className="feedback show bad";}
+ $("answered").textContent=`উত্তর দেওয়া হয়েছে: ${index+1}`;
+ $("next").disabled=false;
+}
+$("next").onclick=()=>{
+ if(!selected)return;
+ index++;
+ if(index<questions.length)render();else finish();
+};
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ const attempts=Number(localStorage.getItem("sca_bangla2027_attempts")||0)+1;
+ localStorage.setItem("sca_bangla2027_attempts",String(attempts));
+ $("score").textContent=`${score} / ${questions.length}`;
+ $("examNo").textContent=`পরীক্ষা দিয়েছেন: ${attempts}`;
+ $("correctCount").textContent=score;
+ $("wrongCount").textContent=questions.length-score;
+ const pct=Math.round(score/questions.length*100);
+ $("percent").textContent=`${pct}%`;
+ $("message").textContent=pct>=90?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":pct>=70?"খুব ভালো! আরও একটু অনুশীলন করো।":pct>=50?"ভালো চেষ্টা! ভুলগুলো দেখে আবার অনুশীলন করো।":"আরও অনুশীলন করো—তুমি নিশ্চয়ই পারবে!";
+}
+function restart(){index=0;score=0;$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});}
+render();
+</script>
+</body>
+</html>

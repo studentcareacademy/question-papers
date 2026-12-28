@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিবাজি উৎসব | Student Care Academy Quiz</title>
+<style>
+:root{--gold:#ffd66b;--deep:#071a3b;--panel:#102b59;--blue:#164b91;--green:#16834a;--red:#b52b36}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;color:#fff;background:radial-gradient(circle at top,#173f78 0,#081a39 48%,#030b1c 100%);padding:18px}
+.wrap{max-width:820px;margin:auto}
+header{text-align:center;padding:18px 12px 22px}
+.brand{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:.3px;color:#ffe28a;text-shadow:0 0 9px #ffb52e,0 0 22px #ff9d00;animation:glow 1.8s ease-in-out infinite alternate}
+.teacher{font-size:16px;color:#fff;margin-top:8px;letter-spacing:.5px;animation:float 2.5s ease-in-out infinite}
+@keyframes glow{from{filter:brightness(.9);transform:scale(1)}to{filter:brightness(1.25);transform:scale(1.025)}}
+@keyframes float{0%,100%{opacity:.75}50%{opacity:1}}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 auto 14px;flex-wrap:wrap}
+.pill{background:#0e2b56;border:1px solid #5479b7;border-radius:30px;padding:9px 14px;font-weight:700;color:#ffe28a}
+.progress{height:9px;background:#233d63;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#f3a72c,#fff0a6);transition:width .3s}
+.card{background:linear-gradient(145deg,rgba(17,48,94,.97),rgba(5,21,48,.98));border:1px solid #5276ad;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 40px #0008}
+.qno{color:#ffda76;font-weight:800;margin-bottom:12px}
+.question{font-size:clamp(19px,4vw,25px);line-height:1.65;font-weight:800;margin:0 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:1px solid #6b8dbb;background:linear-gradient(110deg,#12376c,#0c2852);border-radius:14px;color:#fff;text-align:left;padding:15px 16px;font:inherit;font-size:17px;line-height:1.5;cursor:pointer;transition:.18s;min-height:60px}
+.option:hover:not(:disabled){transform:translateY(-2px);border-color:#ffe28a;background:#1b4a86}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#126b40;border:2px solid #65e69c}
+.option.wrong{background:#8a2632;border:2px solid #ff8790}
+.option .letter{color:#ffda76;font-weight:900;margin-right:8px}
+.feedback{display:none;margin-top:18px;padding:14px 16px;border-radius:13px;font-size:17px;font-weight:700;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#0d5838;border:1px solid #58d994}
+.feedback.bad{background:#70232d;border:1px solid #ff8992}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+button.primary{border:0;border-radius:30px;padding:13px 24px;background:linear-gradient(90deg,#ffbd43,#ffe99a);color:#18233c;font-size:17px;font-weight:900;cursor:pointer}
+button.primary:disabled{opacity:.4;cursor:not-allowed}
+.small{color:#b9cbe5;font-size:14px}
+.result{text-align:center;display:none}
+.result.show{display:block}
+.trophy{font-size:54px;margin:6px}
+.total{font-size:clamp(35px,8vw,56px);color:#ffe28a;font-weight:900;margin:10px}
+.result h2{color:#ffe28a;font-size:27px}
+.result p{font-size:18px;line-height:1.7}
+.review{margin-top:20px;text-align:left}
+.review details{background:#0d2850;border:1px solid #45699d;border-radius:12px;padding:12px 15px;margin:9px 0}
+.review summary{cursor:pointer;font-weight:700;line-height:1.6}
+.review .answer{color:#8df0b4;margin-top:8px}
+footer{text-align:center;color:#8fa9ce;font-size:13px;padding:20px}
+@media(max-width:600px){.options{grid-template-columns:1fr}.option{min-height:54px}.topline{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="teacher">Teacher:- Tapan Mandal</div>
+</header>
+<div class="topline">
+  <div class="pill" id="progressText">প্রশ্ন 1 / 30</div>
+  <div class="pill">Score: <span id="liveScore">0</span></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<main class="card" id="quizCard">
+  <div class="qno" id="qno">প্রশ্ন 1</div>
+  <h1 class="question" id="question"></h1>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions">
+    <span class="small" id="status">সঠিক উত্তর নির্বাচন করুন</span>
+    <button class="primary" id="nextBtn" disabled>পরের প্রশ্ন →</button>
+  </div>
+</main>
+<section class="card result" id="result">
+  <div class="trophy">🏆</div>
+  <h2>পরীক্ষা সম্পূর্ণ!</h2>
+  <div class="total"><span id="finalScore">0</span> / 30</div>
+  <p>মোট Score: <b id="scoreLine">0</b><br>পরীক্ষা দিয়েছেন: <b id="attempts">1</b> বার</p>
+  <p id="remark"></p>
+  <button class="primary" id="retryBtn">আবার পরীক্ষা দিন ↻</button>
+  <div class="review" id="review"><h3>উত্তর পর্যালোচনা</h3></div>
+</section>
+<footer>Student Care Academy • Learn, Practice & Succeed</footer>
+</div>
+<script>
+const questions = [
+{q:'"কোন্ দূর শতাব্দের কোন্-এক ____ দিবসে"— শূন্যস্থানে কী হবে?',o:['অজ্ঞাত','অখ্যাত','বিস্মৃত','অশুভ'],a:1},
+{q:'শিবাজির কপালে (ভাল) ঐক্যের ভাবনাটি কিসের মতো নেমে এসেছিল?',o:['উল্কাপাতের মতো','সূর্যকিরণের মতো','তড়িৎপ্রভাবৎ (বিদ্যুতের মতো)','বজ্রপাতের মতো'],a:2},
+{q:'"তন্দ্রাতুর সন্ধ্যাকালে শত পল্লিসন্তানের দল / ছিল ____ করি।"— শূন্যস্থানে সঠিক শব্দটি কী?',o:['বক্ষে','কোলে','অঙ্কে','হৃদয়ে'],a:0},
+{q:'মারাঠার প্রান্তর থেকে শিবাজির কোনটি দিগন্তে মহামন্ত্র লিখে দিয়েছিল?',o:['তলোয়ার','বজ্রশিখা','গৈরিক পতাকা','অগ্নিবাণ'],a:1},
+{q:'দিল্লির রাজপ্রাসাদের (দিল্লিরাজশালা) কক্ষগুলিতে কী অন্ধকারে মিশে যেতে লাগল?',o:['রাজমুকুট','মোগলমহিমা','দীপালোকমালা','রাজসিংহাসন'],a:2},
+{q:'মোগলমহিমার শ্মশানশয্যায় কাদের বীভৎস চিৎকার শোনা গিয়েছিল?',o:['শৃগালের','শবলুব্ধ গৃধুদের (শকুনের)','কাকের','পেঁচার'],a:1},
+{q:'বণিকলক্ষ্মী কোন পথে রাজসিংহাসন এনেছিল?',o:['রাজপথের আলোয়','সমুদ্রপথের অন্ধকারে','সুরঙ্গপথের অন্ধকারে','বনপথের আড়ালে'],a:2},
+{q:'বঙ্গদেশ বণিকলক্ষ্মীকে কিসের জলে অভিষিক্ত করে নিয়েছিল?',o:['সমুদ্রের জলে','গঙ্গোদকে (গঙ্গার জলে)','বৃষ্টির জলে','যমুনার জলে'],a:1},
+{q:'বিদেশিদের ইতিহাসে শিবাজির পুণ্য চেষ্টাকে কী বলা হয়েছে?',o:['দস্যুর ব্যর্থ চেষ্টা','তস্করের নিষ্ফল প্রয়াস','বিদ্রোহীর আস্ফালন','বণিকের চক্রান্ত'],a:1},
+{q:"কবি 'মিথ্যাময়ী' ইতিবৃত্তকে কী করতে বলেছেন?",o:['সত্য লিখতে','ক্ষান্ত করতে মুখর ভাষণ','ক্ষমা চাইতে','দেশ ছেড়ে যেতে'],a:1},
+{q:'শিবাজির সত্য তপস্যাকে কোথায় কেউ বাধা দিতে পারবে না বলে কবি নিশ্চিত?',o:['পৃথিবীতে','ভারতে','ত্রিদিবে (স্বর্গ-মর্ত্য-পাতালে)','মারাঠায়'],a:2},
+{q:'শিবাজির প্রাণোৎসর্গ ও সত্যসাধন কোথায় ঘটেছিল?',o:['রণক্ষেত্রে','স্বদেশলক্ষ্মীর পূজাঘরে','মারাঠার অরণ্যে','দিল্লির দরবারে'],a:1},
+{q:'"অম্বর আচ্ছন্ন করে"— এখানে ‘অম্বর’ শব্দের অর্থ কী?',o:['পৃথিবী','আকাশ','সমুদ্র','পর্বত'],a:1},
+{q:'কবি নিজেকে ভারতের কোন অঞ্চলের কবি বলে উল্লেখ করেছেন?',o:['পশ্চিম-ভারতের','উত্তর-ভারতের','পূর্ব-ভারতের','দক্ষিণ-ভারতের'],a:2},
+{q:'বঙ্গের অঙ্গনদ্বারে কোথা হতে কী ধ্বনিত হয়েছিল?',o:['শঙ্খনাদ','জয়ভেরী','রণদুন্দুভি','মঙ্গলগীত'],a:1},
+{q:'‘প্রাচীদিগন্ত’ বলতে কোন দিককে বোঝানো হয়েছে?',o:['পশ্চিম দিক','উত্তর দিক','পূর্ব দিক','দক্ষিণ দিক'],a:2},
+{q:'"যারে ভেবেছিল সবে কোন্কালে হয়েছে নিঃশেষ / ____।"— শূন্যস্থানে কী হবে?',o:['কালের প্রভাবে','কর্মপরপারে','মরণের পারে','বিস্মৃতির তলে'],a:1},
+{q:'সেই সত্য আজ ভারতের দ্বারে কী বেশ ধরে এসেছে?',o:['সন্ন্যাসীর','রাজার','পূজ্য অতিথির','বৈরাগীর'],a:2},
+{q:'শিবাজির উদার নয়ন কোন দিকে একদৃষ্টে চেয়ে আছে?',o:['অতীতের পানে','বর্তমানের পানে','ভবিষ্যের পানে','দিগন্তের পানে'],a:2},
+{q:'আজ শিবাজির কোন মূর্তি নিয়ে উপস্থিত হওয়ার কথা বলা হয়েছে?',o:['বীরমূর্তি','রণমূর্তি','তপোমূর্তি','রুদ্রমূর্তি'],a:2},
+{q:'অতীতে আকাশ পাগল করে কোন রণধ্বনি বাজত?',o:['জয়তু শিবাজি','বন্দে মাতরম্','হর হর হর','জয় ভবানী'],a:2},
+{q:'আজ শিবাজির নাম কোথা থেকে নেমে এসে আহ্বান করেছে?',o:['দেবলোক হতে','পিতৃলোক হতে','স্বর্গলোক হতে','মর্ত্যলোক হতে'],a:1},
+{q:'দীর্ঘকাল অন্তর্ধান করার পর শিবাজির তপস্যাতেজ কী রূপে নতুন প্রভাত আনবে?',o:['বজ্রশিখা-রূপে','মৃত্যুহীন বাণী-রূপে','গৈরিক পতাকা-রূপে','কৃপাণদীপ্তি-রূপে'],a:1},
+{q:'শিবাজি যখন মারাঠার প্রান্ত থেকে ডেকেছিলেন, কবি তাঁকে কী বলে সম্বোধন করেছেন?',o:['মহারাজ','ধর্মরাজ','রাজতপস্বী','বীর মারাঠি'],a:1},
+{q:'"মৃত্যুসিংহাসনে আজি বসিয়াছ ____।"— শূন্যস্থানে সঠিক শব্দটি কী?',o:['অমরমুরতি','তাপসমুরতি','রাজমুরতি','বীরমুরতি'],a:0},
+{q:'শিবাজির সমুন্নত ললাটে কী শোভা পাচ্ছে?',o:['তিলক','রাজকিরীট (রাজমুকুট)','বজ্রশিখা','পুষ্পমাল্য'],a:1},
+{q:'কবিতায় বঙ্গের সন্তানদের সংখ্যা কত বলা হয়েছে?',o:['সাত কোটি','আট কোটি','নয় কোটি','দশ কোটি'],a:1},
+{q:"কবি কাকে 'দরিদ্রের বল' বলেছেন?",o:['গৈরিক পতাকাকে','বৈরাগীর উত্তরী বসনকে','তপোমূর্তিকে','রাজদণ্ডকে'],a:1},
+{q:'"কণ্ঠে কণ্ঠে বক্ষে বক্ষে ভারতে মিলিবে সর্বদেশ / ____ তব।"— শূন্যস্থানে কী হবে?',o:['মহামন্ত্রে','ধ্যানমন্ত্রে','বিজয়মন্ত্রে','পূজামন্ত্রে'],a:1},
+{q:"কবিতার শেষ পঙ্‌ক্তিতে 'এক পুণ্য নামে' কী করার আহ্বান জানানো হয়েছে?",o:['যুদ্ধ করার','একত্রে একটি গৌরব ভোগ করার','রাজকর দেওয়ার','ধ্বজা ওড়ানোর'],a:1}
+];
+const letters=['ক','খ','গ','ঘ'];
+let index=0,score=0,chosen=false,attemptCount=0;
+const $=id=>document.getElementById(id);
+function getAttempts(){try{return Number(localStorage.getItem('shibajiQuizAttempts')||0)}catch(e){return 0}}
+function setAttempts(n){try{localStorage.setItem('shibajiQuizAttempts',String(n))}catch(e){}}
+function render(){
+ const item=questions[index];chosen=false;
+ $('progressText').textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+ $('qno').textContent=`প্রশ্ন ${index+1}`;
+ $('question').textContent=item.q;
+ $('liveScore').textContent=score;
+ $('bar').style.width=(index/questions.length*100)+'%';
+ $('status').textContent='সঠিক উত্তর নির্বাচন করুন';
+ $('feedback').className='feedback';$('feedback').textContent='';
+ $('nextBtn').disabled=true;
+ $('nextBtn').textContent=index===questions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন →';
+ $('options').innerHTML='';
+ item.o.forEach((opt,i)=>{
+  const b=document.createElement('button');b.className='option';
+  b.innerHTML=`<span class="letter">${letters[i]}.</span>${opt}`;
+  b.addEventListener('click',()=>selectAnswer(i));$('options').appendChild(b);
+ });
+}
+function selectAnswer(choice){
+ if(chosen)return;chosen=true;
+ const item=questions[index],buttons=[...$('options').children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');if(i===choice&&choice!==item.a)b.classList.add('wrong')});
+ const good=choice===item.a;
+ if(good)score++;
+ $('liveScore').textContent=score;
+ $('status').textContent=good?'সঠিক উত্তর!':'উত্তরটি সঠিক হয়নি';
+ $('feedback').className='feedback show '+(good?'good':'bad');
+ $('feedback').textContent=good?'✓ সঠিক উত্তর! দারুণ করেছেন।':`✗ সঠিক উত্তর: ${letters[item.a]}. ${item.o[item.a]}`;
+ $('nextBtn').disabled=false;
+}
+function finish(){
+ $('quizCard').style.display='none';$('result').classList.add('show');
+ $('bar').style.width='100%';$('progressText').textContent='পরীক্ষা সম্পূর্ণ';
+ $('finalScore').textContent=score;$('scoreLine').textContent=score;
+ $('attempts').textContent=attemptCount;
+ const pct=score/questions.length*100;
+ $('remark').textContent=pct>=90?'অসাধারণ! আপনার প্রস্তুতি খুব ভালো।':pct>=70?'খুব ভালো! আরও একটু অনুশীলন করুন।':pct>=50?'ভালো চেষ্টা। নিয়মিত অনুশীলন চালিয়ে যান।':'আবার অনুশীলন করুন—আপনি পারবেন!';
+ $('review').innerHTML='<h3>উত্তর পর্যালোচনা</h3>'+questions.map((q,i)=>`<details><summary>${i+1}. ${q.q}</summary><div class="answer">সঠিক উত্তর: ${letters[q.a]}. ${q.o[q.a]}</div></details>`).join('');
+}
+$('nextBtn').addEventListener('click',()=>{if(!chosen)return;if(index<questions.length-1){index++;render()}else finish()});
+function start(){
+ index=0;score=0;attemptCount=getAttempts()+1;setAttempts(attemptCount);
+ $('result').classList.remove('show');$('quizCard').style.display='block';render();
+}
+$('retryBtn').addEventListener('click',start);
+start();
+</script>
+</body>
+</html>

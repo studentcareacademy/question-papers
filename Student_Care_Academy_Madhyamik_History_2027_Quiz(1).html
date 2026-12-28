@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক ইতিহাস 2027 | Student Care Academy</title>
+<style>
+:root{--bg:#080d27;--panel:#111b46;--panel2:#17265b;--gold:#ffd76a;--cyan:#69e4ff;--white:#f7f8ff;--muted:#b9c4e8;--green:#20c783;--red:#ff5d72}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--white);background:radial-gradient(ellipse at top,#233b80 0%,#10183e 42%,#05091d 100%);padding:16px}
+.wrap{max-width:850px;margin:auto}
+header{text-align:center;padding:18px 12px 22px}
+.brand{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:.3px;background:linear-gradient(90deg,#fff3a8,#ffb84d,#fff,#77e8ff,#fff3a8);background-size:250% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 3.5s linear infinite, float 2.5s ease-in-out infinite}
+.teacher{margin-top:7px;color:#d9e7ff;font-size:clamp(15px,3.5vw,19px);font-weight:700;animation:pulse 2s ease-in-out infinite}
+@keyframes shine{to{background-position:250% center}}@keyframes float{50%{transform:translateY(-4px)}}@keyframes pulse{50%{text-shadow:0 0 14px #69e4ff}}
+h1{font-size:clamp(21px,4.5vw,30px);margin:10px 0;color:var(--gold)}
+.panel{background:linear-gradient(145deg,rgba(25,39,91,.96),rgba(10,17,50,.98));border:1px solid rgba(125,183,255,.35);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 18px 50px #0008}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:#26396f;border:1px solid #5874bb;border-radius:999px;padding:8px 14px;font-weight:800;color:#fff}
+.pill strong{color:var(--gold);font-size:19px;margin-left:5px}
+.progress{height:8px;background:#26345f;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .3s}
+.qnum{color:var(--cyan);font-weight:800;margin-bottom:9px}
+.question{font-size:clamp(18px,4vw,23px);line-height:1.65;font-weight:800;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.option{width:100%;text-align:left;border:1px solid #5369a8;background:linear-gradient(90deg,#1a2a61,#14204c);color:white;padding:14px 16px;border-radius:14px;font:600 16px/1.55 inherit;cursor:pointer;transition:.2s;display:flex;gap:12px;align-items:flex-start}
+.option:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);background:#263a78}
+.option .letter{color:var(--gold);font-weight:900;min-width:28px}
+.option.correct{background:linear-gradient(90deg,#075b49,#117b5b);border-color:#39e6a5}
+.option.wrong{background:linear-gradient(90deg,#762b42,#9b304b);border-color:#ff8291}
+.option:disabled{cursor:default}
+.feedback{min-height:32px;margin:16px 0 4px;font-weight:800;font-size:17px}
+.feedback.good{color:#61f0b2}.feedback.bad{color:#ff9aa8}
+.controls{display:flex;justify-content:flex-end;margin-top:12px}
+button.next,button.primary{border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(90deg,#ffd76a,#ffad43);color:#172044;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 6px 20px #0004}
+button:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center}
+.result .trophy{font-size:58px;margin:5px}
+.score{font-size:clamp(36px,8vw,58px);font-weight:1000;color:var(--gold);margin:8px}
+.result p{color:var(--muted);font-size:17px}
+.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.review{margin-top:22px;text-align:left}
+.review details{background:#101c49;border:1px solid #344b86;border-radius:12px;padding:12px 14px;margin:9px 0}
+.review summary{cursor:pointer;font-weight:750;line-height:1.6}
+.review .ans{color:#72efb8;margin-top:8px}
+.hidden{display:none}
+footer{text-align:center;color:#aab7dc;font-size:13px;padding:18px}
+@media(max-width:520px){body{padding:10px}.panel{border-radius:17px}.option{padding:12px}.topline{align-items:stretch}.pill{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="teacher">Teacher:- Tapan Mandal</div>
+  <h1>🔴 মাধ্যমিক ইতিহাস 2027 🔴</h1>
+</header>
+<main class="panel">
+  <section id="quiz">
+    <div class="topline">
+      <div class="pill">প্রশ্ন <strong id="current">1</strong> / 30</div>
+      <div class="pill">Score <strong id="score">0</strong></div>
+      <div class="pill">Exam <strong id="attempt">1</strong></div>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="qnum" id="qnum">প্রশ্ন 1</div>
+    <p class="question" id="question"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="controls"><button class="next" id="next" disabled>পরের প্রশ্ন →</button></div>
+  </section>
+  <section id="result" class="result hidden">
+    <div class="trophy">🏆</div>
+    <h2>পরীক্ষা সম্পূর্ণ!</h2>
+    <div class="score" id="finalScore">0 / 30</div>
+    <p id="message"></p>
+    <p>সঠিক উত্তর: <strong id="rightCount">0</strong> &nbsp;|&nbsp; ভুল উত্তর: <strong id="wrongCount">0</strong></p>
+    <div class="result-actions">
+      <button class="primary" id="again">আবার পরীক্ষা দিন</button>
+      <button class="primary" id="showReview">উত্তর পর্যালোচনা</button>
+    </div>
+    <div class="review hidden" id="review"></div>
+  </section>
+</main>
+<footer>Student Care Academy • মাধ্যমিক ইতিহাস প্রস্তুতি</footer>
+</div>
+<script>
+const questions = [
+{q:"ব্রিটিশ ভারতের প্রথম ভারতীয় মহিলা চিকিৎসক কে ছিলেন?",o:["সরোজিনী নাইডু","কাদম্বিনী গঙ্গোপাধ্যায়","লীলা নাগ","উর্মিলা দেবী"],a:1},
+{q:"কলকাতা বিশ্ববিদ্যালয় আইন কত সালে পাস হয়?",o:["1901","1904","1906","1917"],a:1},
+{q:"স্যাডলার কমিশন কত সালে গঠিত হয়েছিল?",o:["1904","1914","1917","1922"],a:2},
+{q:"রাজা রামমোহন রায় কত সালে আত্মীয়সভা প্রতিষ্ঠা করেন?",o:["1815","1828","1836","1838"],a:0},
+{q:"'ব্রহ্মানন্দ' উপাধিতে কাকে ভূষিত করা হয়েছিল?",o:["দেবেন্দ্রনাথ ঠাকুর","কেশবচন্দ্র সেন","রাজা রামমোহন রায়","স্বামী বিবেকানন্দ"],a:1},
+{q:"বাল্যবিবাহ ও বহুবিবাহ নিষিদ্ধ এবং অসবর্ণ বিবাহ আইনসিদ্ধ হয় কোন আইনে?",o:["কলকাতা বিশ্ববিদ্যালয় আইন","ভারতীয় অরণ্য আইন","তিন আইন (1872)","ছোটনাগপুর প্রজাস্বত্ব আইন"],a:2},
+{q:"'যত মত তত পথ'—এই বাণীটি কার?",o:["স্বামী বিবেকানন্দ","লালন ফকির","শ্রীরামকৃষ্ণ পরমহংসদেব","দেবেন্দ্রনাথ ঠাকুর"],a:2},
+{q:"স্বামী বিবেকানন্দ কত সালে 'রামকৃষ্ণ মিশন' প্রতিষ্ঠা করেন?",o:["1895","1897","1901","1905"],a:1},
+{q:"'মেদিনীপুরের লক্ষ্মীবাঈ' নামে কে পরিচিত?",o:["মাতঙ্গিনী হাজরা","রানি শিরোমণি","লীলা নাগ","বেগম হযরত মহল"],a:1},
+{q:"'দামিন-ই-কোহ' কথার অর্থ কী?",o:["পাহাড়ের প্রান্তদেশ","পৃথিবীর পিতা","ভয়ংকর বিশৃঙ্খলা","শত্রুর দেশ"],a:0},
+{q:"মুন্ডা বিদ্রোহের নেতা বিরসা মুন্ডা কী নামে পরিচিত ছিলেন?",o:["বাংলার বাঘ","ধরতি আবা","রাষ্ট্রগুরু","মাস্টারদা"],a:1},
+{q:"মুন্ডা সমাজে জমির যৌথ মালিকানা প্রথাকে কী বলা হয়?",o:["কামিয়াতি","হারওয়াহি","খুঁৎকাঠি প্রথা","বেট বেগারি"],a:2},
+{q:"তিতুমীরের নেতৃত্বে পরিচালিত 1831 সালের কৃষক বিদ্রোহটি কী নামে পরিচিত?",o:["রংপুর বিদ্রোহ","বারাসত বিদ্রোহ","পাবনা বিদ্রোহ","ভিল বিদ্রোহ"],a:1},
+{q:"'বঙ্গভাষা প্রকাশিকা সভা' কত সালে প্রতিষ্ঠিত হয়েছিল?",o:["1836","1838","1843","1876"],a:0},
+{q:"কোন গ্রন্থটিকে 'ভারতীয় জাতীয়তাবাদের গীতা' বলা হয়?",o:["গোরা","বর্তমান ভারত","আনন্দমঠ","হীরকসূত্র"],a:2},
+{q:"1857 সালের মহাবিদ্রোহকে 'ভারতের প্রথম স্বাধীনতা সংগ্রাম' কে বলেছেন?",o:["রমেশচন্দ্র মজুমদার","বিনায়ক দামোদর সাভারকর","সুরেন্দ্রনাথ সেন","অনিল শীল"],a:1},
+{q:"'ভারতমাতা' চিত্রটি কে অঙ্কন করেন?",o:["গগনেন্দ্রনাথ ঠাকুর","রবীন্দ্রনাথ ঠাকুর","অবনীন্দ্রনাথ ঠাকুর","উপেন্দ্রকিশোর রায়চৌধুরী"],a:2},
+{q:"বিশ্বের প্রাচীনতম মুদ্রিত গ্রন্থ 'হীরকসূত্র' কত খ্রিস্টাব্দে ছাপা হয়েছিল?",o:["868 খ্রিস্টাব্দে","1778 খ্রিস্টাব্দে","1816 খ্রিস্টাব্দে","1847 খ্রিস্টাব্দে"],a:0},
+{q:"বাংলা ছাপাখানার জন্য আধুনিক 'লাইনোটাইপ' কত সালে প্রবর্তিত হয়?",o:["1895","1917","1928","1935"],a:3},
+{q:"কলকাতায় 'ইন্ডিয়ান অ্যাসোসিয়েশন ফর দ্য কাল্টিভেশন অব সায়েন্স' (IACS) কে প্রতিষ্ঠা করেন?",o:["আচার্য জগদীশচন্দ্র বসু","ড. মহেন্দ্রলাল সরকার","আচার্য প্রফুল্লচন্দ্র রায়","স্যার আশুতোষ মুখোপাধ্যায়"],a:1},
+{q:"'বাংলার বিশ্বকর্মা' নামে কে পরিচিত?",o:["পঞ্চানন কর্মকার","রাজেন্দ্রনাথ মুখোপাধ্যায়","তারকনাথ পালিত","গঙ্গাকিশোর ভট্টাচার্য"],a:1},
+{q:"ভারতের প্রথম স্বদেশী ওষুধ ও রাসায়নিক প্রস্তুতকারক প্রতিষ্ঠান 'বেঙ্গল কেমিক্যালস' কে প্রতিষ্ঠা করেন?",o:["আচার্য প্রফুল্লচন্দ্র রায়","সি. ভি. রমন","জগদীশচন্দ্র বসু","ড. মহেন্দ্রলাল সরকার"],a:0},
+{q:"উত্তরপ্রদেশের 'একা আন্দোলন' (1921-22)-এর প্রধান নেতা কে ছিলেন?",o:["বাবা রামচন্দ্র","মাদারী পাশি","জয়প্রকাশ নারায়ণ","মুজাফফর আহমেদ"],a:1},
+{q:"মেদিনীপুরের তমলুকে 'তাম্রলিপ্ত জাতীয় সরকার' কত সালে গঠিত হয়েছিল?",o:["1930","1940","1942","1944"],a:2},
+{q:"'ভারতীয় বিপ্লববাদের জননী' নামে কে পরিচিত?",o:["সরোজিনী নাইডু","মাদাম ভিকাজি রুস্তম কামা","লক্ষ্মী স্বামীনাথন","মাতঙ্গিনী হাজরা"],a:1},
+{q:"ঢাকায় 'দীপালি সংঘ' (1923) কে প্রতিষ্ঠা করেন?",o:["উর্মিলা দেবী","জ্যোতির্ময়ী গঙ্গোপাধ্যায়","লীলা নাগ (রায়)","কল্পনা দত্ত"],a:2},
+{q:"'দাক্ষিণাত্যের বিদ্যাসাগর' নামে কে পরিচিত?",o:["ই. ভি. রামাস্বামী নায়কার","বীরেশলিঙ্গম পান্তুলু","ড. বি. আর. আম্বেদকর","হরিচাঁদ ঠাকুর"],a:1},
+{q:"1932 সালে 'সাম্প্রদায়িক বাঁটোয়ারা নীতি' কোন ব্রিটিশ প্রধানমন্ত্রী ঘোষণা করেন?",o:["লর্ড কার্জন","র‍্যামসে ম্যাকডোনাল্ড","চার্লস টেগার্ট","স্যার উইলিয়াম জোন্স"],a:1},
+{q:"হায়দরাবাদকে ভারতভুক্ত করার জন্য ভারত সরকার 1948 সালে যে অভিযান চালায় তার নাম কী?",o:["ভারতভুক্তির দলিল","অপারেশন পোলো","আলিপুর মামলা","মাহাদ সত্যাগ্রহ"],a:1},
+{q:"ফজল আলি কমিশনের সুপারিশের ভিত্তিতে 'রাজ্য পুনর্গঠন আইন' কত সালে পাস হয়?",o:["1948","1950","1953","1956"],a:3}
+];
+const letters=["(ক)","(খ)","(গ)","(ঘ)"];
+let index=0,score=0,attempt=1,answers=[];
+const $=id=>document.getElementById(id);
+function render(){
+ const item=questions[index];
+ $("current").textContent=String(index+1);
+ $("score").textContent=String(score);
+ $("attempt").textContent=String(attempt);
+ $("qnum").textContent="প্রশ্ন "+String(index+1);
+ $("bar").style.width=(index/questions.length*100)+"%";
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ $("feedback").textContent="";
+ $("feedback").className="feedback";
+ $("next").disabled=true;
+ item.o.forEach((option,i)=>{
+  const b=document.createElement("button");b.className="option";
+  const l=document.createElement("span");l.className="letter";l.textContent=letters[i];
+  const t=document.createElement("span");t.textContent=option;
+  b.append(l,t);b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+ });
+}
+function choose(choice){
+ const item=questions[index],buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===choice&&choice!==item.a)b.classList.add("wrong")});
+ const ok=choice===item.a;if(ok)score++;
+ answers[index]=choice;
+ $("score").textContent=String(score);
+ $("feedback").textContent=ok?"✓ সঠিক উত্তর!":"✗ সঠিক উত্তর: "+letters[item.a]+" "+item.o[item.a];
+ $("feedback").classList.add(ok?"good":"bad");
+ $("next").disabled=false;
+ $("next").textContent=index===questions.length-1?"ফলাফল দেখুন":"পরের প্রশ্ন →";
+}
+$("next").addEventListener("click",()=>{
+ if(index<questions.length-1){index++;render()}else showResult();
+});
+function showResult(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("bar").style.width="100%";
+ $("finalScore").textContent=String(score)+" / "+String(questions.length);
+ $("rightCount").textContent=String(score);
+ $("wrongCount").textContent=String(questions.length-score);
+ $("message").textContent=score===30?"অসাধারণ! সবকটি উত্তর সঠিক হয়েছে।":score>=24?"খুব ভালো! তোমার প্রস্তুতি আরও মজবুত করো।":score>=15?"ভালো চেষ্টা! ভুল উত্তরগুলো দেখে আবার অনুশীলন করো।":"আরও অনুশীলন করো—তুমি নিশ্চয়ই পারবে!";
+ $("review").innerHTML="";
+ questions.forEach((q,i)=>{
+  const d=document.createElement("details");
+  const s=document.createElement("summary");s.textContent=String(i+1)+". "+q.q;
+  const p=document.createElement("div");p.className="ans";
+  p.textContent="সঠিক উত্তর: "+letters[q.a]+" "+q.o[q.a]+" | তোমার উত্তর: "+(answers[i]===undefined?"দেওয়া হয়নি":letters[answers[i]]+" "+q.o[answers[i]]);
+  d.append(s,p);$("review").appendChild(d);
+ });
+}
+$("again").addEventListener("click",()=>{
+ attempt++;index=0;score=0;answers=[];$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("review").classList.add("hidden");$("showReview").textContent="উত্তর পর্যালোচনা";render();
+});
+$("showReview").addEventListener("click",()=>{
+ $("review").classList.toggle("hidden");
+ $("showReview").textContent=$("review").classList.contains("hidden")?"উত্তর পর্যালোচনা":"পর্যালোচনা বন্ধ করুন";
+});
+render();
+</script>
+</body>
+</html>

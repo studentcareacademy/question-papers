@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy - Life Science Mock Test</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:"Noto Sans Bengali","Arial",sans-serif;
+ background:linear-gradient(135deg,#07152e,#142d59,#07152e);
+ color:#fff;
+ min-height:100vh;
+ padding:15px;
+}
+.container{max-width:750px;margin:auto}
+.header{
+ text-align:center;padding:22px 10px;
+ border:2px solid #f5c542;border-radius:16px;
+ background:linear-gradient(120deg,#101f47,#243e72,#101f47);
+ box-shadow:0 0 18px #e5b73566;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ from{box-shadow:0 0 8px #f5c542}
+ to{box-shadow:0 0 24px #f5c542}
+}
+.header h1{
+ margin:0;color:#ffdf55;font-size:clamp(22px,5vw,32px);
+ animation:shine 2s infinite alternate;
+}
+@keyframes shine{
+ from{text-shadow:0 0 5px #ffcf40}
+ to{text-shadow:0 0 16px #fff,0 0 25px #ffcf40}
+}
+.header p{margin:9px 0 0;color:#fff;font-size:16px}
+.heading{
+ text-align:center;color:#ffe16b;font-size:23px;
+ margin:22px 0 15px;font-weight:bold;
+}
+.info{
+ display:flex;justify-content:space-between;
+ gap:10px;margin-bottom:15px;
+}
+.info div{
+ flex:1;text-align:center;padding:12px 5px;
+ border-radius:10px;background:#172e59;
+ border:1px solid #f2c94c;
+ font-size:15px;
+}
+.info strong{color:#ffdf55;font-size:22px}
+.card{
+ background:#fff;color:#17213a;
+ border-radius:16px;padding:20px;
+ box-shadow:0 5px 20px #0006;
+}
+.progress{
+ height:9px;background:#ddd;border-radius:20px;
+ margin-bottom:18px;overflow:hidden;
+}
+.progress-bar{
+ height:100%;width:0%;background:#13a86b;
+ transition:.3s;
+}
+.chapter{
+ color:#d18a00;font-size:15px;font-weight:bold;
+ margin-bottom:12px;
+}
+.question{
+ font-size:19px;font-weight:bold;
+ line-height:1.8;margin-bottom:20px;
+}
+.options{display:grid;gap:12px}
+.option{
+ width:100%;padding:13px 14px;
+ border:2px solid #d7dce7;border-radius:10px;
+ background:#f5f7fc;color:#17213a;
+ text-align:left;font-size:16px;
+ cursor:pointer;transition:.2s;
+ font-family:inherit;
+}
+.option:hover:not(:disabled){
+ background:#e5edff;border-color:#3158a5;
+}
+.option.correct{
+ background:#d2f8df!important;
+ border-color:#12a34a!important;color:#075d27;
+ font-weight:bold;
+}
+.option.wrong{
+ background:#ffe0e0!important;
+ border-color:#e33!important;color:#a00000;
+}
+.option:disabled{cursor:default}
+.feedback{
+ display:none;margin-top:17px;padding:14px;
+ border-radius:10px;font-size:16px;
+ line-height:1.8;font-weight:bold;
+}
+.feedback.show{display:block}
+.feedback.good{background:#d9f8e3;color:#075b29}
+.feedback.bad{background:#ffe1e1;color:#a00000}
+.next{
+ display:none;width:100%;margin-top:18px;
+ padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,#e6a900,#ffdb54);
+ color:#17213a;font-size:18px;
+ font-weight:bold;cursor:pointer;
+ font-family:inherit;
+}
+.next.show{display:block}
+.start-screen,.result{
+ text-align:center;padding:28px 15px;
+ background:#fff;color:#17213a;
+ border-radius:16px;
+}
+.start-screen h2,.result h2{color:#123d83}
+.start,.restart{
+ padding:14px 28px;border:0;border-radius:10px;
+ background:#e9ae13;color:#111;
+ font-size:18px;font-weight:bold;
+ cursor:pointer;font-family:inherit;
+ margin-top:15px;
+}
+.result-score{
+ font-size:45px;color:#0c8a4b;font-weight:bold;
+ margin:15px;
+}
+.stats{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin:20px 0;
+}
+.stats span{
+ background:#edf2ff;padding:13px;
+ border-radius:10px;font-weight:bold;
+}
+.hidden{display:none!important}
+.footer{text-align:center;color:#c9d7f5;margin:22px 0 8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+ <h1>Student Care Academy</h1>
+ <p>Teacher:- Tapan Mandal</p>
+</div>
+
+<div class="heading">মাধ্যমিক জীবন বিজ্ঞান Mock Test</div>
+
+<div id="startScreen" class="start-screen">
+ <h2>🧬 জীবন বিজ্ঞান পরীক্ষা</h2>
+ <p>অধ্যায়: ৫টি</p>
+ <p>মোট প্রশ্ন: 25</p>
+ <p>পূর্ণমান: 25</p>
+ <p>প্রতিটি প্রশ্নের সঠিক উত্তরে 1 নম্বর।</p>
+ <p>সময় নির্দিষ্ট নেই। নিজের গতিতে পরীক্ষা দাও।</p>
+ <button class="start" onclick="startQuiz()">পরীক্ষা শুরু করুন</button>
+</div>
+
+<div id="quizArea" class="hidden">
+ <div class="info">
+  <div>Score<br><strong id="score">0</strong></div>
+  <div>Exam<br><strong id="attempt">1</strong></div>
+  <div>Question<br><strong id="number">1/25</strong></div>
+ </div>
+
+ <div class="card">
+  <div class="progress"><div class="progress-bar" id="bar"></div></div>
+  <div class="chapter" id="chapter"></div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next" id="next" onclick="nextQuestion()">পরবর্তী প্রশ্ন ➜</button>
+ </div>
+</div>
+
+<div id="result" class="result hidden">
+ <h2>🎉 পরীক্ষা সম্পূর্ণ!</h2>
+ <p>Student Care Academy</p>
+ <div class="result-score" id="finalScore">0/25</div>
+ <div class="stats">
+  <span>সঠিক উত্তর: <b id="right">0</b></span>
+  <span>ভুল উত্তর: <b id="wrong">0</b></span>
+  <span>শতকরা: <b id="percent">0%</b></span>
+ </div>
+ <h3 id="remark"></h3>
+ <button class="restart" onclick="startQuiz()">আবার পরীক্ষা দিন ↻</button>
+</div>
+
+<div class="footer">
+ © Student Care Academy | Teacher: Tapan Mandal
+</div>
+</div>
+
+<script>
+const questions = [
+{
+c:"অধ্যায় ১: জীবজগতে নিয়ন্ত্রণ ও সমন্বয়",
+q:"কোনো উদ্দীপকের তীব্রতা অনুসারে উদ্ভিদ অঙ্গের স্থান পরিবর্তনজনিত চলনকে কী বলে?",
+o:["ট্রপিক চলন","ন্যাস্টিক চলন","ট্যাকটিক চলন","প্রকরণ চলন"],a:1
+},
+{
+c:"অধ্যায় ১: জীবজগতে নিয়ন্ত্রণ ও সমন্বয়",
+q:"উদ্ভিদের অগ্রস্থ প্রকটতা নিয়ন্ত্রণ করে কোন হরমোন?",
+o:["অক্সিন","জিব্বেরেলিন","সাইটোকাইনিন","ইথিলিন"],a:0
+},
+{
+c:"অধ্যায় ১: জীবজগতে নিয়ন্ত্রণ ও সমন্বয়",
+q:"নিচের কোনটি একটি গ্যাসীয় উদ্ভিদ হরমোন?",
+o:["IAA","GA₃","ইথিলিন","কাইনেটিন"],a:2
+},
+{
+c:"অধ্যায় ১: জীবজগতে নিয়ন্ত্রণ ও সমন্বয়",
+q:"মানুষের গমনের সময় দেহের ভারসাম্য নিয়ন্ত্রণ করে মস্তিষ্কের কোন অংশ?",
+o:["গুরুমস্তিষ্ক","লঘুমস্তিষ্ক","সুষুম্নাশীর্ষক","থ্যালামাস"],a:1
+},
+{
+c:"অধ্যায় ১: জীবজগতে নিয়ন্ত্রণ ও সমন্বয়",
+q:"চোখের কোন অংশটি প্রতিবিম্ব গঠনে সাহায্য করে?",
+o:["কর্নিয়া","আইরিশ","রেটিনা","কোরয়েড"],a:2
+},
+{
+c:"অধ্যায় ২: জীবনের প্রবাহমানতা",
+q:"ডিএনএ (DNA)-তে কোন নাইট্রোজেনযুক্ত ক্ষারকটি থাকে না?",
+o:["অ্যাডেনিন","গুয়ানিন","সাইটোসিন","ইউরাসিল"],a:3
+},
+{
+c:"অধ্যায় ২: জীবনের প্রবাহমানতা",
+q:"কোষ বিভাজনের কোন দশায় ক্রোমোজোমগুলো বিষুব অঞ্চলে অবস্থান করে?",
+o:["প্রোফেজ","মেটাফেজ","অ্যানাফেজ","টেলোফেজ"],a:1
+},
+{
+c:"অধ্যায় ২: জীবনের প্রবাহমানতা",
+q:"কোনটি অ্যামাইটোসিস কোষ বিভাজনের উদাহরণ?",
+o:["ব্যাকটেরিয়া ও ইস্ট","মানুষ ও ব্যাঙ","আম ও জাম","ফার্ণ ও মস"],a:0
+},
+{
+c:"অধ্যায় ২: জীবনের প্রবাহমানতা",
+q:"পাতার মাধ্যমে অঙ্গজ বংশবিস্তার করে কোন উদ্ভিদ?",
+o:["আলু","কচুরিপানা","পাথরকুচি","আদা"],a:2
+},
+{
+c:"অধ্যায় ২: জীবনের প্রবাহমানতা",
+q:"মানুষের বৃদ্ধির কোন দশায় প্রজনন অঙ্গের পরিপূর্ণতা ঘটে?",
+o:["শৈশব","বয়ঃসন্ধি","প্রাপ্তবয়স্ক","বার্ধক্য"],a:1
+},
+{
+c:"অধ্যায় ৩: বংশগতি এবং কয়েকটি সাধারণ জিনগত রোগ",
+q:"মেন্ডেলের একসংকর জনন পরীক্ষায় F₂ জনুতে ফিনোটাইপিক অনুপাত কত?",
+o:["1:2:1","3:1","9:3:3:1","1:1"],a:1
+},
+{
+c:"অধ্যায় ৩: বংশগতি এবং কয়েকটি সাধারণ জিনগত রোগ",
+q:"নিচের কোনটি একটি প্রচ্ছন্ন বৈশিষ্ট্য (মটর গাছের ক্ষেত্রে)?",
+o:["লম্বা কাণ্ড","বেগুনি ফুল","কুঞ্চিত বীজ","হলুদ বীজ"],a:2
+},
+{
+c:"অধ্যায় ৩: বংশগতি এবং কয়েকটি সাধারণ জিনগত রোগ",
+q:"হিমোফিলিয়া রোগের জন্য দায়ী জিনটি কোথায় অবস্থিত?",
+o:["অটোজোমে","X ক্রোমোজোমে","Y ক্রোমোজোমে","সব কটি"],a:1
+},
+{
+c:"অধ্যায় ৩: বংশগতি এবং কয়েকটি সাধারণ জিনগত রোগ",
+q:"মানুষের দেহকোষে অটোজোমের সংখ্যা কত?",
+o:["৪৪টি (২২ জোড়া)","৪৬টি (২৩ জোড়া)","২টি (১ জোড়া)","২২টি"],a:0
+},
+{
+c:"অধ্যায় ৩: বংশগতি এবং কয়েকটি সাধারণ জিনগত রোগ",
+q:"রয়্যাল ডিজিজ (Royal Disease) কোন রোগকে বলা হয়?",
+o:["বর্ণান্ধতা","থ্যালাসেমিয়া","হিমোফিলিয়া","অ্যালবিনিজম"],a:2
+},
+{
+c:"অধ্যায় ৪: অভিব্যক্তি ও অভিযোজন",
+q:"'অর্জিত বৈশিষ্ট্যের বংশানুসরণ' মতবাদটির প্রবক্তা কে?",
+o:["ডারউইন","ল্যামার্ক","দ্য ভ্রিস","ওয়েসম্যান"],a:1
+},
+{
+c:"অধ্যায় ৪: অভিব্যক্তি ও অভিযোজন",
+q:"ঘোড়ার বিবর্তনের ইতিহাসে সবচেয়ে প্রাচীন জীবাশ্মটি হলো—",
+o:["মেসোহিপ্পাস","মেরিচিপ্পাস","ইওহিপ্পাস","ইকুয়াস"],a:2
+},
+{
+c:"অধ্যায় ৪: অভিব্যক্তি ও অভিযোজন",
+q:"পাখির ডানা ও প্রজাপতির ডানা কোন ধরনের অঙ্গ?",
+o:["সমসংস্থ অঙ্গ","সমবৃত্তীয় অঙ্গ","নিষ্ক্রিয় অঙ্গ","প্রতিস্থাপিত অঙ্গ"],a:1
+},
+{
+c:"অধ্যায় ৪: অভিব্যক্তি ও অভিযোজন",
+q:"সুন্দরী গাছের শ্বাসমূলে কোন অভিযোজনগত বৈশিষ্ট্য দেখা যায়?",
+o:["বাষ্পমোচন রোধ","অতিরিক্ত লবণ ত্যাগ ও শ্বসন","জল সঞ্চয়","খাদ্য সঞ্চয়"],a:1
+},
+{
+c:"অধ্যায় ৪: অভিব্যক্তি ও অভিযোজন",
+q:"মাছের পটকার কোন অংশটি গ্যাস উৎপাদন করে?",
+o:["রেড গ্রন্থি","রেটিয়া মিরাবিলিয়া","অগ্র প্রকোষ্ঠ","পশ্চাৎ প্রকোষ্ঠ"],a:0
+},
+{
+c:"অধ্যায় ৫: পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ",
+q:"নিচের কোনটি একটি নাইট্রোজেন সংবন্ধনকারী ব্যাকটেরিয়া?",
+o:["সিউডোমোনাস","থায়োব্যাসিলাস","অ্যাজোটোব্যাকটর","নাইট্রোসোমোনাস"],a:2
+},
+{
+c:"অধ্যায় ৫: পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ",
+q:"কোন গ্যাসটি অ্যাসিড বৃষ্টির জন্য প্রধানত দায়ী?",
+o:["অক্সিজেন","সালফার ডাই-অক্সাইড (SO₂)","হাইড্রোজেন","নাইট্রোজেন"],a:1
+},
+{
+c:"অধ্যায় ৫: পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ",
+q:"জীববৈচিত্র্যের হটস্পট (Hotspot) হতে গেলে কত শতাংশ এন্ডেমিক প্রজাতি থাকতে হয়?",
+o:["অন্তত ১,৫০০টি সংবাহী উদ্ভিদ প্রজাতি","৫০% উদ্ভিদ প্রজাতি","৫০০টি প্রাণী প্রজাতি","১০০টি বিরল প্রজাতি"],a:0
+},
+{
+c:"অধ্যায় ৫: পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ",
+q:"নিচের কোনটি ইন-সিটু (In-situ) সংরক্ষণের উদাহরণ নয়?",
+o:["জাতীয় উদ্যান","অভয়ারণ্য","বায়োস্ফিয়ার রিজার্ভ","চিড়িয়াখানা"],a:3
+},
+{
+c:"অধ্যায় ৫: পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ",
+q:"JFM (Joint Forest Management) প্রকল্পটি প্রথম পশ্চিমবঙ্গের কোথায় শুরু হয়েছিল?",
+o:["সুন্দরবনে","আড়াবাড়ি অরণ্যে","বক্সা টাইগার রিজার্ভে","গরুমারায়"],a:1
+}
+];
+
+let current=0,score=0,answered=false,attempt=0;
+
+function startQuiz(){
+ attempt++;
+ current=0;
+ score=0;
+ document.getElementById("startScreen").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quizArea").classList.remove("hidden");
+ document.getElementById("attempt").textContent=attempt;
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("score").textContent=score;
+ document.getElementById("number").textContent=(current+1)+"/"+questions.length;
+ document.getElementById("chapter").textContent=q.c;
+ document.getElementById("question").textContent=(current+1)+". "+q.q;
+ document.getElementById("bar").style.width=(current/questions.length*100)+"%";
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q.o.forEach((option,i)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent="("+String.fromCharCode(0x0995+i)+") "+option;
+  btn.onclick=()=>checkAnswer(i);
+  box.appendChild(btn);
+ });
+ const fb=document.getElementById("feedback");
+ fb.className="feedback";
+ fb.textContent="";
+ document.getElementById("next").classList.remove("show");
+}
+
+function checkAnswer(selected){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q.a)btn.classList.add("correct");
+ });
+ const fb=document.getElementById("feedback");
+ if(selected===q.a){
+  score++;
+  fb.textContent="✓ সঠিক উত্তর! অভিনন্দন।";
+  fb.classList.add("good");
+ }else{
+  fb.textContent="✗ ভুল উত্তর! সঠিক উত্তর: "+q.o[q.a];
+  fb.classList.add("bad");
+  buttons[selected].classList.add("wrong");
+ }
+ document.getElementById("score").textContent=score;
+ document.getElementById("next").classList.add("show");
+ document.getElementById("next").textContent=
+  current===questions.length-1?"ফলাফল দেখুন 🏆":"পরবর্তী প্রশ্ন ➜";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("quizArea").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ const percent=Math.round(score/questions.length*100);
+ document.getElementById("finalScore").textContent=score+"/25";
+ document.getElementById("right").textContent=score;
+ document.getElementById("wrong").textContent=questions.length-score;
+ document.getElementById("percent").textContent=percent+"%";
+ let remark="";
+ if(percent>=90)remark="🌟 অসাধারণ! তুমি খুব ভালো প্রস্তুতি নিয়েছ।";
+ else if(percent>=75)remark="👏 খুব ভালো! এভাবেই এগিয়ে চলো।";
+ else if(percent>=50)remark="👍 ভালো চেষ্টা! আরও অনুশীলন করো।";
+ else remark="📚 আরও পড়াশোনা করো, আবার পরীক্ষা দাও।";
+ document.getElementById("remark").textContent=remark;
+}
+</script>
+</body>
+</html>

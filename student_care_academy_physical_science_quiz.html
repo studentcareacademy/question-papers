@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Care Academy - Physical Science Quiz</title>
+<style>
+:root{--navy:#10234b;--blue:#1757b8;--gold:#ffc928;--green:#16834a;--red:#c62828;--bg:#f1f5fb}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eaf1ff,#fff8e6);font-family:"Noto Sans Bengali","Nirmala UI",Arial,sans-serif;color:#17233b;min-height:100vh}
+header{background:linear-gradient(110deg,#101d45,#174da0,#6b2ca0);color:white;text-align:center;padding:23px 12px;box-shadow:0 4px 16px #14264a44}
+.brand{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:.3px;animation:glow 2s ease-in-out infinite alternate}
+.teacher{margin-top:8px;font-size:17px;font-weight:700;animation:float 2.5s ease-in-out infinite}
+@keyframes glow{from{text-shadow:0 0 3px #fff,0 0 8px #ffd54f}to{text-shadow:0 0 8px #fff,0 0 18px #ffca28,0 0 28px #ff8f00}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.wrap{max-width:760px;margin:24px auto;padding:0 14px 30px}
+.panel{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #1c37651c}
+.heading{text-align:center;color:var(--navy);font-weight:900;font-size:22px;margin:0 0 6px}
+.sub{text-align:center;color:#5b6880;margin:0 0 20px}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#edf3ff;border-radius:12px;padding:11px 14px;margin-bottom:18px;font-weight:800;color:#173b78}
+.progress{height:9px;background:#e4eaf3;border-radius:20px;overflow:hidden;margin:0 0 20px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#1b70d5,#19a66a);transition:width .3s}
+.qnum{color:#1757b8;font-weight:900;margin-bottom:10px}
+.question{font-size:20px;font-weight:800;line-height:1.65;margin:0 0 18px}
+.options{display:grid;gap:11px}
+.option{border:2px solid #dce4f0;border-radius:12px;padding:13px 14px;text-align:left;background:#fff;font-size:17px;line-height:1.5;cursor:pointer;transition:.18s;color:#18243b}
+.option:hover:not(:disabled){border-color:#3779d6;background:#f4f8ff}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#e5f7ec;border-color:#16834a;color:#11683b;font-weight:800}
+.option.wrong{background:#fff0f0;border-color:#c62828;color:#a51d1d;font-weight:800}
+.feedback{display:none;margin-top:16px;padding:13px;border-radius:11px;font-weight:800;line-height:1.5}
+.feedback.good{display:block;background:#e5f7ec;color:#11683b}
+.feedback.bad{display:block;background:#fff0f0;color:#a51d1d}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+button.primary{border:0;border-radius:12px;background:linear-gradient(110deg,#174da0,#6b2ca0);color:#fff;padding:13px 25px;font-size:17px;font-weight:900;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center}
+.score{font-size:46px;color:#1454a4;font-weight:1000;margin:12px 0}
+.resultbox{background:#edf4ff;border-radius:14px;padding:15px;margin:15px 0;font-size:18px;line-height:1.8}
+.small{font-size:14px;color:#64718a}
+footer{text-align:center;color:#6d7890;font-size:13px;margin-top:17px}
+@media(max-width:480px){.panel{padding:17px}.question{font-size:18px}.option{font-size:16px}.meta{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Student Care Academy</div>
+  <div class="teacher">Teacher:- Tapan Mandal</div>
+</header>
+<main class="wrap">
+<section class="panel" id="quiz">
+  <h1 class="heading">মাধ্যমিক ভৌত বিজ্ঞান</h1>
+  <p class="sub">প্রথম অধ্যায়: পরিবেশের জন্য ভাবনা</p>
+  <div class="meta"><span id="progressText">প্রশ্ন 1 / 25</span><span>Score: <b id="liveScore">0</b></span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="qnum" id="qnum">QUESTION 01</div>
+  <p class="question" id="question"></p>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="next" disabled>Next Question →</button></div>
+</section>
+<section class="panel result" id="result" hidden>
+  <h1 class="heading">পরীক্ষা সম্পূর্ণ!</h1>
+  <p>আপনার মোট প্রাপ্ত নম্বর</p>
+  <div class="score" id="finalScore">0 / 25</div>
+  <div class="resultbox">
+    <div>সঠিক উত্তর: <b id="correctCount">0</b></div>
+    <div>ভুল উত্তর: <b id="wrongCount">0</b></div>
+    <div>পরীক্ষা দিয়েছেন: <b id="attemptCount">1</b> বার</div>
+    <div id="remark"></div>
+  </div>
+  <button class="primary" id="restart">আবার পরীক্ষা দিন ↻</button>
+  <p class="small">আপনার ফলাফল দেখে আরও ভালো প্রস্তুতি নিন।</p>
+</section>
+<footer>© Student Care Academy | All Rights Reserved</footer>
+</main>
+<script>
+const questions = [
+{q:"নীচের কোন গ্যাসটি ওজোনস্তর ক্ষয়ে সহায়তা করে না?",o:["NO","NO₂","CFC","CO₂"],a:3},
+{q:"বায়ুমণ্ডলের কোন স্তরে ঝড়-বৃষ্টি ও বজ্রপাত ঘটে?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","থার্মোস্ফিয়ার"],a:0},
+{q:"বায়ুমণ্ডলের কোন স্তরের ঘনত্ব ও চাপ সবচেয়ে বেশি?",o:["স্ট্র্যাটোস্ফিয়ার","ট্রপোস্ফিয়ার","মেসোস্ফিয়ার","এক্সোস্ফিয়ার"],a:1},
+{q:"বায়ুমণ্ডলের কোন স্তরে সর্বনিম্ন তাপমাত্রা লক্ষ করা যায়?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","থার্মোস্ফিয়ার"],a:2},
+{q:"বেতার তরঙ্গ বায়ুমণ্ডলের কোন স্তর থেকে প্রতিফলিত হয়ে ভূপৃষ্ঠে ফিরে আসে?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","আয়নোস্ফিয়ার","এক্সোস্ফিয়ার"],a:2},
+{q:"আন্তর্জাতিক স্পেস স্টেশনের কক্ষপথটি বায়ুমণ্ডলের কোন স্তরে অবস্থিত?",o:["মেসোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","ট্রপোস্ফিয়ার","থার্মোস্ফিয়ার"],a:3},
+{q:"বায়ুমণ্ডলের কোন স্তরে জেট বিমান চলাচল করে?",o:["ট্রপোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","মেসোস্ফিয়ার","থার্মোস্ফিয়ার"],a:1},
+{q:"ওজোনস্তরের ঘনত্ব বা গাঢ়ত্ব পরিমাপের একক কী?",o:["জুল","ডবসন","ডেসিবেল","পাস্কাল"],a:1},
+{q:"ওজোনস্তর সূর্য থেকে আগত কোন রশ্মির ভূপৃষ্ঠে আপতন প্রতিহত করে?",o:["অবলোহিত রশ্মি","অতিবেগুনি রশ্মি","গামা রশ্মি","এক্স-রশ্মি"],a:1},
+{q:"UV রশ্মির প্রভাবে ক্লোরোফ্লুরোকার্বন (CFC) থেকে নির্গত কোন পরমাণুটি ওজোন গ্যাসকে অক্সিজেনে বিয়োজিত করে?",o:["ফ্লুরিন","কার্বন","ক্লোরিন","অক্সিজেন"],a:2},
+{q:"নীচের কোনটি গ্রিনহাউস গ্যাস নয়?",o:["মিথেন","জলীয় বাষ্প","কার্বন ডাইঅক্সাইড","অক্সিজেন"],a:3},
+{q:"গ্রিনহাউস গ্যাস হিসেবে পৃথিবীর উষ্ণতা বৃদ্ধির জন্য নীচের কোন গ্যাসটির অবদান সবচেয়ে বেশি?",o:["N₂O","CH₄","CO₂","CFC"],a:2},
+{q:"নীচের কোন গ্যাসটি ভূপৃষ্ঠ থেকে বিকিরিত দীর্ঘ তরঙ্গদৈর্ঘ্য বিশিষ্ট অবলোহিত রশ্মি শোষণ করে?",o:["N₂","O₂","CH₄","He"],a:2},
+{q:"একটি জৈব গ্রিনহাউস গ্যাস হলো—",o:["CO₂","N₂O","CH₄","SO₂"],a:2},
+{q:"ট্রপোস্ফিয়ারে উচ্চতা বৃদ্ধির সঙ্গে উষ্ণতা—",o:["বাড়ে","কমে","একই থাকে","প্রথমে বাড়ে পরে কমে"],a:1},
+{q:"স্ট্র্যাটোস্ফিয়ারে উচ্চতা বৃদ্ধির সঙ্গে উষ্ণতা—",o:["বাড়ে","কমে","স্থির থাকে","শূন্য হয়"],a:0},
+{q:"জ্বালানির তাপনমূল্যের সাধারণ একক কোনটি?",o:["J/kg","kJ/g","kcal","J·s"],a:1},
+{q:"নীচের কোন জ্বালানিটির তাপনমূল্য সর্বাধিক?",o:["কাঠ","কয়লা","ডিজেল","হাইড্রোজেন"],a:3},
+{q:"কাঠকয়লা, পেট্রোল ও ইথানলের মধ্যে কোনটি জীবাশ্ম জ্বালানি?",o:["কাঠকয়লা","পেট্রোল","ইথানল","কোনোটিই নয়"],a:1},
+{q:"বায়োগ্যাসের মূল উপাদান হলো—",o:["CH₄","CFC","CO₂","CO"],a:0},
+{q:"কোল-বেড থেকে কোন জ্বালানি গ্যাস আহরণ করা হয়?",o:["ইথেন","মিথেন","প্রোপেন","বিউটেন"],a:1},
+{q:"ফায়ার আইস (Fire Ice) বা মিথেন হাইড্রেটের সংকেত কোনটি?",o:["CH₄·2H₂O","4CH₄·23H₂O","CH₄·6H₂O","C₂H₆·2H₂O"],a:1},
+{q:"নীচের কোনটি অপ্রচলিত ও নবায়নযোগ্য শক্তির উৎস?",o:["কয়লা","পেট্রোলিয়াম","প্রাকৃতিক গ্যাস","ভূতাপশক্তি"],a:3},
+{q:"সৌরকোষ তৈরিতে কোন অর্ধপরিবাহী মৌল ব্যবহৃত হয়?",o:["তামা","সিলিকন","অ্যালুমিনিয়াম","লোহা"],a:1},
+{q:"জীবাশ্ম জ্বালানির বিকল্প একটি জ্বালানি হলো—",o:["কেরোসিন","ডিজেল","ইথানল","কয়লা"],a:2}
+];
+let index=0,score=0,answered=false,attempts=0;
+const $=id=>document.getElementById(id);
+function render(){
+ answered=false;
+ const item=questions[index];
+ $("progressText").textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+ $("qnum").textContent=`QUESTION ${String(index+1).padStart(2,"0")}`;
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("next").disabled=true;
+ $("next").textContent=index===questions.length-1?"ফলাফল দেখুন →":"Next Question →";
+ item.o.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="option";b.type="button";
+  b.textContent=`${["(a)","(b)","(c)","(d)"][i]} ${opt}`;
+  b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+ });
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("liveScore").textContent=score;
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const item=questions[index],buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===choice&&choice!==item.a)b.classList.add("wrong")});
+ if(choice===item.a){score++;$("feedback").textContent="সঠিক উত্তর! খুব ভালো।";$("feedback").className="feedback good"}
+ else{$("feedback").textContent=`ভুল উত্তর। সঠিক উত্তর: ${["(a)","(b)","(c)","(d)"][item.a]} ${item.o[item.a]}`;$("feedback").className="feedback bad"}
+ $("liveScore").textContent=score;$("next").disabled=false;
+}
+function finish(){
+ attempts++;$("quiz").hidden=true;$("result").hidden=false;
+ $("finalScore").textContent=`${score} / ${questions.length}`;
+ $("correctCount").textContent=score;$("wrongCount").textContent=questions.length-score;
+ $("attemptCount").textContent=attempts;
+ const p=score/questions.length;
+ $("remark").textContent=p>=.8?"অসাধারণ! আপনার প্রস্তুতি খুব ভালো।":p>=.5?"ভালো চেষ্টা! আরও একবার অনুশীলন করুন।":"আরও অনুশীলন করুন, আপনি পারবেন!";
+}
+$("next").addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;render()}else finish()});
+$("restart").addEventListener("click",()=>{index=0;score=0;$("result").hidden=true;$("quiz").hidden=false;render()});
+render();
+</script>
+</body>
+</html>

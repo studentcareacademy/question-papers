@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাধ্যমিক বাংলা 2027 | Student Care Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101b46;--blue:#173b91;--gold:#ffc83d;--cyan:#52d9ef;--ink:#172344;--muted:#68738e;--green:#16834b;--red:#c73545}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Hind Siliguri',sans-serif;background:radial-gradient(circle at 15% 10%,#253d83 0,transparent 32%),radial-gradient(circle at 90% 90%,#5a287c 0,transparent 30%),linear-gradient(135deg,#080f2c,#17265b 55%,#101333);color:white;padding:18px}
+.wrap{width:min(850px,100%);margin:0 auto}
+.brand{border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:15px 18px;text-align:center;background:linear-gradient(100deg,rgba(20,45,110,.9),rgba(82,35,112,.85));box-shadow:0 10px 35px #0005;margin-bottom:18px}
+.brand h1{margin:0;font-size:clamp(22px,5vw,34px);font-weight:700;letter-spacing:.3px;background:linear-gradient(90deg,#fff,#ffe18a,#66e8ff,#fff);background-size:250% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 4s linear infinite}
+.brand p{margin:2px 0 0;color:#e5eaff;font-size:15px}
+@keyframes shine{to{background-position:250% center}}
+.panel{background:#f8faff;color:var(--ink);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 55px #0006}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.exam-title{font-size:18px;font-weight:700;color:var(--blue)}
+.progress-text{font-size:14px;color:var(--muted);font-weight:600}
+.track{height:8px;border-radius:20px;background:#e1e7f3;overflow:hidden;margin:0 0 24px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#1761cb,#37c6db);transition:width .3s}
+.question{font-size:clamp(19px,3.8vw,25px);line-height:1.55;font-weight:700;margin:0 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{display:flex;align-items:flex-start;text-align:left;gap:11px;width:100%;padding:14px 15px;border:2px solid #dce3f1;border-radius:14px;background:white;color:#1b294d;font:500 17px 'Hind Siliguri',sans-serif;cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){border-color:#3975d7;background:#f0f5ff;transform:translateY(-1px)}
+.option .letter{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eaf0fb;color:#1d4b9d;font-weight:700}
+.option.correct{border-color:var(--green);background:#e9f8ef;color:#12653b}
+.option.correct .letter{background:var(--green);color:white}
+.option.wrong{border-color:var(--red);background:#fff0f1;color:#9d2634}
+.option.wrong .letter{background:var(--red);color:white}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:18px;padding:13px 15px;border-radius:12px;font-size:17px;font-weight:600}
+.feedback.show{display:block}
+.feedback.good{background:#e8f7ee;color:#12653b}
+.feedback.bad{background:#fff0f1;color:#a32938}
+.actions{display:flex;justify-content:flex-end;margin-top:22px}
+button.primary{border:0;border-radius:12px;padding:12px 27px;background:linear-gradient(100deg,#174da9,#2578d6);color:white;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 6px 15px #174da944}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center;padding:12px 0}
+.trophy{font-size:55px}
+.result h2{font-size:30px;color:var(--blue);margin:5px 0}
+.scoreline{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.scorebox{background:#edf3ff;border:1px solid #d7e3fb;border-radius:14px;padding:13px 22px;font-size:20px;font-weight:700;color:#173b91}
+.scorebox span{font-size:28px;color:#10285e}
+.result p{font-size:17px;color:#53617e}
+.hidden{display:none}
+@media(max-width:600px){body{padding:10px}.options{grid-template-columns:1fr}.brand{margin-bottom:12px}.panel{border-radius:17px}.option{padding:12px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1>Student Care Academy</h1>
+    <p>Teacher:- Tapan Mandal</p>
+  </header>
+  <main class="panel">
+    <div id="quiz">
+      <div class="topline">
+        <div class="exam-title">🔴 মাধ্যমিক বাংলা 2027 🔴</div>
+        <div class="progress-text" id="progressText">প্রশ্ন 1 / 30</div>
+      </div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="primary" id="nextBtn" disabled>পরবর্তী প্রশ্ন ➜</button></div>
+    </div>
+    <section class="result hidden" id="result">
+      <div class="trophy">🏆</div>
+      <h2>পরীক্ষা সম্পন্ন!</h2>
+      <p>তোমার ফলাফল নিচে দেওয়া হলো।</p>
+      <div class="scoreline">
+        <div class="scorebox">মোট স্কোর: <span id="finalScore">0/30</span></div>
+        <div class="scorebox"><span id="attemptNo">1</span></div>
+      </div>
+      <p id="remark"></p>
+      <button class="primary" onclick="restartQuiz()">আবার পরীক্ষা দাও ↻</button>
+    </section>
+  </main>
+</div>
+<script>
+const questions = [
+{q:"'জ্ঞানচক্ষু' গল্পে তপনের ছোটোমাসি তপনের চেয়ে কত বছরের বড়ো ছিলেন?",o:["বছর পাঁচেকের","বছর ছয়েকের","বছর আষ্টেকের","বছর দশেকের"],a:2},
+{q:"'জ্ঞানচক্ষু' গল্পে তপন তার প্রথম গল্পটি কোথায় বসে লিখেছিল?",o:["নিজের পড়ার ঘরে","বাড়ির ছাদে","তিনতলার সিঁড়িতে বসে","মামার বাড়ির বারান্দায়"],a:2},
+{q:"'বহুরূপী' গল্পে হরিদার বাড়িতে সন্ধ্যার আড্ডায় গল্পকথক ছাড়া বাকি যে দুজন বন্ধু আসতেন, তাঁদের নাম কী?",o:["অনাদি ও ভবতোষ","জগদীশ ও অনাদি","কাশীনাথ ও ভবতোষ","অমৃত ও অনাদি"],a:0},
+{q:"'বহুরূপী' গল্পে বিরাগীর ঝোলার ভেতর কোন বইটি ছিল?",o:["রামায়ণ","মহাভারত","গীতা","উপনিষদ"],a:2},
+{q:"'পথের দাবী' রচনাংশটি শরৎচন্দ্র চট্টোপাধ্যায়ের মূল 'পথের দাবী' উপন্যাসের কততম পরিচ্ছেদ থেকে গৃহীত?",o:["চতুর্থ পরিচ্ছেদ","পঞ্চম পরিচ্ছেদ","ষষ্ঠ পরিচ্ছেদ","সপ্তম পরিচ্ছেদ"],a:2},
+{q:"'পথের দাবী' গল্পে গিরীশ মহাপাত্রের ট্যাঁক থেকে কী পাওয়া গিয়েছিল?",o:["একটি লোহার কম্পাস ও বিড়ি","একটি টাকা ও গণ্ডা ছয়েক পয়সা","একটি গাঁজার কলিকে ও দেশলাই","একটি কাঠের ফুটরুল ও রুমাল"],a:1},
+{q:"'অদল বদল' গল্পে হোলির দিন কালিয়ার সঙ্গে কুস্তি লড়তে গিয়ে কার জামার পকেট ছিঁড়ে গিয়েছিল?",o:["অমৃতের","ইসাবের","কালিয়ার","বাহালির"],a:1},
+{q:"'অদল বদল' গল্পটি বাংলায় কে অনুবাদ করেছেন?",o:["নবারুণ ভট্টাচার্য","শঙ্খ ঘোষ","অর্ঘ্যকুসুম দত্তগুপ্ত","পান্নালাল প্যাটেল"],a:2},
+{q:"'নদীর বিদ্রোহ' গল্পে নদেরচাঁদের স্টেশন থেকে নদীটি কত দূরে ছিল?",o:["আধ মাইল","এক মাইল","দেড় মাইল","দুই মাইল"],a:1},
+{q:"'নদীর বিদ্রোহ' গল্পে নদেরচাঁদের বয়স কত বছর ছিল?",o:["পঁচিশ বছর","আটাশ বছর","ত্রিশ বছর","বত্রিশ বছর"],a:2},
+{q:"'অসুখী একজন' কবিতাটি পাবলো নেরুদার কোন কাব্যগ্রন্থের অন্তর্গত?",o:["রেসিডেন্সিয়া এন লা তিয়েরা","এক্সট্রাভাগারিয়া (Extravagaria)","কান্তো জেনারেল","টুয়েন্টি লাভ পোয়েমস"],a:1},
+{q:"'অসুখী একজন' কবিতাটি বাংলায় কে তরজমা (অনুবাদ) করেছেন?",o:["শঙ্খ ঘোষ","নবারুণ ভট্টাচার্য","জয় গোস্বামী","অর্ঘ্যকুসুম দত্তগুপ্ত"],a:1},
+{q:"'আয় আরো বেঁধে বেঁধে থাকি' কবিতাটি শঙ্খ ঘোষের কোন কাব্যগ্রন্থ থেকে নেওয়া হয়েছে?",o:["দিনগুলি রাতগুলি","বাবরের প্রার্থনা","জলই পাষাণ হয়ে আছে","মুখ ঢেকে যায় বিজ্ঞাপনে"],a:2},
+{q:"'আফ্রিকা' কবিতাটি রবীন্দ্রনাথ ঠাকুরের কোন কাব্যগ্রন্থের অন্তর্গত?",o:["সঞ্চয়িতা","পত্রপুট","বলাকা","প্রান্তিক"],a:1},
+{q:"'অভিষেক' কবিতায় 'অম্বুরাশি-সুতা' বলতে কাকে বোঝানো হয়েছে?",o:["দেবী দুর্গাকে","দেবী সরস্বতীকে","দেবী লক্ষ্মীকে","রাক্ষসী প্রভাষাকে"],a:2},
+{q:"'অভিষেক' কবিতাটি মাইকেল মধুসূদন দত্তের 'মেঘনাদবধ কাব্য'-এর কোন সর্গ থেকে গৃহীত?",o:["প্রথম সর্গ","দ্বিতীয় সর্গ","তৃতীয় সর্গ","চতুর্থ সর্গ"],a:0},
+{q:"'প্রলয়োল্লাস' কবিতাটি কাজী নজরুল ইসলামের কোন কাব্যগ্রন্থের প্রথম কবিতা?",o:["বিষের বাঁশি","অগ্নিবীণা","ভাঙার গান","সর্বহারা"],a:1},
+{q:"'সিন্ধুতীরে' কবিতায় সমুদ্রকন্যা পদ্মার সখীসংখ্যা কত ছিল?",o:["দুইজন","তিনজন","চারজন","পাঁচজন"],a:2},
+{q:"'সিন্ধুতীরে' কবিতাটি কবি সৈয়দ আলাওলের কোন কাব্যগ্রন্থের অন্তর্গত?",o:["সতীময়না","পদ্মাবতী","তোহফা","সপ্তপয়কর"],a:1},
+{q:"'অস্ত্রের বিরুদ্ধে গান' কবিতাটি জয় গোস্বামীর কোন কাব্যগ্রন্থের অন্তর্গত?",o:["পাগলী তোমার সঙ্গে","পাতার পোশাক","সূর্যপোড়া ছাই","উন্মাদের পাঠক্রম"],a:1},
+{q:"\"বুলবুলিতে ধান খেয়েছে\"—রেখাঙ্কিত 'বুলবুলিতে' পদটির কারক ও বিভক্তি কী?",o:["করণ কারকে 'তে' বিভক্তি","অধিকরণ কারকে 'তে' বিভক্তি","কর্তৃকারকে 'তে' বিভক্তি","কর্মকারকে 'তে' বিভক্তি"],a:2},
+{q:"\"টাকায় কি না হয়\"—এখানে 'টাকায়' পদটি কোন কারক?",o:["কর্তৃকারক","করণ কারক","অপাদান কারক","অধিকরণ কারক"],a:1},
+{q:"\"বাঘে-গরুতে এক ঘাটে জল খায়\"—এখানে 'বাঘে-গরুতে' কোন ধরনের কর্তা?",o:["ব্যতিহার কর্তা","সহযোগী কর্তা","প্রযোজক কর্তা","নিরপেক্ষ কর্তা"],a:1},
+{q:"\"আকাশে চাঁদ উঠেছে\"—বাক্যটিতে 'আকাশে' কোন ধরনের অধিকরণ কারক?",o:["অভিব্যাপক অধিকরণ","বৈষয়িক অধিকরণ","ঐকদেশিক অধিকরণ","কালাধিকরণ"],a:2},
+{q:"'উপকূল' পদটি কোন সমাসের উদাহরণ?",o:["তৎপুরুষ সমাস","কর্মধারয় সমাস","অব্যয়ীভাব সমাস","বহুব্রীহি সমাস"],a:2},
+{q:"'জলদ' (জল দেয় যে) কোন সমাসের উদাহরণ?",o:["উপপদ তৎপুরুষ সমাস","কর্ম তৎপুরুষ সমাস","উপমিত কর্মধারয় সমাস","ব্যধিকরণ বহুব্রীহি সমাস"],a:0},
+{q:"'মনমাঝি' পদটি কোন সমাসের উদাহরণ?",o:["উপমান কর্মধারয়","উপমিত কর্মধারয়","রূপক কর্মধারয়","মধ্যপদলোপী কর্মধারয়"],a:2},
+{q:"\"যদিও তিনি দরিদ্র, তথাপি তিনি সৎ\"—গঠনগত দিক থেকে এটি কোন ধরনের বাক্য?",o:["সরল বাক্য","জটিল বাক্য","যৌগিক বাক্য","মিশ্র বাক্য"],a:1},
+{q:"\"বাঁশি বাজে\"—এটি কোন বাচ্যের উদাহরণ?",o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:3},
+{q:"\"আমার যাওয়া হবে না\"—এটি কোন বাচ্যের উদাহরণ?",o:["কর্তৃবাচ্য","কর্মবাচ্য","ভাববাচ্য","কর্মকর্তৃবাচ্য"],a:2}
+];
+const letters=["A","B","C","D"];
+let current=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ answered=false;
+ const item=questions[current];
+ $("progressText").textContent=`প্রশ্ন ${current+1} / ${questions.length}`;
+ $("progressFill").style.width=`${current/questions.length*100}%`;
+ $("question").textContent=`${current+1}. ${item.q}`;
+ $("options").innerHTML="";
+ item.o.forEach((choice,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.innerHTML=`<span class="letter">${letters[i]}</span><span>${choice}</span>`;
+  b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+ });
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=current===questions.length-1?"ফলাফল দেখুন ➜":"পরবর্তী প্রশ্ন ➜";
+}
+function choose(index){
+ if(answered)return;answered=true;
+ const item=questions[current],buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===index&&index!==item.a)b.classList.add("wrong")});
+ const fb=$("feedback");fb.className="feedback show "+(index===item.a?"good":"bad");
+ if(index===item.a){score++;fb.textContent="✓ সঠিক উত্তর!";}else{fb.textContent=`✕ ভুল উত্তর। সঠিক উত্তর: (${letters[item.a]}) ${item.o[item.a]}`;}
+ $("nextBtn").disabled=false;
+}
+$("nextBtn").addEventListener("click",()=>{
+ if(!answered)return;
+ if(current<questions.length-1){current++;render();}else finish();
+});
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ const attempts=Number(localStorage.getItem("sca_bangla2027_attempts")||0)+1;
+ localStorage.setItem("sca_bangla2027_attempts",String(attempts));
+ $("finalScore").textContent=`${score}/${questions.length}`;
+ $("attemptNo").textContent=String(attempts);
+ const pct=score/questions.length*100;
+ $("remark").textContent=pct>=80?"অসাধারণ! তোমার প্রস্তুতি খুব ভালো।":pct>=50?"ভালো চেষ্টা! আরও একবার অনুশীলন করো।":"চিন্তা নেই, নিয়মিত অনুশীলনে আরও ভালো করবে।";
+ $("progressFill").style.width="100%";
+}
+function restartQuiz(){current=0;score=0;$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();}
+render();
+</script>
+</body>
+</html>
